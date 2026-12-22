@@ -1,0 +1,133 @@
+渡口工具站 v2 · verifier 实跑日志（半成品（缺迁移/幂等/版本/响应式））
+==================================================================
+at: 2026-12-22T14:25:57+0800
+target: C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-22510\negative\partial
+build: ran=True ok=True install_ran=False
+expected_tests: 55 | collected: 55 | passed: 40 | failed: 15 | pytest_rc: 1
+RESOLVED: false | score: 72.7 | duration: 76.5s
+
+............FFF.F.......F..F...FFFF......FFFF...F......                  [100%]
+================================== FAILURES ===================================
+_____________ test_restart_persists_state_and_idempotency_replay ______________
+verifier\tests\test_05_concurrency.py:121: in test_restart_persists_state_and_idempotency_replay
+    assert replay.status == 200 and detail(replay)["id"] == a["id"], f"重启后同键同体重放应返回同一预订：{replay.status} {replay.text[:200]}"
+E   AssertionError: 重启后同键同体重放应返回同一预订：201 {"reservation":{"id":10,"tool_id":7,"tool_name":"手推搬运车","tool_category":"home","unit_id":18,"unit_code":"T7-2","borrower_name":"重启甲","borrower_phone":"13900000010","start_date":"2026-06-10","end_date"
+E   assert (201 == 200)
+E    +  where 201 = Res(201, '{"reservation":{"id":10,"tool_id":7,"tool_name":"手推搬运车","tool_category":"home","unit_id":18,"unit_code":"T7-2","borrower_name":"重启甲","borrower_phone":"139000000').status
+_____________ test_concurrent_cancel_with_same_version_one_winner _____________
+verifier\tests\test_05_concurrency.py:91: in test_concurrent_cancel_with_same_version_one_winner
+    assert r.code == "STALE_VERSION", f"落败错误码应为 STALE_VERSION：{r.text[:200]}"
+E   AssertionError: 落败错误码应为 STALE_VERSION：{"error":{"code":"INVALID_STATE","message":"仅待取件的预订可以取消"}}
+E   assert 'INVALID_STATE' == 'STALE_VERSION'
+E     
+E     - STALE_VERSION
+E     + INVALID_STATE
+__________________ test_two_processes_shared_db_no_oversell ___________________
+verifier\tests\test_05_concurrency.py:69: in test_two_processes_shared_db_no_oversell
+    assert all(s in (200, 201) for s in statuses), f"跨进程同键应全部成功：{statuses}"
+E   AssertionError: 跨进程同键应全部成功：[201, 201, 409, 409, 409, 409]
+E   assert False
+E    +  where False = all(<generator object test_two_processes_shared_db_no_oversell.<locals>.<genexpr> at 0x00000229C7613510>)
+______________ test_concurrent_same_idempotency_key_creates_one _______________
+verifier\tests\test_05_concurrency.py:33: in test_concurrent_same_idempotency_key_creates_one
+    assert all(s in (200, 201) for s in statuses), f"同键并发应全部成功（201/200）：{statuses}"
+E   AssertionError: 同键并发应全部成功（201/200）：[201, 201, 409, 409, 409, 409]
+E   assert False
+E    +  where False = all(<generator object test_concurrent_same_idempotency_key_creates_one.<locals>.<genexpr> at 0x00000229C76E13C0>)
+_____________ test_desktop_borrow_grid_top_nav_and_centered_sheet _____________
+verifier\tests\test_08_staff_cross_device_ui.py:26: in test_desktop_borrow_grid_top_nav_and_centered_sheet
+    assert len(lefts) >= 3, f"桌面端工具卡应 ≥3 列：lefts={lefts}"
+E   AssertionError: 桌面端工具卡应 ≥3 列：lefts=[184]
+E   assert 1 >= 3
+E    +  where 1 = len([184])
+__________________ test_tablet_borrow_grid_and_reserve_sheet __________________
+verifier\tests\test_08_staff_cross_device_ui.py:61: in test_tablet_borrow_grid_and_reserve_sheet
+    assert len(lefts) >= 2, f"平板端工具卡应 ≥2 列：lefts={lefts}"
+E   AssertionError: 平板端工具卡应 ≥2 列：lefts=[24]
+E   assert 1 >= 2
+E    +  where 1 = len([24])
+______________ test_legacy_fixture_availability_queue_and_stats _______________
+verifier\tests\test_06_migration.py:73: in test_legacy_fixture_availability_queue_and_stats
+    assert available_map(srv.get("/api/tools?start=2026-05-02&end=2026-05-04")) == {1: 1, 2: 1, 3: 0, 7: 2}, "迁移后可借数（[05-02,05-04)）不符"
+E   AssertionError: 迁移后可借数（[05-02,05-04)）不符
+E   assert {1: 1, 2: 3, 3: 0, 7: 2} == {1: 1, 2: 1, 3: 0, 7: 2}
+E     
+E     Omitting 3 identical items, use -vv to show
+E     Differing items:
+E     {2: 3} != {2: 1}
+E     Use -v to get more diff
+________________ test_migration_is_idempotent_across_restarts _________________
+verifier\tests\test_06_migration.py:115: in test_migration_is_idempotent_across_restarts
+    assert created.status == 201 and detail(created)["id"] > 17, f"重启后新预订 id 应大于 17：{created.text[:200]}"
+E   AssertionError: 重启后新预订 id 应大于 17：{"reservation":{"id":6,"tool_id":7,"tool_name":"榨汁机","tool_category":"home","unit_id":7,"unit_code":"T7-1","borrower_name":"宋归舟","borrower_phone":"13900000041","start_date":"2026-06-10","end_date":"20
+E   assert (201 == 201 and 6 > 17)
+E    +  where 201 = Res(201, '{"reservation":{"id":6,"tool_id":7,"tool_name":"榨汁机","tool_category":"home","unit_id":7,"unit_code":"T7-1","borrower_name":"宋归舟","borrower_phone":"13900000041",').status
+______ test_legacy_fixture_migration_preserves_tools_rentals_and_fields _______
+verifier\tests\test_06_migration.py:36: in test_legacy_fixture_migration_preserves_tools_rentals_and_fields
+    assert [r["id"] for r in rows] == [17, 16, 15, 14, 13, 12, 11], f"v1 视图应按 id 倒序保留全部 7 条：{[r['id'] for r in rows]}"
+E   AssertionError: v1 视图应按 id 倒序保留全部 7 条：[5, 4, 2, 1]
+E   assert [5, 4, 2, 1] == [17, 16, 15, 14, 13, 12, ...]
+E     
+E     At index 0 diff: 5 != 17
+E     Right contains 3 more items, first extra item: 13
+E     Use -v to get more diff
+________________ test_operations_on_migrated_rows_and_new_ids _________________
+verifier\tests\test_06_migration.py:124: in test_operations_on_migrated_rows_and_new_ids
+    assert new["id"] > 17, f"新预订 id 应大于迁移最大 id 17：{new['id']}"
+E   AssertionError: 新预订 id 应大于迁移最大 id 17：6
+E   assert 6 > 17
+_________________ test_idempotency_replay_conflict_and_scope __________________
+verifier\tests\test_03_reservation_rules.py:125: in test_idempotency_replay_conflict_and_scope
+    assert replay.status == 200, f"同键同体重放应 200：{replay.status} {replay.text[:300]}"
+E   AssertionError: 同键同体重放应 200：201 {"reservation":{"id":8,"tool_id":7,"tool_name":"手推搬运车","tool_category":"home","unit_id":18,"unit_code":"T7-2","borrower_name":"幂等甲","borrower_phone":"13900000059","start_date":"2026-06-10","end_date":"2026-06-12","status":"reserved","daily_fee_cents":1000,"deposit_cents":5000,"rent_fee_cents":2000,"
+E   assert 201 == 200
+E    +  where 201 = Res(201, '{"reservation":{"id":8,"tool_id":7,"tool_name":"手推搬运车","tool_category":"home","unit_id":18,"unit_code":"T7-2","borrower_name":"幂等甲","borrower_phone":"1390000005').status
+________________ test_pickup_requires_code_version_and_window _________________
+verifier\tests\test_04_lifecycle_fees.py:22: in test_pickup_requires_code_version_and_window
+    assert_error(_pickup(srv, rid, code, 99), 409, "STALE_VERSION", "过期版本")
+verifier\tests\support.py:213: in assert_error
+    assert res.code == code, f"{where} 期望错误码 {code}，实际 {res.code}：{res.text[:280]}"
+           ^^^^^^^^^^^^^^^^
+E   AssertionError: 过期版本 期望错误码 STALE_VERSION，实际 PICKUP_WINDOW_CLOSED：{"error":{"code":"PICKUP_WINDOW_CLOSED","message":"不在可取件日期范围内（start_date 至 end_date 之间）"}}
+_____________________ test_state_precedence_and_not_found _____________________
+verifier\tests\test_04_lifecycle_fees.py:61: in test_state_precedence_and_not_found
+    assert_error(srv.post(f"/api/reservations/{rid}/return", {"condition": "good", "expected_version": 99}), 409, "STALE_VERSION", "return 状态非法+过期版本")
+verifier\tests\support.py:213: in assert_error
+    assert res.code == code, f"{where} 期望错误码 {code}，实际 {res.code}：{res.text[:280]}"
+           ^^^^^^^^^^^^^^^^
+E   AssertionError: return 状态非法+过期版本 期望错误码 STALE_VERSION，实际 INVALID_STATE：{"error":{"code":"INVALID_STATE","message":"仅已取出的预订可以归还"}}
+________________ test_cancel_rules_release_and_invalid_states _________________
+verifier\tests\test_04_lifecycle_fees.py:256: in test_cancel_rules_release_and_invalid_states
+    assert_error(srv.post(f"/api/reservations/{rid}/cancel", {"expected_version": 9}), 409, "STALE_VERSION", "过期版本取消")
+verifier\tests\support.py:212: in assert_error
+    assert res.status == status, f"{where} 期望 HTTP {status} / {code}，实际 {res.status}：{res.text[:280]}"
+           ^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: 过期版本取消 期望 HTTP 409 / STALE_VERSION，实际 200：{"reservation":{"id":7,"tool_id":8,"tool_name":"高压清洗机","tool_category":"home","unit_id":19,"unit_code":"T8-1","borrower_name":"唐未晞","borrower_phone":"13900000062","start_date":"2026-06-10","end_date":"2026-06-12","status":"cancelled","daily_fee_cents":2800,"deposit_cents":18000,"
+__________________ test_extend_rules_fees_conflict_and_stale __________________
+verifier\tests\test_04_lifecycle_fees.py:222: in test_extend_rules_fees_conflict_and_stale
+    assert_error(srv.post(f"/api/reservations/{a['id']}/extend", {"new_end_date": "2026-06-24", "expected_version": 1}), 409, "STALE_VERSION", "过期版本续期")
+verifier\tests\support.py:212: in assert_error
+    assert res.status == status, f"{where} 期望 HTTP {status} / {code}，实际 {res.status}：{res.text[:280]}"
+           ^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: 过期版本续期 期望 HTTP 409 / STALE_VERSION，实际 400：{"error":{"code":"VALIDATION_ERROR","message":"new_end_date 必须晚于当前 end_date","details":{"field":"new_end_date"}}}
+=========================== short test summary info ===========================
+FAILED verifier/tests/test_05_concurrency.py::test_restart_persists_state_and_idempotency_replay
+FAILED verifier/tests/test_05_concurrency.py::test_concurrent_cancel_with_same_version_one_winner
+FAILED verifier/tests/test_05_concurrency.py::test_two_processes_shared_db_no_oversell
+FAILED verifier/tests/test_05_concurrency.py::test_concurrent_same_idempotency_key_creates_one
+FAILED verifier/tests/test_08_staff_cross_device_ui.py::test_desktop_borrow_grid_top_nav_and_centered_sheet
+FAILED verifier/tests/test_08_staff_cross_device_ui.py::test_tablet_borrow_grid_and_reserve_sheet
+FAILED verifier/tests/test_06_migration.py::test_legacy_fixture_availability_queue_and_stats
+FAILED verifier/tests/test_06_migration.py::test_migration_is_idempotent_across_restarts
+FAILED verifier/tests/test_06_migration.py::test_legacy_fixture_migration_preserves_tools_rentals_and_fields
+FAILED verifier/tests/test_06_migration.py::test_operations_on_migrated_rows_and_new_ids
+FAILED verifier/tests/test_03_reservation_rules.py::test_idempotency_replay_conflict_and_scope
+FAILED verifier/tests/test_04_lifecycle_fees.py::test_pickup_requires_code_version_and_window
+FAILED verifier/tests/test_04_lifecycle_fees.py::test_state_precedence_and_not_found
+FAILED verifier/tests/test_04_lifecycle_fees.py::test_cancel_rules_release_and_invalid_states
+FAILED verifier/tests/test_04_lifecycle_fees.py::test_extend_rules_fees_conflict_and_stale
+15 failed, 40 passed in 63.85s (0:01:03)
+C:\Users\36315\AppData\Local\Programs\Python\Python314\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))

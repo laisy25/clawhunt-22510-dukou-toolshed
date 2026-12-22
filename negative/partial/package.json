@@ -1,0 +1,23 @@
+{
+  "name": "dukou-toolshed-v2",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "渡口工具站 v2 — SvelteKit 全栈跨端适配（参考解）",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "vite dev",
+    "build": "vite build",
+    "start": "node build/index.js",
+    "test": "node --test tests/v1.test.mjs tests/v2.test.mjs"
+  },
+  "devDependencies": {
+    "@sveltejs/adapter-node": "5.5.8",
+    "@sveltejs/kit": "2.70.4",
+    "@sveltejs/vite-plugin-svelte": "6.2.4",
+    "svelte": "5.63.0",
+    "vite": "7.3.8"
+  }
+}

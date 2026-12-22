@@ -1,0 +1,36 @@
+渡口工具站 v2 · verifier 实跑日志（参考解（v2 全量））
+==================================================================
+at: 2026-12-22T14:12:41+0800
+target: C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-22510\solution
+build: ran=True ok=True install_ran=False
+expected_tests: 55 | collected: 55 | passed: 54 | failed: 1 | pytest_rc: 1
+RESOLVED: false | score: 98.2 | duration: 79.4s
+
+..................F....................................                  [100%]
+================================== FAILURES ===================================
+______________________ test_interaction_latency_budgets _______________________
+verifier\tests\test_09_a11y_perf_security.py:123: in test_interaction_latency_budgets
+    page.fill('[data-testid="search-input"]', "帐篷")
+C:\Users\36315\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\sync_api\_generated.py:11295: in fill
+    self._sync(
+C:\Users\36315\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\_impl\_page.py:928: in fill
+    return await self._main_frame.fill(**locals_to_params(locals()))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\36315\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\_impl\_frame.py:636: in fill
+    await self._fill(**locals_to_params(locals()))
+C:\Users\36315\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\_impl\_frame.py:648: in _fill
+    await self._channel.send("fill", self._timeout, locals_to_params(locals()))
+C:\Users\36315\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\_impl\_connection.py:76: in send
+    return await self._connection.wrap_api_call(
+C:\Users\36315\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\_impl\_connection.py:632: in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+E   playwright._impl._errors.TimeoutError: Page.fill: Timeout 10000ms exceeded.
+E   Call log:
+E     - waiting for locator("[data-testid=\"search-input\"]")
+=========================== short test summary info ===========================
+FAILED verifier/tests/test_09_a11y_perf_security.py::test_interaction_latency_budgets
+1 failed, 54 passed in 68.51s (0:01:08)
+C:\Users\36315\AppData\Local\Programs\Python\Python314\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))

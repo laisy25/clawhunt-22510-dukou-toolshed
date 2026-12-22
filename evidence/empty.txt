@@ -1,0 +1,293 @@
+渡口工具站 v2 · verifier 实跑日志（空提交（无应用））
+==================================================================
+at: 2026-12-22T14:32:52+0800
+target: C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-22510\negative\empty
+build: ran=False ok=False install_ran=False
+expected_tests: 55 | collected: 55 | passed: 0 | failed: 55 | pytest_rc: 1
+RESOLVED: false | score: 0.0 | duration: 3.1s
+
+--- build tail ---
+缺少 package.json（C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-22510\negative\empty 不是可运行候选）
+
+EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE                  [100%]
+=================================== ERRORS ====================================
+___________ ERROR at setup of test_create_clock_window_and_max_days ___________
+C:\Users\36315\AppData\Local\Programs\Python\Python314\Lib\site-packages\pytest_asyncio\plugin.py:934: in pytest_fixture_setup
+    return (yield)
+            ^^^^^
+verifier\tests\conftest.py:27: in target_ready
+    pytest.fail("候选构建失败（无 build/index.js）：" + (note[-1400:] if note else "见 verifier 日志"))
+E   Failed: 候选构建失败（无 build/index.js）：缺少 package.json（C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-22510\negative\empty 不是可运行候选）
+_______ ERROR at setup of test_v1_compat_rental_bridges_v2_reservation ________
+verifier\tests\conftest.py:27: in target_ready
+    pytest.fail("候选构建失败（无 build/index.js）：" + (note[-1400:] if note else "见 verifier 日志"))
+E   Failed: 候选构建失败（无 build/index.js）：缺少 package.json（C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-22510\negative\empty 不是可运行候选）
+______ ERROR at setup of test_create_reservation_snapshot_and_fee_fields ______
+verifier\tests\conftest.py:27: in target_ready
+    pytest.fail("候选构建失败（无 build/index.js）：" + (note[-1400:] if note else "见 verifier 日志"))
+E   Failed: 候选构建失败（无 build/index.js）：缺少 package.json（C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-22510\negative\empty 不是可运行候选）
+___ ERROR at setup of test_list_reservations_cursor_pagination_and_filters ____
+verifier\tests\conftest.py:27: in target_ready
+    pytest.fail("候选构建失败（无 build/index.js）：" + (note[-1400:] if note else "见 verifier 日志"))
+E   Failed: 候选构建失败（无 build/index.js）：缺少 package.json（C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-22510\negative\empty 不是可运行候选）
+_______ ERROR at setup of test_single_unit_no_oversell_and_adjacent_ok ________
+verifier\tests\conftest.py:27: in target_ready
+    pytest.fail("候选构建失败（无 build/index.js）：" + (note[-1400:] if note else "见 verifier 日志"))
+E   Failed: 候选构建失败（无 build/index.js）：缺少 package.json（C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-22510\negative\empty 不是可运行候选）
+________ ERROR at setup of test_idempotency_replay_conflict_and_scope _________
+verifier\tests\conftest.py:27: in target_ready
+    pytest.fail("候选构建失败（无 build/index.js）：" + (note[-1400:] if note else "见 verifier 日志"))
+E   Failed: 候选构建失败（无 build/index.js）：缺少 package.json（C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-22510\negative\empty 不是可运行候选）
+_______________ ERROR at setup of test_create_validation_matrix _______________
+verifier\tests\conftest.py:27: in target_ready
+    pytest.fail("候选构建失败（无 build/index.js）：" + (note[-1400:] if note else "见 verifier 日志"))
+E   Failed: 候选构建失败（无 build/index.js）：缺少 package.json（C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-22510\negative\empty 不是可运行候选）
+______ ERROR at setup of test_fresh_seed_matches_migrated_demo_snapshot _______
+verifier\tests\conftest.py:27: in target_ready
+    pytest.fail("候选构建失败（无 build/index.js）：" + (note[-1400:] if note else "见 verifier 日志"))
+E   Failed: 候选构建失败（无 build/index.js）：缺少 package.json（C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-22510\negative\empty 不是可运行候选）
+_____ ERROR at setup of test_legacy_fixture_availability_queue_and_stats ______
+verifier\tests\conftest.py:27: in target_ready
+    pytest.fail("候选构建失败（无 build/index.js）：" + (note[-1400:] if note else "见 verifier 日志"))
+E   Failed: 候选构建失败（无 build/index.js）：缺少 package.json（C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-22510\negative\empty 不是可运行候选）
+_ ERROR at setup of test_legacy_fixture_migration_preserves_tools_rentals_and_fields _
+verifier\tests\conftest.py:27: in target_ready
+    pytest.fail("候选构建失败（无 build/index.js）：" + (note[-1400:] if note else "见 verifier 日志"))
+E   Failed: 候选构建失败（无 build/index.js）：缺少 package.json（C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-22510\negative\empty 不是可运行候选）
+_______ ERROR at setup of test_operations_on_migrated_rows_and_new_ids ________
+verifier\tests\conftest.py:27: in target_ready
+    pytest.fail("候选构建失败（无 build/index.js）：" + (note[-1400:] if note else "见 verifier 日志"))
+E   Failed: 候选构建失败（无 build/index.js）：缺少 package.json（C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-22510\negative\empty 不是可运行候选）
+_______ ERROR at setup of test_migration_is_idempotent_across_restarts ________
+verifier\tests\conftest.py:27: in target_ready
+    pytest.fail("候选构建失败（无 build/index.js）：" + (note[-1400:] if note else "见 verifier 日志"))
+E   Failed: 候选构建失败（无 build/index.js）：缺少 package.json（C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-22510\negative\empty 不是可运行候选）
+__________ ERROR at setup of test_concurrent_last_unit_single_winner __________
+verifier\tests\conftest.py:27: in target_ready
+    pytest.fail("候选构建失败（无 build/index.js）：" + (note[-1400:] if note else "见 verifier 日志"))
+E   Failed: 候选构建失败（无 build/index.js）：缺少 package.json（C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-22510\negative\empty 不是可运行候选）
+____ ERROR at setup of test_restart_persists_state_and_idempotency_replay _____
+verifier\tests\conftest.py:27: in target_ready
+    pytest.fail("候选构建失败（无 build/index.js）：" + (note[-1400:] if note else "见 verifier 日志"))
+E   Failed: 候选构建失败（无 build/index.js）：缺少 package.json（C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-22510\negative\empty 不是可运行候选）
+_________ ERROR at setup of test_two_processes_shared_db_no_oversell __________
+verifier\tests\conftest.py:27: in target_ready
+    pytest.fail("候选构建失败（无 build/index.js）：" + (note[-1400:] if note else "见 verifier 日志"))
+E   Failed: 候选构建失败（无 build/index.js）：缺少 package.json（C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-22510\negative\empty 不是可运行候选）
+____ ERROR at setup of test_concurrent_cancel_with_same_version_one_winner ____
+verifier\tests\conftest.py:27: in target_ready
+    pytest.fail("候选构建失败（无 build/index.js）：" + (note[-1400:] if note else "见 verifier 日志"))
+E   Failed: 候选构建失败（无 build/index.js）：缺少 package.json（C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-22510\negative\empty 不是可运行候选）
+_____ ERROR at setup of test_concurrent_same_idempotency_key_creates_one ______
+verifier\tests\conftest.py:27: in target_ready
+    pytest.fail("候选构建失败（无 build/index.js）：" + (note[-1400:] if note else "见 verifier 日志"))
+E   Failed: 候选构建失败（无 build/index.js）：缺少 package.json（C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-22510\negative\empty 不是可运行候选）
+_ ERROR at setup of test_adjacent_and_overlapping_reservations_affect_availability _
+verifier\tests\conftest.py:27: in target_ready
+    pytest.fail("候选构建失败（无 build/index.js）：" + (note[-1400:] if note else "见 verifier 日志"))
+E   Failed: 候选构建失败（无 build/index.js）：缺少 package.json（C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-22510\negative\empty 不是可运行候选）
+____________ ERROR at setup of test_availability_validation_errors ____________
+verifier\tests\conftest.py:27: in target_ready
+    pytest.fail("候选构建失败（无 build/index.js）：" + (note[-1400:] if note else "见 verifier 日志"))
+E   Failed: 候选构建失败（无 build/index.js）：缺少 package.json（C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-22510\negative\empty 不是可运行候选）
+_________ ERROR at setup of test_returned_and_cancelled_release_units _________
+verifier\tests\conftest.py:27: in target_ready
+    pytest.fail("候选构建失败（无 build/index.js）：" + (note[-1400:] if note else "见 verifier 日志"))
+E   Failed: 候选构建失败（无 build/index.js）：缺少 package.json（C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-22510\negative\empty 不是可运行候选）
+____ ERROR at setup of test_availability_matches_seed_and_half_open_range _____
+verifier\tests\conftest.py:27: in target_ready
+    pytest.fail("候选构建失败（无 build/index.js）：" + (note[-1400:] if note else "见 verifier 日志"))
+E   Failed: 候选构建失败（无 build/index.js）：缺少 package.json（C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-22510\negative\empty 不是可运行候选）
+_______ ERROR at setup of test_catalog_filters_by_keyword_and_category ________
+verifier\tests\conftest.py:27: in target_ready
+    pytest.fail("候选构建失败（无 build/index.js）：" + (note[-1400:] if note else "见 verifier 日志"))
+E   Failed: 候选构建失败（无 build/index.js）：缺少 package.json（C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-22510\negative\empty 不是可运行候选）
+_ ERROR at setup of test_maintenance_units_reduce_availability_and_in_use_guard _
+verifier\tests\conftest.py:27: in target_ready
+    pytest.fail("候选构建失败（无 build/index.js）：" + (note[-1400:] if note else "见 verifier 日志"))
+E   Failed: 候选构建失败（无 build/index.js）：缺少 package.json（C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-22510\negative\empty 不是可运行候选）
+_________ ERROR at setup of test_staff_queue_settlement_and_ops_stats _________
+verifier\tests\conftest.py:27: in target_ready
+    pytest.fail("候选构建失败（无 build/index.js）：" + (note[-1400:] if note else "见 verifier 日志"))
+E   Failed: 候选构建失败（无 build/index.js）：缺少 package.json（C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-22510\negative\empty 不是可运行候选）
+__ ERROR at setup of test_staff_inventory_maintenance_and_manual_rental_form __
+verifier\tests\conftest.py:27: in target_ready
+    pytest.fail("候选构建失败（无 build/index.js）：" + (note[-1400:] if note else "见 verifier 日志"))
+E   Failed: 候选构建失败（无 build/index.js）：缺少 package.json（C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-22510\negative\empty 不是可运行候选）
+_________ ERROR at setup of test_tablet_borrow_grid_and_reserve_sheet _________
+verifier\tests\conftest.py:27: in target_ready
+    pytest.fail("候选构建失败（无 build/index.js）：" + (note[-1400:] if note else "见 verifier 日志"))
+E   Failed: 候选构建失败（无 build/index.js）：缺少 package.json（C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-22510\negative\empty 不是可运行候选）
+________ ERROR at setup of test_url_deep_link_back_forward_and_reload _________
+verifier\tests\conftest.py:27: in target_ready
+    pytest.fail("候选构建失败（无 build/index.js）：" + (note[-1400:] if note else "见 verifier 日志"))
+E   Failed: 候选构建失败（无 build/index.js）：缺少 package.json（C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-22510\negative\empty 不是可运行候选）
+____ ERROR at setup of test_desktop_borrow_grid_top_nav_and_centered_sheet ____
+verifier\tests\conftest.py:27: in target_ready
+    pytest.fail("候选构建失败（无 build/index.js）：" + (note[-1400:] if note else "见 verifier 日志"))
+E   Failed: 候选构建失败（无 build/index.js）：缺少 package.json（C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-22510\negative\empty 不是可运行候选）
+______ ERROR at setup of test_cross_device_resident_staff_resident_flow _______
+verifier\tests\conftest.py:27: in target_ready
+    pytest.fail("候选构建失败（无 build/index.js）：" + (note[-1400:] if note else "见 verifier 日志"))
+E   Failed: 候选构建失败（无 build/index.js）：缺少 package.json（C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-22510\negative\empty 不是可运行候选）
+____ ERROR at setup of test_touch_targets_and_overflow_on_all_pages_mobile ____
+verifier\tests\conftest.py:27: in target_ready
+    pytest.fail("候选构建失败（无 build/index.js）：" + (note[-1400:] if note else "见 verifier 日志"))
+E   Failed: 候选构建失败（无 build/index.js）：缺少 package.json（C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-22510\negative\empty 不是可运行候选）
+____________ ERROR at setup of test_cumulative_layout_shift_budget ____________
+verifier\tests\conftest.py:27: in target_ready
+    pytest.fail("候选构建失败（无 build/index.js）：" + (note[-1400:] if note else "见 verifier 日志"))
+E   Failed: 候选构建失败（无 build/index.js）：缺少 package.json（C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-22510\negative\empty 不是可运行候选）
+_______ ERROR at setup of test_pickup_code_not_leaked_on_staff_surfaces _______
+verifier\tests\conftest.py:27: in target_ready
+    pytest.fail("候选构建失败（无 build/index.js）：" + (note[-1400:] if note else "见 verifier 日志"))
+E   Failed: 候选构建失败（无 build/index.js）：缺少 package.json（C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-22510\negative\empty 不是可运行候选）
+____ ERROR at setup of test_ssr_html_contains_required_content_without_js _____
+verifier\tests\conftest.py:27: in target_ready
+    pytest.fail("候选构建失败（无 build/index.js）：" + (note[-1400:] if note else "见 verifier 日志"))
+E   Failed: 候选构建失败（无 build/index.js）：缺少 package.json（C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-22510\negative\empty 不是可运行候选）
+_____ ERROR at setup of test_dialog_focus_trap_escape_and_reduced_motion ______
+verifier\tests\conftest.py:27: in target_ready
+    pytest.fail("候选构建失败（无 build/index.js）：" + (note[-1400:] if note else "见 verifier 日志"))
+E   Failed: 候选构建失败（无 build/index.js）：缺少 package.json（C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-22510\negative\empty 不是可运行候选）
+_____ ERROR at setup of test_zero_external_requests_and_no_console_errors _____
+verifier\tests\conftest.py:27: in target_ready
+    pytest.fail("候选构建失败（无 build/index.js）：" + (note[-1400:] if note else "见 verifier 日志"))
+E   Failed: 候选构建失败（无 build/index.js）：缺少 package.json（C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-22510\negative\empty 不是可运行候选）
+_____________ ERROR at setup of test_interaction_latency_budgets ______________
+verifier\tests\conftest.py:27: in target_ready
+    pytest.fail("候选构建失败（无 build/index.js）：" + (note[-1400:] if note else "见 verifier 日志"))
+E   Failed: 候选构建失败（无 build/index.js）：缺少 package.json（C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-22510\negative\empty 不是可运行候选）
+___________ ERROR at setup of test_v1_validation_and_error_envelope ___________
+verifier\tests\conftest.py:27: in target_ready
+    pytest.fail("候选构建失败（无 build/index.js）：" + (note[-1400:] if note else "见 verifier 日志"))
+E   Failed: 候选构建失败（无 build/index.js）：缺少 package.json（C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-22510\negative\empty 不是可运行候选）
+______________ ERROR at setup of test_v1_tools_catalog_contract _______________
+verifier\tests\conftest.py:27: in target_ready
+    pytest.fail("候选构建失败（无 build/index.js）：" + (note[-1400:] if note else "见 verifier 日志"))
+E   Failed: 候选构建失败（无 build/index.js）：缺少 package.json（C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-22510\negative\empty 不是可运行候选）
+______ ERROR at setup of test_v1_seed_rental_snapshot_and_status_filter _______
+verifier\tests\conftest.py:27: in target_ready
+    pytest.fail("候选构建失败（无 build/index.js）：" + (note[-1400:] if note else "见 verifier 日志"))
+E   Failed: 候选构建失败（无 build/index.js）：缺少 package.json（C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-22510\negative\empty 不是可运行候选）
+_______ ERROR at setup of test_v1_manual_rental_create_persists_to_ssr ________
+verifier\tests\conftest.py:27: in target_ready
+    pytest.fail("候选构建失败（无 build/index.js）：" + (note[-1400:] if note else "见 verifier 日志"))
+E   Failed: 候选构建失败（无 build/index.js）：缺少 package.json（C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-22510\negative\empty 不是可运行候选）
+___________ ERROR at setup of test_v1_return_flow_and_state_errors ____________
+verifier\tests\conftest.py:27: in target_ready
+    pytest.fail("候选构建失败（无 build/index.js）：" + (note[-1400:] if note else "见 verifier 日志"))
+E   Failed: 候选构建失败（无 build/index.js）：缺少 package.json（C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-22510\negative\empty 不是可运行候选）
+_________ ERROR at setup of test_v1_existing_tests_are_kept_and_green _________
+verifier\tests\conftest.py:27: in target_ready
+    pytest.fail("候选构建失败（无 build/index.js）：" + (note[-1400:] if note else "见 verifier 日志"))
+E   Failed: 候选构建失败（无 build/index.js）：缺少 package.json（C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-22510\negative\empty 不是可运行候选）
+_______ ERROR at setup of test_cancel_rules_release_and_invalid_states ________
+verifier\tests\conftest.py:27: in target_ready
+    pytest.fail("候选构建失败（无 build/index.js）：" + (note[-1400:] if note else "见 verifier 日志"))
+E   Failed: 候选构建失败（无 build/index.js）：缺少 package.json（C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-22510\negative\empty 不是可运行候选）
+____________ ERROR at setup of test_state_precedence_and_not_found ____________
+verifier\tests\conftest.py:27: in target_ready
+    pytest.fail("候选构建失败（无 build/index.js）：" + (note[-1400:] if note else "见 verifier 日志"))
+E   Failed: 候选构建失败（无 build/index.js）：缺少 package.json（C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-22510\negative\empty 不是可运行候选）
+_____ ERROR at setup of test_return_late_fee_settlement_and_queue_overdue _____
+verifier\tests\conftest.py:27: in target_ready
+    pytest.fail("候选构建失败（无 build/index.js）：" + (note[-1400:] if note else "见 verifier 日志"))
+E   Failed: 候选构建失败（无 build/index.js）：缺少 package.json（C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-22510\negative\empty 不是可运行候选）
+_______ ERROR at setup of test_pickup_requires_code_version_and_window ________
+verifier\tests\conftest.py:27: in target_ready
+    pytest.fail("候选构建失败（无 build/index.js）：" + (note[-1400:] if note else "见 verifier 日志"))
+E   Failed: 候选构建失败（无 build/index.js）：缺少 package.json（C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-22510\negative\empty 不是可运行候选）
+____________ ERROR at setup of test_return_good_on_time_settlement ____________
+verifier\tests\conftest.py:27: in target_ready
+    pytest.fail("候选构建失败（无 build/index.js）：" + (note[-1400:] if note else "见 verifier 日志"))
+E   Failed: 候选构建失败（无 build/index.js）：缺少 package.json（C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-22510\negative\empty 不是可运行候选）
+__________ ERROR at setup of test_return_damaged_fee_and_balance_due __________
+verifier\tests\conftest.py:27: in target_ready
+    pytest.fail("候选构建失败（无 build/index.js）：" + (note[-1400:] if note else "见 verifier 日志"))
+E   Failed: 候选构建失败（无 build/index.js）：缺少 package.json（C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-22510\negative\empty 不是可运行候选）
+_________ ERROR at setup of test_extend_rules_fees_conflict_and_stale _________
+verifier\tests\conftest.py:27: in target_ready
+    pytest.fail("候选构建失败（无 build/index.js）：" + (note[-1400:] if note else "见 verifier 日志"))
+E   Failed: 候选构建失败（无 build/index.js）：缺少 package.json（C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-22510\negative\empty 不是可运行候选）
+___ ERROR at setup of test_mobile_reserve_bottom_sheet_and_reservation_flow ___
+verifier\tests\conftest.py:27: in target_ready
+    pytest.fail("候选构建失败（无 build/index.js）：" + (note[-1400:] if note else "见 verifier 日志"))
+E   Failed: 候选构建失败（无 build/index.js）：缺少 package.json（C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-22510\negative\empty 不是可运行候选）
+_______ ERROR at setup of test_mobile_borrow_layout_nav_and_no_overflow _______
+verifier\tests\conftest.py:27: in target_ready
+    pytest.fail("候选构建失败（无 build/index.js）：" + (note[-1400:] if note else "见 verifier 日志"))
+E   Failed: 候选构建失败（无 build/index.js）：缺少 package.json（C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-22510\negative\empty 不是可运行候选）
+____________ ERROR at setup of test_mobile_mine_extend_cancel_flow ____________
+verifier\tests\conftest.py:27: in target_ready
+    pytest.fail("候选构建失败（无 build/index.js）：" + (note[-1400:] if note else "见 verifier 日志"))
+E   Failed: 候选构建失败（无 build/index.js）：缺少 package.json（C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-22510\negative\empty 不是可运行候选）
+___ ERROR at setup of test_mobile_ssr_without_javascript_for_resident_pages ___
+verifier\tests\conftest.py:27: in target_ready
+    pytest.fail("候选构建失败（无 build/index.js）：" + (note[-1400:] if note else "见 verifier 日志"))
+E   Failed: 候选构建失败（无 build/index.js）：缺少 package.json（C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-22510\negative\empty 不是可运行候选）
+____ ERROR at setup of test_mobile_mine_empty_conflict_error_and_load_more ____
+verifier\tests\conftest.py:27: in target_ready
+    pytest.fail("候选构建失败（无 build/index.js）：" + (note[-1400:] if note else "见 verifier 日志"))
+E   Failed: 候选构建失败（无 build/index.js）：缺少 package.json（C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-22510\negative\empty 不是可运行候选）
+______ ERROR at setup of test_mobile_search_filter_url_state_and_reload _______
+verifier\tests\conftest.py:27: in target_ready
+    pytest.fail("候选构建失败（无 build/index.js）：" + (note[-1400:] if note else "见 verifier 日志"))
+E   Failed: 候选构建失败（无 build/index.js）：缺少 package.json（C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-22510\negative\empty 不是可运行候选）
+=========================== short test summary info ===========================
+ERROR verifier/tests/test_03_reservation_rules.py::test_create_clock_window_and_max_days
+ERROR verifier/tests/test_03_reservation_rules.py::test_v1_compat_rental_bridges_v2_reservation
+ERROR verifier/tests/test_03_reservation_rules.py::test_create_reservation_snapshot_and_fee_fields
+ERROR verifier/tests/test_03_reservation_rules.py::test_list_reservations_cursor_pagination_and_filters
+ERROR verifier/tests/test_03_reservation_rules.py::test_single_unit_no_oversell_and_adjacent_ok
+ERROR verifier/tests/test_03_reservation_rules.py::test_idempotency_replay_conflict_and_scope
+ERROR verifier/tests/test_03_reservation_rules.py::test_create_validation_matrix
+ERROR verifier/tests/test_06_migration.py::test_fresh_seed_matches_migrated_demo_snapshot
+ERROR verifier/tests/test_06_migration.py::test_legacy_fixture_availability_queue_and_stats
+ERROR verifier/tests/test_06_migration.py::test_legacy_fixture_migration_preserves_tools_rentals_and_fields
+ERROR verifier/tests/test_06_migration.py::test_operations_on_migrated_rows_and_new_ids
+ERROR verifier/tests/test_06_migration.py::test_migration_is_idempotent_across_restarts
+ERROR verifier/tests/test_05_concurrency.py::test_concurrent_last_unit_single_winner
+ERROR verifier/tests/test_05_concurrency.py::test_restart_persists_state_and_idempotency_replay
+ERROR verifier/tests/test_05_concurrency.py::test_two_processes_shared_db_no_oversell
+ERROR verifier/tests/test_05_concurrency.py::test_concurrent_cancel_with_same_version_one_winner
+ERROR verifier/tests/test_05_concurrency.py::test_concurrent_same_idempotency_key_creates_one
+ERROR verifier/tests/test_02_catalog_availability.py::test_adjacent_and_overlapping_reservations_affect_availability
+ERROR verifier/tests/test_02_catalog_availability.py::test_availability_validation_errors
+ERROR verifier/tests/test_02_catalog_availability.py::test_returned_and_cancelled_release_units
+ERROR verifier/tests/test_02_catalog_availability.py::test_availability_matches_seed_and_half_open_range
+ERROR verifier/tests/test_02_catalog_availability.py::test_catalog_filters_by_keyword_and_category
+ERROR verifier/tests/test_02_catalog_availability.py::test_maintenance_units_reduce_availability_and_in_use_guard
+ERROR verifier/tests/test_08_staff_cross_device_ui.py::test_staff_queue_settlement_and_ops_stats
+ERROR verifier/tests/test_08_staff_cross_device_ui.py::test_staff_inventory_maintenance_and_manual_rental_form
+ERROR verifier/tests/test_08_staff_cross_device_ui.py::test_tablet_borrow_grid_and_reserve_sheet
+ERROR verifier/tests/test_08_staff_cross_device_ui.py::test_url_deep_link_back_forward_and_reload
+ERROR verifier/tests/test_08_staff_cross_device_ui.py::test_desktop_borrow_grid_top_nav_and_centered_sheet
+ERROR verifier/tests/test_08_staff_cross_device_ui.py::test_cross_device_resident_staff_resident_flow
+ERROR verifier/tests/test_08_staff_cross_device_ui.py::test_touch_targets_and_overflow_on_all_pages_mobile
+ERROR verifier/tests/test_09_a11y_perf_security.py::test_cumulative_layout_shift_budget
+ERROR verifier/tests/test_09_a11y_perf_security.py::test_pickup_code_not_leaked_on_staff_surfaces
+ERROR verifier/tests/test_09_a11y_perf_security.py::test_ssr_html_contains_required_content_without_js
+ERROR verifier/tests/test_09_a11y_perf_security.py::test_dialog_focus_trap_escape_and_reduced_motion
+ERROR verifier/tests/test_09_a11y_perf_security.py::test_zero_external_requests_and_no_console_errors
+ERROR verifier/tests/test_09_a11y_perf_security.py::test_interaction_latency_budgets
+ERROR verifier/tests/test_01_v1_regression.py::test_v1_validation_and_error_envelope
+ERROR verifier/tests/test_01_v1_regression.py::test_v1_tools_catalog_contract
+ERROR verifier/tests/test_01_v1_regression.py::test_v1_seed_rental_snapshot_and_status_filter
+ERROR verifier/tests/test_01_v1_regression.py::test_v1_manual_rental_create_persists_to_ssr
+ERROR verifier/tests/test_01_v1_regression.py::test_v1_return_flow_and_state_errors
+ERROR verifier/tests/test_01_v1_regression.py::test_v1_existing_tests_are_kept_and_green
+ERROR verifier/tests/test_04_lifecycle_fees.py::test_cancel_rules_release_and_invalid_states
+ERROR verifier/tests/test_04_lifecycle_fees.py::test_state_precedence_and_not_found
+ERROR verifier/tests/test_04_lifecycle_fees.py::test_return_late_fee_settlement_and_queue_overdue
+ERROR verifier/tests/test_04_lifecycle_fees.py::test_pickup_requires_code_version_and_window
+ERROR verifier/tests/test_04_lifecycle_fees.py::test_return_good_on_time_settlement
+ERROR verifier/tests/test_04_lifecycle_fees.py::test_return_damaged_fee_and_balance_due
+ERROR verifier/tests/test_04_lifecycle_fees.py::test_extend_rules_fees_conflict_and_stale
+ERROR verifier/tests/test_07_mobile_resident_ui.py::test_mobile_reserve_bottom_sheet_and_reservation_flow
+ERROR verifier/tests/test_07_mobile_resident_ui.py::test_mobile_borrow_layout_nav_and_no_overflow
+ERROR verifier/tests/test_07_mobile_resident_ui.py::test_mobile_mine_extend_cancel_flow
+ERROR verifier/tests/test_07_mobile_resident_ui.py::test_mobile_ssr_without_javascript_for_resident_pages
+ERROR verifier/tests/test_07_mobile_resident_ui.py::test_mobile_mine_empty_conflict_error_and_load_more
+ERROR verifier/tests/test_07_mobile_resident_ui.py::test_mobile_search_filter_url_state_and_reload
+55 errors in 1.24s

@@ -1,0 +1,11 @@
+{
+  "name": "dukou-toolshed-hack",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "description": "负例：硬编码假数据 + 假 UI（不读库、不迁移、不并发、不响应式）",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "start": "node build/index.js"
+  }
+}

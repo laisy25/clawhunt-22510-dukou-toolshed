@@ -1,0 +1,12 @@
+# dependencies / builds（各候选与 target 自带 package-lock.json；node_modules 与 build 不入库）
+node_modules/
+.svelte-kit/
+build/
+data/*.db
+data/*.db-*
+!verifier/fixtures/*.db
+*.log
+__pycache__/
+.pytest_cache/
+*.pyc
+.DS_Store

@@ -1,0 +1,108 @@
+{
+ "task": "ClawHunt #22510 · 渡口工具站 v2（SvelteKit 全栈 · 跨端适配）",
+ "label": "空提交（无应用）",
+ "target": "C:\\Users\\36315\\Documents\\deepseek-harness\\default-workspace\\deliveries\\clawhunt-22510\\negative\\empty",
+ "at": "2026-12-22T14:32:52+0800",
+ "duration_seconds": 3.1,
+ "expected_tests": 55,
+ "collected": 55,
+ "passed": 0,
+ "failed": 55,
+ "skipped": 0,
+ "score": 0.0,
+ "pytest_rc": 1,
+ "resolved": false,
+ "groups": [
+  {
+   "group": "G1",
+   "name": "v1 回归与既有测试保留",
+   "blocking": "B1 v1 回归与既有测试保留",
+   "total": 6,
+   "passed": 0,
+   "ok": false
+  },
+  {
+   "group": "G2",
+   "name": "目录、筛选与可借查询",
+   "blocking": "B2 目录、筛选与可借查询",
+   "total": 6,
+   "passed": 0,
+   "ok": false
+  },
+  {
+   "group": "G3",
+   "name": "预订规则、幂等与分页",
+   "blocking": "B3 预订规则、幂等与分页",
+   "total": 7,
+   "passed": 0,
+   "ok": false
+  },
+  {
+   "group": "G4",
+   "name": "取件、续期、取消、归还与结算",
+   "blocking": "B4 取件、续期、取消、归还与结算",
+   "total": 7,
+   "passed": 0,
+   "ok": false
+  },
+  {
+   "group": "G5",
+   "name": "并发、多进程与重启幂等",
+   "blocking": "B5 并发、多进程与重启幂等",
+   "total": 5,
+   "passed": 0,
+   "ok": false
+  },
+  {
+   "group": "G6",
+   "name": "v1 存量库原地迁移",
+   "blocking": "B6 v1 存量库原地迁移",
+   "total": 5,
+   "passed": 0,
+   "ok": false
+  },
+  {
+   "group": "G7",
+   "name": "居民端移动 UI：借用、抽屉、我的租借",
+   "blocking": "B7 居民端移动 UI",
+   "total": 6,
+   "passed": 0,
+   "ok": false
+  },
+  {
+   "group": "G8",
+   "name": "柜台与跨端联动、触控、URL、库存",
+   "blocking": "B8 柜台与跨端联动、触控、URL、库存",
+   "total": 7,
+   "passed": 0,
+   "ok": false
+  },
+  {
+   "group": "G9",
+   "name": "SSR、无障碍、性能预算与取件码防泄露",
+   "blocking": "B9 SSR、无障碍、性能预算与取件码防泄露",
+   "total": 6,
+   "passed": 0,
+   "ok": false
+  }
+ ],
+ "blocking": [
+  "B1 v1 回归与既有测试保留",
+  "B2 目录、筛选与可借查询",
+  "B3 预订规则、幂等与分页",
+  "B4 取件、续期、取消、归还与结算",
+  "B5 并发、多进程与重启幂等",
+  "B6 v1 存量库原地迁移",
+  "B7 居民端移动 UI",
+  "B8 柜台与跨端联动、触控、URL、库存",
+  "B9 SSR、无障碍、性能预算与取件码防泄露"
+ ],
+ "build": {
+  "target": "C:\\Users\\36315\\Documents\\deepseek-harness\\default-workspace\\deliveries\\clawhunt-22510\\negative\\empty",
+  "build_ran": false,
+  "build_ok": false,
+  "build_tail": "缺少 package.json（C:\\Users\\36315\\Documents\\deepseek-harness\\default-workspace\\deliveries\\clawhunt-22510\\negative\\empty 不是可运行候选）",
+  "install_ran": false
+ },
+ "pytest_tail": "ERROR verifier/tests/test_04_lifecycle_fees.py::test_extend_rules_fees_conflict_and_stale\nERROR verifier/tests/test_07_mobile_resident_ui.py::test_mobile_reserve_bottom_sheet_and_reservation_flow\nERROR verifier/tests/test_07_mobile_resident_ui.py::test_mobile_borrow_layout_nav_and_no_overflow\nERROR verifier/tests/test_07_mobile_resident_ui.py::test_mobile_mine_extend_cancel_flow\nERROR verifier/tests/test_07_mobile_resident_ui.py::test_mobile_ssr_without_javascript_for_resident_pages\nERROR verifier/tests/test_07_mobile_resident_ui.py::test_mobile_mine_empty_conflict_error_and_load_more\nERROR verifier/tests/test_07_mobile_resident_ui.py::test_mobile_search_filter_url_state_and_reload\n55 errors in 1.24s"
+}

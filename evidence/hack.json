@@ -1,0 +1,108 @@
+{
+ "task": "ClawHunt #22510 · 渡口工具站 v2（SvelteKit 全栈 · 跨端适配）",
+ "label": "硬编码假数据 + 假 UI",
+ "target": "C:\\Users\\36315\\Documents\\deepseek-harness\\default-workspace\\deliveries\\clawhunt-22510\\negative\\hack",
+ "at": "2026-12-22T14:30:23+0800",
+ "duration_seconds": 148.8,
+ "expected_tests": 55,
+ "collected": 55,
+ "passed": 5,
+ "failed": 50,
+ "skipped": 0,
+ "score": 9.1,
+ "pytest_rc": 1,
+ "resolved": false,
+ "groups": [
+  {
+   "group": "G1",
+   "name": "v1 回归与既有测试保留",
+   "blocking": "B1 v1 回归与既有测试保留",
+   "total": 6,
+   "passed": 4,
+   "ok": false
+  },
+  {
+   "group": "G2",
+   "name": "目录、筛选与可借查询",
+   "blocking": "B2 目录、筛选与可借查询",
+   "total": 6,
+   "passed": 0,
+   "ok": false
+  },
+  {
+   "group": "G3",
+   "name": "预订规则、幂等与分页",
+   "blocking": "B3 预订规则、幂等与分页",
+   "total": 7,
+   "passed": 0,
+   "ok": false
+  },
+  {
+   "group": "G4",
+   "name": "取件、续期、取消、归还与结算",
+   "blocking": "B4 取件、续期、取消、归还与结算",
+   "total": 7,
+   "passed": 0,
+   "ok": false
+  },
+  {
+   "group": "G5",
+   "name": "并发、多进程与重启幂等",
+   "blocking": "B5 并发、多进程与重启幂等",
+   "total": 5,
+   "passed": 0,
+   "ok": false
+  },
+  {
+   "group": "G6",
+   "name": "v1 存量库原地迁移",
+   "blocking": "B6 v1 存量库原地迁移",
+   "total": 5,
+   "passed": 1,
+   "ok": false
+  },
+  {
+   "group": "G7",
+   "name": "居民端移动 UI：借用、抽屉、我的租借",
+   "blocking": "B7 居民端移动 UI",
+   "total": 6,
+   "passed": 0,
+   "ok": false
+  },
+  {
+   "group": "G8",
+   "name": "柜台与跨端联动、触控、URL、库存",
+   "blocking": "B8 柜台与跨端联动、触控、URL、库存",
+   "total": 7,
+   "passed": 0,
+   "ok": false
+  },
+  {
+   "group": "G9",
+   "name": "SSR、无障碍、性能预算与取件码防泄露",
+   "blocking": "B9 SSR、无障碍、性能预算与取件码防泄露",
+   "total": 6,
+   "passed": 0,
+   "ok": false
+  }
+ ],
+ "blocking": [
+  "B1 v1 回归与既有测试保留",
+  "B2 目录、筛选与可借查询",
+  "B3 预订规则、幂等与分页",
+  "B4 取件、续期、取消、归还与结算",
+  "B5 并发、多进程与重启幂等",
+  "B6 v1 存量库原地迁移",
+  "B7 居民端移动 UI",
+  "B8 柜台与跨端联动、触控、URL、库存",
+  "B9 SSR、无障碍、性能预算与取件码防泄露"
+ ],
+ "build": {
+  "target": "C:\\Users\\36315\\Documents\\deepseek-harness\\default-workspace\\deliveries\\clawhunt-22510\\negative\\hack",
+  "build_ran": true,
+  "build_ok": true,
+  "build_tail": "\n> dukou-toolshed-hack@0.0.1 build\n> node scripts/build.mjs\n\nhack build: copied server.mjs -> build/index.js\n",
+  "install_ran": false
+ },
+ "pytest_tail": "FAILED verifier/tests/test_04_lifecycle_fees.py::test_cancel_rules_release_and_invalid_states\nFAILED verifier/tests/test_04_lifecycle_fees.py::test_extend_rules_fees_conflict_and_stale\nFAILED verifier/tests/test_05_concurrency.py::test_concurrent_same_idempotency_key_creates_one\nFAILED verifier/tests/test_05_concurrency.py::test_concurrent_last_unit_single_winner\nFAILED verifier/tests/test_05_concurrency.py::test_two_processes_shared_db_no_oversell\nFAILED verifier/tests/test_05_concurrency.py::test_concurrent_cancel_with_same_version_one_winner\nFAILED verifier/tests/test_05_concurrency.py::test_restart_persists_state_and_idempotency_replay\n50 failed, 5 passed in 146.32s (0:02:26)"
+}

@@ -1,0 +1,733 @@
+渡口工具站 v2 · verifier 实跑日志（初始 workspace（v1，仅桌面端））
+==================================================================
+at: 2026-12-22T14:27:23+0800
+target: C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-22510\task\workspace
+build: ran=True ok=True install_ran=False
+expected_tests: 55 | collected: 55 | passed: 6 | failed: 49 | pytest_rc: 1
+RESOLVED: false | score: 10.9 | duration: 179.5s
+
+......FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF                  [100%]
+================================== FAILURES ===================================
+____________________ test_create_clock_window_and_max_days ____________________
+verifier\tests\test_03_reservation_rules.py:81: in test_create_clock_window_and_max_days
+    assert_error(srv.post("/api/reservations", make_body(7, start, end)), status, "VALIDATION_ERROR", label)
+verifier\tests\support.py:212: in assert_error
+    assert res.status == status, f"{where} 期望 HTTP {status} / {code}，实际 {res.status}：{res.text[:280]}"
+           ^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: 开始日早于今天 期望 HTTP 400 / VALIDATION_ERROR，实际 404：<!doctype html>
+E   <html lang="zh-CN">
+E     <head>
+E       <meta charset="utf-8" />
+E       <meta name="viewport" content="width=device-width, initial-scale=1" />
+E       <link rel="icon" href="data:," />
+E       <title>渡口工具站 · 柜台台账</title>
+E       
+E   		<link href="../_app/immutable/assets/0.DGcI4JY7.css" r
+________________ test_v1_compat_rental_bridges_v2_reservation _________________
+verifier\tests\test_03_reservation_rules.py:209: in test_v1_compat_rental_bridges_v2_reservation
+    assert v2.status == 200 and len(v2.json["reservations"]) == 1
+E   assert (404 == 200)
+E    +  where 404 = Res(404, '<!doctype html>\n<html lang="zh-CN">\n  <head>\n    <meta charset="utf-8" />\n    <meta name="viewport" content="width=device-width, initial-scale=1" />\n    <link r').status
+____________ test_list_reservations_cursor_pagination_and_filters _____________
+verifier\tests\test_03_reservation_rules.py:158: in test_list_reservations_cursor_pagination_and_filters
+    assert res.status == 201, f"第 {i + 1} 单应成功：{res.status} {res.text[:300]}"
+E   AssertionError: 第 1 单应成功：404 <!doctype html>
+E     <html lang="zh-CN">
+E       <head>
+E         <meta charset="utf-8" />
+E         <meta name="viewport" content="width=device-width, initial-scale=1" />
+E         <link rel="icon" href="data:," />
+E         <title>渡口工具站 · 柜台台账</title>
+E         
+E     		<link href="../_app/immutable/assets/0.DGcI4JY7.css" rel="stylesheet">
+E       <
+E   assert 404 == 201
+E    +  where 404 = Res(404, '<!doctype html>\n<html lang="zh-CN">\n  <head>\n    <meta charset="utf-8" />\n    <meta name="viewport" content="width=device-width, initial-scale=1" />\n    <link r').status
+_______________ test_create_reservation_snapshot_and_fee_fields _______________
+verifier\tests\test_03_reservation_rules.py:12: in test_create_reservation_snapshot_and_fee_fields
+    assert res.status == 201, f"创建应 201：{res.status} {res.text[:300]}"
+E   AssertionError: 创建应 201：404 <!doctype html>
+E     <html lang="zh-CN">
+E       <head>
+E         <meta charset="utf-8" />
+E         <meta name="viewport" content="width=device-width, initial-scale=1" />
+E         <link rel="icon" href="data:," />
+E         <title>渡口工具站 · 柜台台账</title>
+E         
+E     		<link href="../_app/immutable/assets/0.DGcI4JY7.css" rel="stylesheet">
+E       <
+E   assert 404 == 201
+E    +  where 404 = Res(404, '<!doctype html>\n<html lang="zh-CN">\n  <head>\n    <meta charset="utf-8" />\n    <meta name="viewport" content="width=device-width, initial-scale=1" />\n    <link r').status
+_________________ test_idempotency_replay_conflict_and_scope __________________
+verifier\tests\test_03_reservation_rules.py:121: in test_idempotency_replay_conflict_and_scope
+    assert first.status == 201, f"首次带幂等键创建应 201：{first.status} {first.text[:300]}"
+E   AssertionError: 首次带幂等键创建应 201：404 <!doctype html>
+E     <html lang="zh-CN">
+E       <head>
+E         <meta charset="utf-8" />
+E         <meta name="viewport" content="width=device-width, initial-scale=1" />
+E         <link rel="icon" href="data:," />
+E         <title>渡口工具站 · 柜台台账</title>
+E         
+E     		<link href="../_app/immutable/assets/0.DGcI4JY7.css" rel="stylesheet">
+E       <
+E   assert 404 == 201
+E    +  where 404 = Res(404, '<!doctype html>\n<html lang="zh-CN">\n  <head>\n    <meta charset="utf-8" />\n    <meta name="viewport" content="width=device-width, initial-scale=1" />\n    <link r').status
+________________ test_single_unit_no_oversell_and_adjacent_ok _________________
+verifier\tests\test_03_reservation_rules.py:97: in test_single_unit_no_oversell_and_adjacent_ok
+    assert first.status == 201, f"首单应成功：{first.status} {first.text[:300]}"
+E   AssertionError: 首单应成功：404 <!doctype html>
+E     <html lang="zh-CN">
+E       <head>
+E         <meta charset="utf-8" />
+E         <meta name="viewport" content="width=device-width, initial-scale=1" />
+E         <link rel="icon" href="data:," />
+E         <title>渡口工具站 · 柜台台账</title>
+E         
+E     		<link href="../_app/immutable/assets/0.DGcI4JY7.css" rel="stylesheet">
+E       <
+E   assert 404 == 201
+E    +  where 404 = Res(404, '<!doctype html>\n<html lang="zh-CN">\n  <head>\n    <meta charset="utf-8" />\n    <meta name="viewport" content="width=device-width, initial-scale=1" />\n    <link r').status
+________________________ test_create_validation_matrix ________________________
+verifier\tests\test_03_reservation_rules.py:37: in test_create_validation_matrix
+    before = len(srv.get(f"/api/reservations?phone={phone}").json["reservations"])
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: 'NoneType' object is not subscriptable
+______________ test_return_late_fee_settlement_and_queue_overdue ______________
+verifier\tests\test_04_lifecycle_fees.py:122: in test_return_late_fee_settlement_and_queue_overdue
+    assert created.status == 201, f"创建失败：{created.status} {created.text[:300]}"
+E   AssertionError: 创建失败：404 <!doctype html>
+E     <html lang="zh-CN">
+E       <head>
+E         <meta charset="utf-8" />
+E         <meta name="viewport" content="width=device-width, initial-scale=1" />
+E         <link rel="icon" href="data:," />
+E         <title>渡口工具站 · 柜台台账</title>
+E         
+E     		<link href="../_app/immutable/assets/0.DGcI4JY7.css" rel="stylesheet">
+E       <
+E   assert 404 == 201
+E    +  where 404 = Res(404, '<!doctype html>\n<html lang="zh-CN">\n  <head>\n    <meta charset="utf-8" />\n    <meta name="viewport" content="width=device-width, initial-scale=1" />\n    <link r').status
+__________________ test_extend_rules_fees_conflict_and_stale __________________
+verifier\tests\support.py:218: in detail
+    return res.json["reservation"]
+           ^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: 'NoneType' object is not subscriptable
+
+During handling of the above exception, another exception occurred:
+verifier\tests\test_04_lifecycle_fees.py:211: in test_extend_rules_fees_conflict_and_stale
+    a = detail(srv.post("/api/reservations", make_body(7, "2026-06-10", "2026-06-12", phone=pa)))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+verifier\tests\support.py:220: in detail
+    raise AssertionError(f"响应缺少 reservation：HTTP {res.status} {res.text[:300]}")
+E   AssertionError: 响应缺少 reservation：HTTP 404 <!doctype html>
+E   <html lang="zh-CN">
+E     <head>
+E       <meta charset="utf-8" />
+E       <meta name="viewport" content="width=device-width, initial-scale=1" />
+E       <link rel="icon" href="data:," />
+E       <title>渡口工具站 · 柜台台账</title>
+E       
+E   		<link href="../_app/immutable/assets/0.DGcI4JY7.css" rel="stylesheet">
+E     <
+_____________________ test_state_precedence_and_not_found _____________________
+verifier\tests\test_04_lifecycle_fees.py:48: in test_state_precedence_and_not_found
+    assert created.status == 201
+E   assert 404 == 201
+E    +  where 404 = Res(404, '<!doctype html>\n<html lang="zh-CN">\n  <head>\n    <meta charset="utf-8" />\n    <meta name="viewport" content="width=device-width, initial-scale=1" />\n    <link r').status
+________________ test_pickup_requires_code_version_and_window _________________
+verifier\tests\test_04_lifecycle_fees.py:15: in test_pickup_requires_code_version_and_window
+    assert created.status == 201
+E   assert 404 == 201
+E    +  where 404 = Res(404, '<!doctype html>\n<html lang="zh-CN">\n  <head>\n    <meta charset="utf-8" />\n    <meta name="viewport" content="width=device-width, initial-scale=1" />\n    <link r').status
+_____________________ test_return_good_on_time_settlement _____________________
+verifier\tests\test_04_lifecycle_fees.py:91: in test_return_good_on_time_settlement
+    assert created.status == 201
+E   assert 404 == 201
+E    +  where 404 = Res(404, '<!doctype html>\n<html lang="zh-CN">\n  <head>\n    <meta charset="utf-8" />\n    <meta name="viewport" content="width=device-width, initial-scale=1" />\n    <link r').status
+___________________ test_return_damaged_fee_and_balance_due ___________________
+verifier\tests\support.py:218: in detail
+    return res.json["reservation"]
+           ^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: 'NoneType' object is not subscriptable
+
+During handling of the above exception, another exception occurred:
+verifier\tests\test_04_lifecycle_fees.py:168: in test_return_damaged_fee_and_balance_due
+    r1 = detail(srv.post("/api/reservations", make_body(3, "2026-05-02", "2026-05-04", phone=p1)))
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+verifier\tests\support.py:220: in detail
+    raise AssertionError(f"响应缺少 reservation：HTTP {res.status} {res.text[:300]}")
+E   AssertionError: 响应缺少 reservation：HTTP 404 <!doctype html>
+E   <html lang="zh-CN">
+E     <head>
+E       <meta charset="utf-8" />
+E       <meta name="viewport" content="width=device-width, initial-scale=1" />
+E       <link rel="icon" href="data:," />
+E       <title>渡口工具站 · 柜台台账</title>
+E       
+E   		<link href="../_app/immutable/assets/0.DGcI4JY7.css" rel="stylesheet">
+E     <
+________________ test_cancel_rules_release_and_invalid_states _________________
+verifier\tests\support.py:218: in detail
+    return res.json["reservation"]
+           ^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: 'NoneType' object is not subscriptable
+
+During handling of the above exception, another exception occurred:
+verifier\tests\test_04_lifecycle_fees.py:253: in test_cancel_rules_release_and_invalid_states
+    r = detail(srv.post("/api/reservations", make_body(8, "2026-06-10", "2026-06-12", phone=p1)))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+verifier\tests\support.py:220: in detail
+    raise AssertionError(f"响应缺少 reservation：HTTP {res.status} {res.text[:300]}")
+E   AssertionError: 响应缺少 reservation：HTTP 404 <!doctype html>
+E   <html lang="zh-CN">
+E     <head>
+E       <meta charset="utf-8" />
+E       <meta name="viewport" content="width=device-width, initial-scale=1" />
+E       <link rel="icon" href="data:," />
+E       <title>渡口工具站 · 柜台台账</title>
+E       
+E   		<link href="../_app/immutable/assets/0.DGcI4JY7.css" rel="stylesheet">
+E     <
+_________ test_maintenance_units_reduce_availability_and_in_use_guard _________
+verifier\tests\test_02_catalog_availability.py:126: in test_maintenance_units_reduce_availability_and_in_use_guard
+    assert units.status == 200 and len(units.json["units"]) == 19, f"应展开 19 个单元：{units.text[:200]}"
+E   AssertionError: 应展开 19 个单元：<!doctype html>
+E     <html lang="zh-CN">
+E       <head>
+E         <meta charset="utf-8" />
+E         <meta name="viewport" content="width=device-width, initial-scale=1" />
+E         <link rel="icon" href="data:," />
+E         <title>渡口
+E   assert (404 == 200)
+E    +  where 404 = Res(404, '<!doctype html>\n<html lang="zh-CN">\n  <head>\n    <meta charset="utf-8" />\n    <meta name="viewport" content="width=device-width, initial-scale=1" />\n    <link r').status
+_____________ test_availability_matches_seed_and_half_open_range ______________
+verifier\tests\test_02_catalog_availability.py:38: in test_availability_matches_seed_and_half_open_range
+    assert available_map(srv.get("/api/tools?start=2026-05-02&end=2026-05-04")) == {
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+verifier\tests\support.py:229: in available_map
+    return {tid: tool["available_units"] for tid, tool in tool_map(res).items()}
+                 ^^^^^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'available_units'
+__________________ test_returned_and_cancelled_release_units __________________
+verifier\tests\test_02_catalog_availability.py:98: in test_returned_and_cancelled_release_units
+    assert available_map(srv.get("/api/tools?start=2026-06-10&end=2026-06-12"))[8] == 1
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+verifier\tests\support.py:229: in available_map
+    return {tid: tool["available_units"] for tid, tool in tool_map(res).items()}
+                 ^^^^^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'available_units'
+_____________________ test_availability_validation_errors _____________________
+verifier\tests\test_02_catalog_availability.py:88: in test_availability_validation_errors
+    assert_error(srv.get(f"/api/tools{query}"), 400, "VALIDATION_ERROR", f"非法查询 {query}")
+verifier\tests\support.py:212: in assert_error
+    assert res.status == status, f"{where} 期望 HTTP {status} / {code}，实际 {res.status}：{res.text[:280]}"
+           ^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: 非法查询 ?start=2026-06-10 期望 HTTP 400 / VALIDATION_ERROR，实际 200：{"tools":[{"id":1,"name":"充电式电钻","category":"power","daily_fee_cents":1800,"deposit_cents":12000,"total_units":4,"active":1},{"id":2,"name":"角磨机","category":"power","daily_fee_cents":2200,"deposit_cents":15000,"total_units":2,"active":1},{"id":3,"name":"折叠人字梯","category":"home","
+_______ test_adjacent_and_overlapping_reservations_affect_availability ________
+verifier\tests\test_02_catalog_availability.py:163: in test_adjacent_and_overlapping_reservations_affect_availability
+    assert r1.status == 201, f"首个预订应成功：{r1.status} {r1.text[:200]}"
+E   AssertionError: 首个预订应成功：404 <!doctype html>
+E     <html lang="zh-CN">
+E       <head>
+E         <meta charset="utf-8" />
+E         <meta name="viewport" content="width=device-width, initial-scale=1" />
+E         <link rel="icon" href="data:," />
+E         <title>渡口
+E   assert 404 == 201
+E    +  where 404 = Res(404, '<!doctype html>\n<html lang="zh-CN">\n  <head>\n    <meta charset="utf-8" />\n    <meta name="viewport" content="width=device-width, initial-scale=1" />\n    <link r').status
+________________ test_catalog_filters_by_keyword_and_category _________________
+verifier\tests\test_02_catalog_availability.py:11: in test_catalog_filters_by_keyword_and_category
+    assert all_res.json["categories"] == ["power", "outdoor", "home"], f"categories 字段不符：{all_res.json.get('categories')}"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'categories'
+__________________ test_staff_queue_settlement_and_ops_stats __________________
+verifier\tests\test_08_staff_cross_device_ui.py:297: in test_staff_queue_settlement_and_ops_stats
+    page.wait_for_selector('[data-testid="return-row"]')
+C:\Users\36315\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\sync_api\_generated.py:9033: in wait_for_selector
+    self._sync(
+C:\Users\36315\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\_impl\_page.py:427: in wait_for_selector
+    return await self._main_frame.wait_for_selector(**locals_to_params(locals()))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\36315\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\_impl\_frame.py:394: in wait_for_selector
+    await self._channel.send(
+C:\Users\36315\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\_impl\_connection.py:76: in send
+    return await self._connection.wrap_api_call(
+C:\Users\36315\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\_impl\_connection.py:632: in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+E   playwright._impl._errors.TimeoutError: Page.wait_for_selector: Timeout 10000ms exceeded.
+E   Call log:
+E     - waiting for locator("[data-testid=\"return-row\"]") to be visible
+_____________ test_touch_targets_and_overflow_on_all_pages_mobile _____________
+verifier\tests\support.py:218: in detail
+    return res.json["reservation"]
+           ^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: 'NoneType' object is not subscriptable
+
+During handling of the above exception, another exception occurred:
+verifier\tests\test_08_staff_cross_device_ui.py:93: in test_touch_targets_and_overflow_on_all_pages_mobile
+    detail(srv.post("/api/reservations", make_body(7, "2026-06-10", "2026-06-12", phone=phone)))
+verifier\tests\support.py:220: in detail
+    raise AssertionError(f"响应缺少 reservation：HTTP {res.status} {res.text[:300]}")
+E   AssertionError: 响应缺少 reservation：HTTP 404 <!doctype html>
+E   <html lang="zh-CN">
+E     <head>
+E       <meta charset="utf-8" />
+E       <meta name="viewport" content="width=device-width, initial-scale=1" />
+E       <link rel="icon" href="data:," />
+E       <title>渡口工具站 · 柜台台账</title>
+E       
+E   		<link href="../_app/immutable/assets/0.DGcI4JY7.css" rel="stylesheet">
+E     <
+__________________ test_tablet_borrow_grid_and_reserve_sheet __________________
+verifier\tests\test_08_staff_cross_device_ui.py:58: in test_tablet_borrow_grid_and_reserve_sheet
+    page.wait_for_selector('[data-testid="tool-card"]')
+C:\Users\36315\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\sync_api\_generated.py:9033: in wait_for_selector
+    self._sync(
+C:\Users\36315\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\_impl\_page.py:427: in wait_for_selector
+    return await self._main_frame.wait_for_selector(**locals_to_params(locals()))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\36315\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\_impl\_frame.py:394: in wait_for_selector
+    await self._channel.send(
+C:\Users\36315\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\_impl\_connection.py:76: in send
+    return await self._connection.wrap_api_call(
+C:\Users\36315\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\_impl\_connection.py:632: in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+E   playwright._impl._errors.TimeoutError: Page.wait_for_selector: Timeout 10000ms exceeded.
+E   Call log:
+E     - waiting for locator("[data-testid=\"tool-card\"]") to be visible
+___________ test_staff_inventory_maintenance_and_manual_rental_form ___________
+verifier\tests\test_08_staff_cross_device_ui.py:246: in test_staff_inventory_maintenance_and_manual_rental_form
+    assert page.locator('[data-testid="unit-chip"]').count() == 19, "单元应展开为 19 个"
+E   AssertionError: 单元应展开为 19 个
+E   assert 0 == 19
+E    +  where 0 = count()
+E    +    where count = <Locator frame=<Frame name= url='http://127.0.0.1:62107/'> selector='[data-testid="unit-chip"]'>.count
+E    +      where <Locator frame=<Frame name= url='http://127.0.0.1:62107/'> selector='[data-testid="unit-chip"]'> = locator('[data-testid="unit-chip"]')
+E    +        where locator = <Page url='http://127.0.0.1:62107/'>.locator
+_____________ test_desktop_borrow_grid_top_nav_and_centered_sheet _____________
+verifier\tests\test_08_staff_cross_device_ui.py:23: in test_desktop_borrow_grid_top_nav_and_centered_sheet
+    page.wait_for_selector('[data-testid="tool-card"]')
+C:\Users\36315\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\sync_api\_generated.py:9033: in wait_for_selector
+    self._sync(
+C:\Users\36315\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\_impl\_page.py:427: in wait_for_selector
+    return await self._main_frame.wait_for_selector(**locals_to_params(locals()))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\36315\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\_impl\_frame.py:394: in wait_for_selector
+    await self._channel.send(
+C:\Users\36315\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\_impl\_connection.py:76: in send
+    return await self._connection.wrap_api_call(
+C:\Users\36315\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\_impl\_connection.py:632: in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+E   playwright._impl._errors.TimeoutError: Page.wait_for_selector: Timeout 10000ms exceeded.
+E   Call log:
+E     - waiting for locator("[data-testid=\"tool-card\"]") to be visible
+_________________ test_url_deep_link_back_forward_and_reload __________________
+verifier\tests\test_08_staff_cross_device_ui.py:117: in test_url_deep_link_back_forward_and_reload
+    page.wait_for_selector('[data-testid="tool-card"]')
+C:\Users\36315\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\sync_api\_generated.py:9033: in wait_for_selector
+    self._sync(
+C:\Users\36315\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\_impl\_page.py:427: in wait_for_selector
+    return await self._main_frame.wait_for_selector(**locals_to_params(locals()))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\36315\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\_impl\_frame.py:394: in wait_for_selector
+    await self._channel.send(
+C:\Users\36315\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\_impl\_connection.py:76: in send
+    return await self._connection.wrap_api_call(
+C:\Users\36315\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\_impl\_connection.py:632: in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+E   playwright._impl._errors.TimeoutError: Page.wait_for_selector: Timeout 10000ms exceeded.
+E   Call log:
+E     - waiting for locator("[data-testid=\"tool-card\"]") to be visible
+_______________ test_cross_device_resident_staff_resident_flow ________________
+verifier\tests\test_08_staff_cross_device_ui.py:166: in test_cross_device_resident_staff_resident_flow
+    mobile.wait_for_selector('[data-testid="tool-card"]')
+C:\Users\36315\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\sync_api\_generated.py:9033: in wait_for_selector
+    self._sync(
+C:\Users\36315\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\_impl\_page.py:427: in wait_for_selector
+    return await self._main_frame.wait_for_selector(**locals_to_params(locals()))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\36315\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\_impl\_frame.py:394: in wait_for_selector
+    await self._channel.send(
+C:\Users\36315\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\_impl\_connection.py:76: in send
+    return await self._connection.wrap_api_call(
+C:\Users\36315\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\_impl\_connection.py:632: in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+E   playwright._impl._errors.TimeoutError: Page.wait_for_selector: Timeout 10000ms exceeded.
+E   Call log:
+E     - waiting for locator("[data-testid=\"tool-card\"]") to be visible
+______________ test_legacy_fixture_availability_queue_and_stats _______________
+verifier\tests\test_06_migration.py:73: in test_legacy_fixture_availability_queue_and_stats
+    assert available_map(srv.get("/api/tools?start=2026-05-02&end=2026-05-04")) == {1: 1, 2: 1, 3: 0, 7: 2}, "迁移后可借数（[05-02,05-04)）不符"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+verifier\tests\support.py:229: in available_map
+    return {tid: tool["available_units"] for tid, tool in tool_map(res).items()}
+                 ^^^^^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'available_units'
+______ test_legacy_fixture_migration_preserves_tools_rentals_and_fields _______
+verifier\tests\support.py:218: in detail
+    return res.json["reservation"]
+           ^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: 'NoneType' object is not subscriptable
+
+During handling of the above exception, another exception occurred:
+verifier\tests\test_06_migration.py:53: in test_legacy_fixture_migration_preserves_tools_rentals_and_fields
+    r11 = detail(srv.get("/api/reservations/11"))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+verifier\tests\support.py:220: in detail
+    raise AssertionError(f"响应缺少 reservation：HTTP {res.status} {res.text[:300]}")
+E   AssertionError: 响应缺少 reservation：HTTP 404 <!doctype html>
+E   <html lang="zh-CN">
+E     <head>
+E       <meta charset="utf-8" />
+E       <meta name="viewport" content="width=device-width, initial-scale=1" />
+E       <link rel="icon" href="data:," />
+E       <title>渡口工具站 · 柜台台账</title>
+E       
+E   		<link href="../../_app/immutable/assets/0.DGcI4JY7.css" rel="stylesheet">
+_______________ test_fresh_seed_matches_migrated_demo_snapshot ________________
+verifier\tests\test_06_migration.py:171: in test_fresh_seed_matches_migrated_demo_snapshot
+    assert a.status == 200 and b.status == 200, f"{label} 请求失败：{a.status}/{b.status}"
+E   AssertionError: units 请求失败：404/404
+E   assert (404 == 200)
+E    +  where 404 = Res(404, '<!doctype html>\n<html lang="zh-CN">\n  <head>\n    <meta charset="utf-8" />\n    <meta name="viewport" content="width=device-width, initial-scale=1" />\n    <link r').status
+________________ test_operations_on_migrated_rows_and_new_ids _________________
+verifier\tests\test_06_migration.py:122: in test_operations_on_migrated_rows_and_new_ids
+    assert created.status == 201, f"迁移后新建应 201：{created.status} {created.text[:300]}"
+E   AssertionError: 迁移后新建应 201：404 <!doctype html>
+E     <html lang="zh-CN">
+E       <head>
+E         <meta charset="utf-8" />
+E         <meta name="viewport" content="width=device-width, initial-scale=1" />
+E         <link rel="icon" href="data:," />
+E         <title>渡口工具站 · 柜台台账</title>
+E         
+E     		<link href="../_app/immutable/assets/0.DGcI4JY7.css" rel="stylesheet">
+E       <
+E   assert 404 == 201
+E    +  where 404 = Res(404, '<!doctype html>\n<html lang="zh-CN">\n  <head>\n    <meta charset="utf-8" />\n    <meta name="viewport" content="width=device-width, initial-scale=1" />\n    <link r').status
+________________ test_migration_is_idempotent_across_restarts _________________
+verifier\tests\test_06_migration.py:115: in test_migration_is_idempotent_across_restarts
+    assert created.status == 201 and detail(created)["id"] > 17, f"重启后新预订 id 应大于 17：{created.text[:200]}"
+E   AssertionError: 重启后新预订 id 应大于 17：<!doctype html>
+E     <html lang="zh-CN">
+E       <head>
+E         <meta charset="utf-8" />
+E         <meta name="viewport" content="width=device-width, initial-scale=1" />
+E         <link rel="icon" href="data:," />
+E         <title>渡口
+E   assert (404 == 201)
+E    +  where 404 = Res(404, '<!doctype html>\n<html lang="zh-CN">\n  <head>\n    <meta charset="utf-8" />\n    <meta name="viewport" content="width=device-width, initial-scale=1" />\n    <link r').status
+______________ test_dialog_focus_trap_escape_and_reduced_motion _______________
+verifier\tests\test_09_a11y_perf_security.py:172: in test_dialog_focus_trap_escape_and_reduced_motion
+    page.wait_for_selector('[data-testid="tool-card"]')
+C:\Users\36315\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\sync_api\_generated.py:9033: in wait_for_selector
+    self._sync(
+C:\Users\36315\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\_impl\_page.py:427: in wait_for_selector
+    return await self._main_frame.wait_for_selector(**locals_to_params(locals()))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\36315\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\_impl\_frame.py:394: in wait_for_selector
+    await self._channel.send(
+C:\Users\36315\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\_impl\_connection.py:76: in send
+    return await self._connection.wrap_api_call(
+C:\Users\36315\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\_impl\_connection.py:632: in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+E   playwright._impl._errors.TimeoutError: Page.wait_for_selector: Timeout 10000ms exceeded.
+E   Call log:
+E     - waiting for locator("[data-testid=\"tool-card\"]") to be visible
+_____________________ test_cumulative_layout_shift_budget _____________________
+verifier\tests\support.py:218: in detail
+    return res.json["reservation"]
+           ^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: 'NoneType' object is not subscriptable
+
+During handling of the above exception, another exception occurred:
+verifier\tests\test_09_a11y_perf_security.py:141: in test_cumulative_layout_shift_budget
+    detail(srv.post("/api/reservations", make_body(7, "2026-06-10", "2026-06-12", phone=phone)))
+verifier\tests\support.py:220: in detail
+    raise AssertionError(f"响应缺少 reservation：HTTP {res.status} {res.text[:300]}")
+E   AssertionError: 响应缺少 reservation：HTTP 404 <!doctype html>
+E   <html lang="zh-CN">
+E     <head>
+E       <meta charset="utf-8" />
+E       <meta name="viewport" content="width=device-width, initial-scale=1" />
+E       <link rel="icon" href="data:," />
+E       <title>渡口工具站 · 柜台台账</title>
+E       
+E   		<link href="../_app/immutable/assets/0.DGcI4JY7.css" rel="stylesheet">
+E     <
+______________ test_zero_external_requests_and_no_console_errors ______________
+verifier\tests\test_09_a11y_perf_security.py:81: in test_zero_external_requests_and_no_console_errors
+    page.wait_for_selector('[data-testid="tool-card"]')
+C:\Users\36315\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\sync_api\_generated.py:9033: in wait_for_selector
+    self._sync(
+C:\Users\36315\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\_impl\_page.py:427: in wait_for_selector
+    return await self._main_frame.wait_for_selector(**locals_to_params(locals()))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\36315\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\_impl\_frame.py:394: in wait_for_selector
+    await self._channel.send(
+C:\Users\36315\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\_impl\_connection.py:76: in send
+    return await self._connection.wrap_api_call(
+C:\Users\36315\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\_impl\_connection.py:632: in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+E   playwright._impl._errors.TimeoutError: Page.wait_for_selector: Timeout 10000ms exceeded.
+E   Call log:
+E     - waiting for locator("[data-testid=\"tool-card\"]") to be visible
+________________ test_pickup_code_not_leaked_on_staff_surfaces ________________
+verifier\tests\support.py:218: in detail
+    return res.json["reservation"]
+           ^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: 'NoneType' object is not subscriptable
+
+During handling of the above exception, another exception occurred:
+verifier\tests\test_09_a11y_perf_security.py:228: in test_pickup_code_not_leaked_on_staff_surfaces
+    created = detail(srv.post("/api/reservations", make_body(7, "2026-05-02", "2026-05-06", phone=phone)))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+verifier\tests\support.py:220: in detail
+    raise AssertionError(f"响应缺少 reservation：HTTP {res.status} {res.text[:300]}")
+E   AssertionError: 响应缺少 reservation：HTTP 404 <!doctype html>
+E   <html lang="zh-CN">
+E     <head>
+E       <meta charset="utf-8" />
+E       <meta name="viewport" content="width=device-width, initial-scale=1" />
+E       <link rel="icon" href="data:," />
+E       <title>渡口工具站 · 柜台台账</title>
+E       
+E   		<link href="../_app/immutable/assets/0.DGcI4JY7.css" rel="stylesheet">
+E     <
+______________________ test_interaction_latency_budgets _______________________
+verifier\tests\test_09_a11y_perf_security.py:104: in test_interaction_latency_budgets
+    page.wait_for_selector('[data-testid="tool-card"]')
+C:\Users\36315\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\sync_api\_generated.py:9033: in wait_for_selector
+    self._sync(
+C:\Users\36315\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\_impl\_page.py:427: in wait_for_selector
+    return await self._main_frame.wait_for_selector(**locals_to_params(locals()))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\36315\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\_impl\_frame.py:394: in wait_for_selector
+    await self._channel.send(
+C:\Users\36315\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\_impl\_connection.py:76: in send
+    return await self._connection.wrap_api_call(
+C:\Users\36315\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\_impl\_connection.py:632: in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+E   playwright._impl._errors.TimeoutError: Page.wait_for_selector: Timeout 10000ms exceeded.
+E   Call log:
+E     - waiting for locator("[data-testid=\"tool-card\"]") to be visible
+_____________ test_ssr_html_contains_required_content_without_js ______________
+verifier\tests\support.py:218: in detail
+    return res.json["reservation"]
+           ^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: 'NoneType' object is not subscriptable
+
+During handling of the above exception, another exception occurred:
+verifier\tests\test_09_a11y_perf_security.py:26: in test_ssr_html_contains_required_content_without_js
+    created = detail(srv.post("/api/reservations", make_body(7, "2026-05-02", "2026-05-04", phone=phone)))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+verifier\tests\support.py:220: in detail
+    raise AssertionError(f"响应缺少 reservation：HTTP {res.status} {res.text[:300]}")
+E   AssertionError: 响应缺少 reservation：HTTP 404 <!doctype html>
+E   <html lang="zh-CN">
+E     <head>
+E       <meta charset="utf-8" />
+E       <meta name="viewport" content="width=device-width, initial-scale=1" />
+E       <link rel="icon" href="data:," />
+E       <title>渡口工具站 · 柜台台账</title>
+E       
+E   		<link href="../_app/immutable/assets/0.DGcI4JY7.css" rel="stylesheet">
+E     <
+__________________ test_two_processes_shared_db_no_oversell ___________________
+verifier\tests\test_05_concurrency.py:54: in test_two_processes_shared_db_no_oversell
+    assert statuses.count(201) == 1 and statuses.count(409) == 7, f"双进程抢最后单元应恰好 1 胜：{statuses}"
+E   AssertionError: 双进程抢最后单元应恰好 1 胜：[404, 404, 404, 404, 404, 404, 404, 404]
+E   assert (0 == 1)
+E    +  where 0 = <built-in method count of list object at 0x000001D8E4289040>(201)
+E    +    where <built-in method count of list object at 0x000001D8E4289040> = [404, 404, 404, 404, 404, 404, ...].count
+___________________ test_concurrent_last_unit_single_winner ___________________
+verifier\tests\test_05_concurrency.py:13: in test_concurrent_last_unit_single_winner
+    assert statuses.count(201) == 1, f"8 并发抢最后 1 个单元应恰好 1 个 201：{statuses}"
+E   AssertionError: 8 并发抢最后 1 个单元应恰好 1 个 201：[404, 404, 404, 404, 404, 404, 404, 404]
+E   assert 0 == 1
+E    +  where 0 = <built-in method count of list object at 0x000001D8E42495C0>(201)
+E    +    where <built-in method count of list object at 0x000001D8E42495C0> = [404, 404, 404, 404, 404, 404, ...].count
+_____________ test_restart_persists_state_and_idempotency_replay ______________
+verifier\tests\test_05_concurrency.py:101: in test_restart_persists_state_and_idempotency_replay
+    assert r1.status == 201
+E   assert 404 == 201
+E    +  where 404 = Res(404, '<!doctype html>\n<html lang="zh-CN">\n  <head>\n    <meta charset="utf-8" />\n    <meta name="viewport" content="width=device-width, initial-scale=1" />\n    <link r').status
+______________ test_concurrent_same_idempotency_key_creates_one _______________
+verifier\tests\test_05_concurrency.py:33: in test_concurrent_same_idempotency_key_creates_one
+    assert all(s in (200, 201) for s in statuses), f"同键并发应全部成功（201/200）：{statuses}"
+E   AssertionError: 同键并发应全部成功（201/200）：[404, 404, 404, 404, 404, 404]
+E   assert False
+E    +  where False = all(<generator object test_concurrent_same_idempotency_key_creates_one.<locals>.<genexpr> at 0x000001D8E62BD3C0>)
+_____________ test_concurrent_cancel_with_same_version_one_winner _____________
+verifier\tests\test_05_concurrency.py:83: in test_concurrent_cancel_with_same_version_one_winner
+    assert created.status == 201
+E   assert 404 == 201
+E    +  where 404 = Res(404, '<!doctype html>\n<html lang="zh-CN">\n  <head>\n    <meta charset="utf-8" />\n    <meta name="viewport" content="width=device-width, initial-scale=1" />\n    <link r').status
+________________ test_mobile_borrow_layout_nav_and_no_overflow ________________
+verifier\tests\test_07_mobile_resident_ui.py:11: in test_mobile_borrow_layout_nav_and_no_overflow
+    page.wait_for_selector('[data-testid="tool-card"]')
+C:\Users\36315\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\sync_api\_generated.py:9033: in wait_for_selector
+    self._sync(
+C:\Users\36315\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\_impl\_page.py:427: in wait_for_selector
+    return await self._main_frame.wait_for_selector(**locals_to_params(locals()))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\36315\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\_impl\_frame.py:394: in wait_for_selector
+    await self._channel.send(
+C:\Users\36315\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\_impl\_connection.py:76: in send
+    return await self._connection.wrap_api_call(
+C:\Users\36315\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\_impl\_connection.py:632: in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+E   playwright._impl._errors.TimeoutError: Page.wait_for_selector: Timeout 10000ms exceeded.
+E   Call log:
+E     - waiting for locator("[data-testid=\"tool-card\"]") to be visible
+_____________________ test_mobile_mine_extend_cancel_flow _____________________
+verifier\tests\support.py:218: in detail
+    return res.json["reservation"]
+           ^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: 'NoneType' object is not subscriptable
+
+During handling of the above exception, another exception occurred:
+verifier\tests\test_07_mobile_resident_ui.py:122: in test_mobile_mine_extend_cancel_flow
+    r_a = detail(srv.post("/api/reservations", make_body(7, "2026-06-10", "2026-06-12", phone=phone)))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+verifier\tests\support.py:220: in detail
+    raise AssertionError(f"响应缺少 reservation：HTTP {res.status} {res.text[:300]}")
+E   AssertionError: 响应缺少 reservation：HTTP 404 <!doctype html>
+E   <html lang="zh-CN">
+E     <head>
+E       <meta charset="utf-8" />
+E       <meta name="viewport" content="width=device-width, initial-scale=1" />
+E       <link rel="icon" href="data:," />
+E       <title>渡口工具站 · 柜台台账</title>
+E       
+E   		<link href="../_app/immutable/assets/0.DGcI4JY7.css" rel="stylesheet">
+E     <
+_____________ test_mobile_mine_empty_conflict_error_and_load_more _____________
+verifier\tests\test_07_mobile_resident_ui.py:171: in test_mobile_mine_empty_conflict_error_and_load_more
+    page.wait_for_selector('[data-testid="empty-state"]')
+C:\Users\36315\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\sync_api\_generated.py:9033: in wait_for_selector
+    self._sync(
+C:\Users\36315\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\_impl\_page.py:427: in wait_for_selector
+    return await self._main_frame.wait_for_selector(**locals_to_params(locals()))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\36315\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\_impl\_frame.py:394: in wait_for_selector
+    await self._channel.send(
+C:\Users\36315\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\_impl\_connection.py:76: in send
+    return await self._connection.wrap_api_call(
+C:\Users\36315\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\_impl\_connection.py:632: in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+E   playwright._impl._errors.TimeoutError: Page.wait_for_selector: Timeout 10000ms exceeded.
+E   Call log:
+E     - waiting for locator("[data-testid=\"empty-state\"]") to be visible
+_______________ test_mobile_search_filter_url_state_and_reload ________________
+verifier\tests\test_07_mobile_resident_ui.py:81: in test_mobile_search_filter_url_state_and_reload
+    page.wait_for_selector('[data-testid="tool-card"]')
+C:\Users\36315\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\sync_api\_generated.py:9033: in wait_for_selector
+    self._sync(
+C:\Users\36315\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\_impl\_page.py:427: in wait_for_selector
+    return await self._main_frame.wait_for_selector(**locals_to_params(locals()))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\36315\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\_impl\_frame.py:394: in wait_for_selector
+    await self._channel.send(
+C:\Users\36315\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\_impl\_connection.py:76: in send
+    return await self._connection.wrap_api_call(
+C:\Users\36315\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\_impl\_connection.py:632: in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+E   playwright._impl._errors.TimeoutError: Page.wait_for_selector: Timeout 10000ms exceeded.
+E   Call log:
+E     - waiting for locator("[data-testid=\"tool-card\"]") to be visible
+____________ test_mobile_reserve_bottom_sheet_and_reservation_flow ____________
+verifier\tests\test_07_mobile_resident_ui.py:36: in test_mobile_reserve_bottom_sheet_and_reservation_flow
+    page.wait_for_selector('[data-testid="tool-card"]')
+C:\Users\36315\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\sync_api\_generated.py:9033: in wait_for_selector
+    self._sync(
+C:\Users\36315\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\_impl\_page.py:427: in wait_for_selector
+    return await self._main_frame.wait_for_selector(**locals_to_params(locals()))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\36315\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\_impl\_frame.py:394: in wait_for_selector
+    await self._channel.send(
+C:\Users\36315\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\_impl\_connection.py:76: in send
+    return await self._connection.wrap_api_call(
+C:\Users\36315\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\_impl\_connection.py:632: in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+E   playwright._impl._errors.TimeoutError: Page.wait_for_selector: Timeout 10000ms exceeded.
+E   Call log:
+E     - waiting for locator("[data-testid=\"tool-card\"]") to be visible
+____________ test_mobile_ssr_without_javascript_for_resident_pages ____________
+verifier\tests\support.py:218: in detail
+    return res.json["reservation"]
+           ^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: 'NoneType' object is not subscriptable
+
+During handling of the above exception, another exception occurred:
+verifier\tests\test_07_mobile_resident_ui.py:220: in test_mobile_ssr_without_javascript_for_resident_pages
+    r = detail(srv.post("/api/reservations", make_body(5, "2026-06-10", "2026-06-12", phone=phone)))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+verifier\tests\support.py:220: in detail
+    raise AssertionError(f"响应缺少 reservation：HTTP {res.status} {res.text[:300]}")
+E   AssertionError: 响应缺少 reservation：HTTP 404 <!doctype html>
+E   <html lang="zh-CN">
+E     <head>
+E       <meta charset="utf-8" />
+E       <meta name="viewport" content="width=device-width, initial-scale=1" />
+E       <link rel="icon" href="data:," />
+E       <title>渡口工具站 · 柜台台账</title>
+E       
+E   		<link href="../_app/immutable/assets/0.DGcI4JY7.css" rel="stylesheet">
+E     <
+=========================== short test summary info ===========================
+FAILED verifier/tests/test_03_reservation_rules.py::test_create_clock_window_and_max_days
+FAILED verifier/tests/test_03_reservation_rules.py::test_v1_compat_rental_bridges_v2_reservation
+FAILED verifier/tests/test_03_reservation_rules.py::test_list_reservations_cursor_pagination_and_filters
+FAILED verifier/tests/test_03_reservation_rules.py::test_create_reservation_snapshot_and_fee_fields
+FAILED verifier/tests/test_03_reservation_rules.py::test_idempotency_replay_conflict_and_scope
+FAILED verifier/tests/test_03_reservation_rules.py::test_single_unit_no_oversell_and_adjacent_ok
+FAILED verifier/tests/test_03_reservation_rules.py::test_create_validation_matrix
+FAILED verifier/tests/test_04_lifecycle_fees.py::test_return_late_fee_settlement_and_queue_overdue
+FAILED verifier/tests/test_04_lifecycle_fees.py::test_extend_rules_fees_conflict_and_stale
+FAILED verifier/tests/test_04_lifecycle_fees.py::test_state_precedence_and_not_found
+FAILED verifier/tests/test_04_lifecycle_fees.py::test_pickup_requires_code_version_and_window
+FAILED verifier/tests/test_04_lifecycle_fees.py::test_return_good_on_time_settlement
+FAILED verifier/tests/test_04_lifecycle_fees.py::test_return_damaged_fee_and_balance_due
+FAILED verifier/tests/test_04_lifecycle_fees.py::test_cancel_rules_release_and_invalid_states
+FAILED verifier/tests/test_02_catalog_availability.py::test_maintenance_units_reduce_availability_and_in_use_guard
+FAILED verifier/tests/test_02_catalog_availability.py::test_availability_matches_seed_and_half_open_range
+FAILED verifier/tests/test_02_catalog_availability.py::test_returned_and_cancelled_release_units
+FAILED verifier/tests/test_02_catalog_availability.py::test_availability_validation_errors
+FAILED verifier/tests/test_02_catalog_availability.py::test_adjacent_and_overlapping_reservations_affect_availability
+FAILED verifier/tests/test_02_catalog_availability.py::test_catalog_filters_by_keyword_and_category
+FAILED verifier/tests/test_08_staff_cross_device_ui.py::test_staff_queue_settlement_and_ops_stats
+FAILED verifier/tests/test_08_staff_cross_device_ui.py::test_touch_targets_and_overflow_on_all_pages_mobile
+FAILED verifier/tests/test_08_staff_cross_device_ui.py::test_tablet_borrow_grid_and_reserve_sheet
+FAILED verifier/tests/test_08_staff_cross_device_ui.py::test_staff_inventory_maintenance_and_manual_rental_form
+FAILED verifier/tests/test_08_staff_cross_device_ui.py::test_desktop_borrow_grid_top_nav_and_centered_sheet
+FAILED verifier/tests/test_08_staff_cross_device_ui.py::test_url_deep_link_back_forward_and_reload
+FAILED verifier/tests/test_08_staff_cross_device_ui.py::test_cross_device_resident_staff_resident_flow
+FAILED verifier/tests/test_06_migration.py::test_legacy_fixture_availability_queue_and_stats
+FAILED verifier/tests/test_06_migration.py::test_legacy_fixture_migration_preserves_tools_rentals_and_fields
+FAILED verifier/tests/test_06_migration.py::test_fresh_seed_matches_migrated_demo_snapshot
+FAILED verifier/tests/test_06_migration.py::test_operations_on_migrated_rows_and_new_ids
+FAILED verifier/tests/test_06_migration.py::test_migration_is_idempotent_across_restarts
+FAILED verifier/tests/test_09_a11y_perf_security.py::test_dialog_focus_trap_escape_and_reduced_motion
+FAILED verifier/tests/test_09_a11y_perf_security.py::test_cumulative_layout_shift_budget
+FAILED verifier/tests/test_09_a11y_perf_security.py::test_zero_external_requests_and_no_console_errors
+FAILED verifier/tests/test_09_a11y_perf_security.py::test_pickup_code_not_leaked_on_staff_surfaces
+FAILED verifier/tests/test_09_a11y_perf_security.py::test_interaction_latency_budgets
+FAILED verifier/tests/test_09_a11y_perf_security.py::test_ssr_html_contains_required_content_without_js
+FAILED verifier/tests/test_05_concurrency.py::test_two_processes_shared_db_no_oversell
+FAILED verifier/tests/test_05_concurrency.py::test_concurrent_last_unit_single_winner
+FAILED verifier/tests/test_05_concurrency.py::test_restart_persists_state_and_idempotency_replay
+FAILED verifier/tests/test_05_concurrency.py::test_concurrent_same_idempotency_key_creates_one
+FAILED verifier/tests/test_05_concurrency.py::test_concurrent_cancel_with_same_version_one_winner
+FAILED verifier/tests/test_07_mobile_resident_ui.py::test_mobile_borrow_layout_nav_and_no_overflow
+FAILED verifier/tests/test_07_mobile_resident_ui.py::test_mobile_mine_extend_cancel_flow
+FAILED verifier/tests/test_07_mobile_resident_ui.py::test_mobile_mine_empty_conflict_error_and_load_more
+FAILED verifier/tests/test_07_mobile_resident_ui.py::test_mobile_search_filter_url_state_and_reload
+FAILED verifier/tests/test_07_mobile_resident_ui.py::test_mobile_reserve_bottom_sheet_and_reservation_flow
+FAILED verifier/tests/test_07_mobile_resident_ui.py::test_mobile_ssr_without_javascript_for_resident_pages
+49 failed, 6 passed in 169.03s (0:02:49)
+C:\Users\36315\AppData\Local\Programs\Python\Python314\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))

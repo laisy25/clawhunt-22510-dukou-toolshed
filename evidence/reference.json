@@ -1,0 +1,100 @@
+{
+ "task": "ClawHunt #22510 · 渡口工具站 v2（SvelteKit 全栈 · 跨端适配）",
+ "label": "参考解（v2 全量）",
+ "target": "C:\\Users\\36315\\Documents\\deepseek-harness\\default-workspace\\deliveries\\clawhunt-22510\\solution",
+ "at": "2026-12-22T14:12:41+0800",
+ "duration_seconds": 79.4,
+ "expected_tests": 55,
+ "collected": 55,
+ "passed": 54,
+ "failed": 1,
+ "skipped": 0,
+ "score": 98.2,
+ "pytest_rc": 1,
+ "resolved": false,
+ "groups": [
+  {
+   "group": "G1",
+   "name": "v1 回归与既有测试保留",
+   "blocking": "B1 v1 回归与既有测试保留",
+   "total": 6,
+   "passed": 6,
+   "ok": true
+  },
+  {
+   "group": "G2",
+   "name": "目录、筛选与可借查询",
+   "blocking": "B2 目录、筛选与可借查询",
+   "total": 6,
+   "passed": 6,
+   "ok": true
+  },
+  {
+   "group": "G3",
+   "name": "预订规则、幂等与分页",
+   "blocking": "B3 预订规则、幂等与分页",
+   "total": 7,
+   "passed": 7,
+   "ok": true
+  },
+  {
+   "group": "G4",
+   "name": "取件、续期、取消、归还与结算",
+   "blocking": "B4 取件、续期、取消、归还与结算",
+   "total": 7,
+   "passed": 7,
+   "ok": true
+  },
+  {
+   "group": "G5",
+   "name": "并发、多进程与重启幂等",
+   "blocking": "B5 并发、多进程与重启幂等",
+   "total": 5,
+   "passed": 5,
+   "ok": true
+  },
+  {
+   "group": "G6",
+   "name": "v1 存量库原地迁移",
+   "blocking": "B6 v1 存量库原地迁移",
+   "total": 5,
+   "passed": 5,
+   "ok": true
+  },
+  {
+   "group": "G7",
+   "name": "居民端移动 UI：借用、抽屉、我的租借",
+   "blocking": "B7 居民端移动 UI",
+   "total": 6,
+   "passed": 6,
+   "ok": true
+  },
+  {
+   "group": "G8",
+   "name": "柜台与跨端联动、触控、URL、库存",
+   "blocking": "B8 柜台与跨端联动、触控、URL、库存",
+   "total": 7,
+   "passed": 7,
+   "ok": true
+  },
+  {
+   "group": "G9",
+   "name": "SSR、无障碍、性能预算与取件码防泄露",
+   "blocking": "B9 SSR、无障碍、性能预算与取件码防泄露",
+   "total": 6,
+   "passed": 5,
+   "ok": false
+  }
+ ],
+ "blocking": [
+  "B9 SSR、无障碍、性能预算与取件码防泄露"
+ ],
+ "build": {
+  "target": "C:\\Users\\36315\\Documents\\deepseek-harness\\default-workspace\\deliveries\\clawhunt-22510\\solution",
+  "build_ran": true,
+  "build_ok": true,
+  "build_tail": "Cursor);\n                                  ^\n10:   let hasMore = $state(data.hasMore);\n11:   let loadingMore = $state(false);\n14:12:47 [vite-plugin-svelte] src/routes/mine/+page.svelte:10:23 This reference only captures the initial value of `data`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally\n 8:   let extra = $state([]);\n 9:   let nextCursor = $state(data.nextCursor);\n10:   let hasMore = $state(data.hasMore);\n                               ^\n11:   let loadingMore = $state(false);\n12:   let loadError = $state(null);\n14:12:47 [vite-plugin-svelte] .svelte-kit/generated/root.svelte:48:1 `{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated\n46: \n47: {#if constructors[1]}\n48:   {@const Pyramid_0 = constructors[0]}\n                                          ^\n49:               <!-- svelte-ignore binding_property_non_reactive -->\n50:               <Pyramid_0 bind:this={components[0]} data={data_0} {form} params={page.params}>\n14:12:47 [vite-plugin-svelte] .svelte-kit/generated/root.svelte:56:1 `{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated\n54: \n55: {:else}\n56:   {@const Pyramid_0 = constructors[0]}\n                                          ^\n57:   <!-- svelte-ignore binding_property_non_reactive -->\n58:   <Pyramid_0 bind:this={components[0]} data={data_0} {form} params={page.params} />\n14:12:47 [vite-plugin-svelte] src/lib/components/ExtendSheet.svelte:19:30 This reference only captures the initial value of `reservation`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally\n17:   }\n18: \n19:   let newEnd = $state(nextDay(reservation.end_date));\n                                             ^\n20:   let busy = $state(false);\n21:   let error = $state(null);\n14:12:47 [vite-plugin-svelte] src/lib/components/Sheet.svelte:61:2 Non-interactive element `<section>` cannot have interactive role 'dialog'\nhttps://svelte.dev/e/a11y_no_noninteractive_element_to_interactive_role\n59:   }}\n60: >\n61:   <section\n              ^\n62:     class=\"sheet\"\n63:     role=\"dialog\"\n\"node:sqlite\" is imported by \".svelte-kit/output/server/chunks/service.js\", but could not be resolved – treating it as an external dependency.\n",
+  "install_ran": false
+ },
+ "pytest_tail": "E   Call log:\nE     - waiting for locator(\"[data-testid=\\\"search-input\\\"]\")\n=========================== short test summary info ===========================\nFAILED verifier/tests/test_09_a11y_perf_security.py::test_interaction_latency_budgets\n1 failed, 54 passed in 68.51s (0:01:08)\nC:\\Users\\36315\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\pytest_asyncio\\plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))"
+}
