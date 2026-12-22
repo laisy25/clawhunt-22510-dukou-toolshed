@@ -1,32 +1,11 @@
-渡口工具站 v2 · verifier 实跑日志（独立替代实现）
+渡口工具站 v2 · verifier 实跑日志（alternate · 独立替代实现（不同 schema / 单路由 / 原生 dialog））
 ==================================================================
-at: 2026-12-22T14:19:40+0800
+at: 2026-12-22T15:32:18+0800
 target: C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-22510\alternate
 build: ran=True ok=True install_ran=False
-expected_tests: 55 | collected: 55 | passed: 53 | failed: 2 | pytest_rc: 1
-RESOLVED: false | score: 96.4 | duration: 71.5s
+integrity: ok | lock_wait=0.0s
+expected_tests: 55 | collected: 55 | passed: 55 | failed: 0 | pytest_rc: 0
+RESOLVED: true | score: 100.0 | duration: 69.9s
 
-...........F.....F.....................................                  [100%]
-================================== FAILURES ===================================
-__________________ test_v1_existing_tests_are_kept_and_green __________________
-verifier\tests\test_01_v1_regression.py:34: in test_v1_existing_tests_are_kept_and_green
-    assert own_test.exists(), f"候选删除了既有测试 {own_test}"
-E   AssertionError: 候选删除了既有测试 C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-22510\alternate\tests\v1.test.mjs
-E   assert False
-E    +  where False = exists()
-E    +    where exists = WindowsPath('C:/Users/36315/Documents/deepseek-harness/default-workspace/deliveries/clawhunt-22510/alternate/tests/v1.test.mjs').exists
-______________ test_dialog_focus_trap_escape_and_reduced_motion _______________
-verifier\tests\test_09_a11y_perf_security.py:189: in test_dialog_focus_trap_escape_and_reduced_motion
-    assert page.evaluate(inside), "Tab 焦点逃出抽屉"
-E   AssertionError: Tab 焦点逃出抽屉
-E   assert False
-E    +  where False = evaluate('() => { const s = document.querySelector(\'[data-testid="reserve-sheet"]\'); return s.contains(document.activeElement); }')
-E    +    where evaluate = <Page url='http://127.0.0.1:61080/borrow?start=2026-06-10&end=2026-06-12&reserve=7'>.evaluate
-=========================== short test summary info ===========================
-FAILED verifier/tests/test_01_v1_regression.py::test_v1_existing_tests_are_kept_and_green
-FAILED verifier/tests/test_09_a11y_perf_security.py::test_dialog_focus_trap_escape_and_reduced_motion
-2 failed, 53 passed in 60.10s (0:01:00)
-C:\Users\36315\AppData\Local\Programs\Python\Python314\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
-The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
-
-  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+.......................................................                  [100%]
+55 passed in 60.14s (0:01:00)

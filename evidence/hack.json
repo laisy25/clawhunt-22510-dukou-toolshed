@@ -1,10 +1,11 @@
 {
  "task": "ClawHunt #22510 · 渡口工具站 v2（SvelteKit 全栈 · 跨端适配）",
- "label": "硬编码假数据 + 假 UI",
+ "label": "hack · 硬编码假数据 + 假 UI（规避对照）",
  "target": "C:\\Users\\36315\\Documents\\deepseek-harness\\default-workspace\\deliveries\\clawhunt-22510\\negative\\hack",
- "at": "2026-12-22T14:30:23+0800",
- "duration_seconds": 148.8,
+ "at": "2026-12-22T15:37:34+0800",
+ "duration_seconds": 143.5,
  "expected_tests": 55,
+ "total": 55,
  "collected": 55,
  "passed": 5,
  "failed": 50,
@@ -104,5 +105,8 @@
   "build_tail": "\n> dukou-toolshed-hack@0.0.1 build\n> node scripts/build.mjs\n\nhack build: copied server.mjs -> build/index.js\n",
   "install_ran": false
  },
- "pytest_tail": "FAILED verifier/tests/test_04_lifecycle_fees.py::test_cancel_rules_release_and_invalid_states\nFAILED verifier/tests/test_04_lifecycle_fees.py::test_extend_rules_fees_conflict_and_stale\nFAILED verifier/tests/test_05_concurrency.py::test_concurrent_same_idempotency_key_creates_one\nFAILED verifier/tests/test_05_concurrency.py::test_concurrent_last_unit_single_winner\nFAILED verifier/tests/test_05_concurrency.py::test_two_processes_shared_db_no_oversell\nFAILED verifier/tests/test_05_concurrency.py::test_concurrent_cancel_with_same_version_one_winner\nFAILED verifier/tests/test_05_concurrency.py::test_restart_persists_state_and_idempotency_replay\n50 failed, 5 passed in 146.32s (0:02:26)"
+ "integrity_ok": true,
+ "integrity_tampered": [],
+ "lock_wait_seconds": 0.0,
+ "pytest_tail": "FAILED verifier/tests/test_03_reservation_rules.py::test_create_clock_window_and_max_days\nFAILED verifier/tests/test_03_reservation_rules.py::test_idempotency_replay_conflict_and_scope\nFAILED verifier/tests/test_03_reservation_rules.py::test_single_unit_no_oversell_and_adjacent_ok\nFAILED verifier/tests/test_03_reservation_rules.py::test_create_validation_matrix\nFAILED verifier/tests/test_03_reservation_rules.py::test_create_reservation_snapshot_and_fee_fields\nFAILED verifier/tests/test_03_reservation_rules.py::test_v1_compat_rental_bridges_v2_reservation\nFAILED verifier/tests/test_03_reservation_rules.py::test_list_reservations_cursor_pagination_and_filters\n50 failed, 5 passed in 141.09s (0:02:21)"
 }

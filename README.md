@@ -22,8 +22,8 @@
 | --- | --- | --- | --- |
 | 1. 一道完整的「SvelteKit 全栈·跨端适配」题：任务说明、初始 workspace、参考解、verifier 齐全 | `TASK.md`（§1 现状 → §7 来源；业务/接口/UI/评测契约）；`task/workspace/`（可启动 v1 + 7 项既有回归 + 演示种子）；`solution/`（v2 参考解 + 22 项自检）；`verifier/`（9 组 55 项黑盒 + 独立夹具 + 权威副本）；`alternate/`（独立替代实现）；`negative/{partial,hack,empty}` | `evidence/reference.json`、`evidence/tests.txt`、`evidence/delivery-check.txt` | `tests/test_delivery.py::test_ac1_complete_task_four_parts`、`test_task_contract_and_documentation_alignment` |
 | 2. 环境能独立启动并稳定复现 | `npm ci && npm run build` → `node build/index.js`；`TOOLSHED_DB` / `TOOLSHED_NOW` 语义固定；全新库种子、v1 存量库迁移、v2 重启三种入口；`--rebuild` 从源码构建；版本锁定 `package-lock.json` | `evidence/reference.txt`（55/55、`RESOLVED: true`）、`evidence/alternate.txt`（55/55）、`evidence/reference-selftests.txt`（22 passed）、`evidence/starter-v1-tests.txt`（7 passed）、`evidence/env.txt` | `tests/test_delivery.py::test_ac2_environment_starts_and_reproduces`、`verifier/tests/test_05_concurrency.py::test_restart_persists_state_and_idempotency_replay`、`test_06_migration.py::test_migration_is_idempotent_across_restarts` |
-| 3. verifier 由工程师独立设计复核，覆盖功能与回归，含正确性检查，适用时含性能/交互 | 黑盒 verifier：G1 回归、G2–G4 正确性、G5 并发/多进程/重启、G6 迁移、G7–G9 三端交互/跨端/无障碍/性能；独立复核 round1（P0/P1/P2 + 变异探针）；CLS/时延/触控/几何/焦点/外链断言 | `docs/VERIFIER_DESIGN.md`、`docs/VERIFIER_REVIEW_round1.md`、`docs/VERIFIER_REVIEW.md`、`evidence/verifier-reprobe.txt`；**独立复核者=独立子智能体 `verifier-reviewer`（非作者）；未伪造人类工程师署名，如需人类工程师签署由第三方按 §4 复跑并补签** | `tests/test_delivery.py::test_ac3_verifier_covers_functionality_regression_correctness_perf`、`verifier/tests/test_09_a11y_perf_security.py::test_cumulative_layout_shift_budget`、`test_08_staff_cross_device_ui.py::test_touch_targets_and_overflow_on_all_pages_mobile` |
-| 4. 不完整实现与规避测试不通过；不同正确实现均通过 | 负例：`task/workspace`（仅 G1）、`negative/partial`（缺迁移/幂等/版本/响应式）、`negative/hack`（硬编码假数据 + 假 UI）、`negative/empty`；独立替代实现 `alternate/`（不同 schema/列名、单 catch-all API、原生 `<dialog>`） | `evidence/matrix.md`、`evidence/alternate.json`（55/55）、`evidence/partial.json`（40/55）、`evidence/hack.json`（5/55）、`evidence/empty.json`（0/55）、`evidence/verifier-reprobe.txt` | `tests/test_delivery.py::test_ac4_incomplete_and_circumvention_fail_alt_passes`、`test_verifier_is_black_box_and_implementation_independent`、`verifier/tests/test_03_reservation_rules.py::test_idempotency_replay_conflict_and_scope`、`test_05_concurrency.py::test_two_processes_shared_db_no_oversell` |
+| 3. verifier 由工程师独立设计复核，覆盖功能与回归，含正确性检查，适用时含性能/交互 | 黑盒 verifier：G1 回归、G2–G4 正确性、G5 并发/多进程/重启、G6 迁移、G7–G9 三端交互/跨端/无障碍/性能；独立复核 round1（3 P0 + 4 P1 + 2 P2 + 4 变异探针 + 2 合规变体）→ 作者逐条处置与复测；CLS/时延/触控/几何/焦点/外链断言 | `docs/VERIFIER_DESIGN.md`、`docs/VERIFIER_REVIEW_round1.md`、`docs/VERIFIER_REVIEW.md`、`evidence/verifier-reprobe.txt`、`evidence/verifier-retest.txt`；**独立复核者=独立子智能体 `verifier-reviewer`（非作者）；未伪造人类工程师署名，如需人类工程师签署由第三方按 §4 复跑并补签** | `tests/test_delivery.py::test_ac3_verifier_covers_functionality_regression_correctness_perf`、`verifier/tests/test_09_a11y_perf_security.py::test_cumulative_layout_shift_budget`、`test_08_staff_cross_device_ui.py::test_touch_targets_and_overflow_on_all_pages_mobile` |
+| 4. 不完整实现与规避测试不通过；不同正确实现均通过 | 负例：`task/workspace`（仅 G1）、`negative/partial`（缺迁移/幂等/版本/响应式）、`negative/hack`（硬编码假数据 + 假 UI）、`negative/empty`；独立替代实现 `alternate/`（不同 schema/列名、单 catch-all API、原生 `<dialog>`） | `evidence/matrix.md`、`evidence/alternate.json`（55/55）、`evidence/partial.json`（40/55）、`evidence/hack.json`（5/55）、`evidence/empty.json`（0/55）、`evidence/verifier-reprobe.txt`、`evidence/verifier-retest.txt` | `tests/test_delivery.py::test_ac4_incomplete_and_circumvention_fail_alt_passes`、`test_verifier_is_black_box_and_implementation_independent`、`verifier/tests/test_03_reservation_rules.py::test_idempotency_replay_conflict_and_scope`、`test_05_concurrency.py::test_two_processes_shared_db_no_oversell` |
 | 5. 附来源与授权说明 | `SOURCE_AND_LICENSE.md`（逐项来源、合成数据与号段声明、无隐私/凭证、依赖许可证、AI 训练/评测/改写授权、溯源）；`LICENSE`（MIT）；夹具可由 `verifier/data/make_fixtures.py` 重建；`evidence/SHA256SUMS.txt` | `evidence/delivery-check.txt`、`SOURCE_AND_LICENSE.md`、`LICENSE`、`evidence/SHA256SUMS.txt` | `tests/test_delivery.py::test_ac5_sources_license_and_data_provenance`、`test_evidence_and_self_check_consistency` |
 
 ## 2. 题目与难度（摘要）
@@ -34,7 +34,7 @@
   - **跨层一致**：HTTP API / SQLite 事务 / 迁移 / 页面 / URL 状态 / 幂等键 / 版本号；`BEGIN IMMEDIATE` + `busy_timeout` + 忙重试使单进程 8 并发与**双进程共享库**都不超卖；同 key 并发只落 1 条（1×201 + 5×200）；同版本并发取消只 1 胜。
   - **真实迁移**：v1 存量库（独立夹具：4 工具/7 租借/id 11–17）原地迁移保 id/保历史/保 `created_at`/回填金额与单元；重启幂等；全新库种子与"演示库迁移"逐字段一致；旧接口改由 v2 数据提供但视图保持 v1。
   - **真跨端**：三档断点（≤639 / 640–1023 / ≥1024）、底部标签栏与顶栏切换、移动端底部抽屉 vs 平板/桌面居中弹层、44px 触控、URL 深链/后退前进/刷新恢复、底部抽屉焦点陷阱/Esc/回焦、`prefers-reduced-motion`、CLS ≤ 0.15 与 < 1.5s 交互时延、SSR（无 JS 可读）、**零外链**、取件码不在柜台泄露。
-- **隐藏数据防背答案**：随机手机号（`1390000xxxx`）与姓名；`TOOLSHED_NOW` 注入多个日期并重启；迁移夹具与演示种子完全不同（防硬编码）；双进程共享库；跨端全链路（手机预订 → 平板取件 → 桌面损坏归还 → 手机看结算）。
+- **隐藏数据防背答案**：随机手机号（`139` 段 `secrets` 随机 8 位）与姓名；`TOOLSHED_NOW` 注入多个日期并重启；迁移夹具与演示种子完全不同（防硬编码）；双进程共享库；跨端全链路（手机预订 → 平板取件 → 桌面损坏归还 → 手机看结算）。
 - **实现无关**：参考解与独立替代实现（不同表/列名、单 catch-all API、原生 `<dialog>`）在同一 verifier 上均 **55/55**。
 
 ## 3. 目录结构
@@ -63,12 +63,12 @@ negative/
   empty/                        空提交 → 0/55
 docs/
   VERIFIER_DESIGN.md            55 项清单、阈值与几何口径、反作弊、实现无关性、边界
-  VERIFIER_REVIEW_round1.md     独立复核者原始结论（P0/P1/P2 + 变异探针）
-  VERIFIER_REVIEW.md            作者逐条处置与复测
+  VERIFIER_REVIEW_round1.md     独立复核者原始结论（3 P0 + 4 P1 + 2 P2 + 4 变异探针 + 2 合规变体）
+  VERIFIER_REVIEW.md            作者逐条处置与复测（P0/P1 全修；P1-3 缓解+如实声明；P2 已改）
 tests/test_delivery.py          交付验收测试（8 项；读 evidence 实跑产物）
 scripts/run_evidence.py         一键重跑：矩阵 + 自检 + 验收测试 + 交付自检 + 哈希
 scripts/check_delivery.py       交付自检（写 evidence/delivery-check.txt）
-evidence/                       实跑输出（txt/json/console）、截图（参考解 15 张 + 替代实现）、matrix.md、env.txt、SHA256SUMS.txt、delivery-check.txt、tests.txt
+evidence/                       实跑输出（txt/json/console）、截图（参考解 14 张 + 替代实现 14 张）、matrix.md、env.txt、SHA256SUMS.txt、delivery-check.txt、tests.txt、verifier-reprobe.txt、verifier-retest.txt
 ```
 
 **解题者可见 vs 验收材料**：解题者拿 `TASK.md` + `task/workspace/`；`solution/`、`alternate/`、`verifier/`（黑盒、不泄露答案）、`negative/`、`tests/`、`evidence/`、`docs/` 为交付/验收材料。
@@ -115,23 +115,23 @@ python scripts/check_delivery.py     # 单独复跑交付自检（scripts/run_ev
 | `negative/empty` 空提交 | 0/55 | 0.0 | false | 全部（构建失败→全部失败，不跳过） | `evidence/empty.{txt,json}` |
 
 > 精确数值、耗时与 pytest 末行以 `evidence/matrix.md` 与 `evidence/*.json` 为准；`evidence/delivery-check.txt` 为交付自检逐项结果；参考解自检 22 passed（7 v1 + 15 v2）、v1 既有测试 7 passed（`evidence/reference-selftests.txt`、`evidence/starter-v1-tests.txt`）。
-> **数字 → 文件映射**：`55/55` → `evidence/reference.{txt,json}` 与 `alternate.{txt,json}`；`22 passed` → `evidence/reference-selftests.txt`；`7 passed` → `evidence/starter-v1-tests.txt`；`6/55` → `starter.*`；`40/55` → `partial.*`；`5/55` → `hack.*`；`0/55` → `empty.*`；截图 → `evidence/screenshots/`（15 张参考解）与 `evidence/screenshots-alternate/`（15 张替代实现）；探针 → `evidence/verifier-reprobe.txt`。每个 JSON 含 `at`/`duration_seconds`/`expected_tests`/`collected`/`passed`/`failed`/`pytest_rc`/`pytest_tail`/`build`；`matrix.md` 逐行列出；**无自报跑分**。
+> **数字 → 文件映射**：`55/55` → `evidence/reference.{txt,json}` 与 `alternate.{txt,json}`；`22 passed` → `evidence/reference-selftests.txt`；`7 passed` → `evidence/starter-v1-tests.txt`；`6/55` → `starter.*`；`40/55` → `partial.*`；`5/55` → `hack.*`；`0/55` → `empty.*`；截图 → `evidence/screenshots/`（14 张参考解）与 `evidence/screenshots-alternate/`（14 张替代实现）；探针 → `evidence/verifier-reprobe.txt`；重测 → `evidence/verifier-retest.txt`。每个 JSON 含 `at`/`duration_seconds`/`expected_tests`/`collected`/`passed`/`failed`/`pytest_rc`/`pytest_tail`/`build`/`integrity_ok`；`matrix.md` 逐行列出；**无自报跑分**。
 > **运行记录**：`evidence/*.console.txt` 为各次 runner 控制台输出；`evidence/matrix.md` 列出 `at`、退出码与 pytest 末行；`evidence/SHA256SUMS.txt` 固定关键交付件（文本按 LF 归一化后 SHA-256）。
 
 ## 6. 评测器与独立复核
 
-- **黑盒**：只经 `npm run build` + `node build/index.js` 启动候选，HTTP + Playwright/Chromium 访问；不 import 候选、不读候选源码、不检查候选 DB 内部表名/列名（迁移只从 HTTP 观察）；每个用例独立临时 DB/端口/时钟；`run_verifier.py` 要求收集满 55、passed 55、`pytest_rc==0`、9 组非空全过才 `RESOLVED: true`。
-- **独立复核**：`docs/VERIFIER_REVIEW_round1.md` 由**独立复核者**（独立子智能体 `verifier-reviewer`，未参与题目/参考解/verifier 编写，非作者）完成：静态对照 `TASK.md` 逐条覆盖审计 + 基线实跑 + **变异探针**（在 `solution/` 临时副本上注入缺陷并重跑 verifier，核对是否被抓住）；`docs/VERIFIER_REVIEW.md` 为作者逐条处置与复测；原始探针输出见 `evidence/verifier-reprobe.txt`。复核者未修改 `verifier/`、`TASK.md`、`solution/`、`alternate/`、`task/`、`negative/`。
+- **黑盒**：只经 `npm run build` + `node build/index.js` 启动候选，HTTP + Playwright/Chromium 访问；不 import 候选、不读候选源码、不检查候选 DB 内部表名/列名（迁移只从 HTTP 观察）；每个用例独立临时 DB/端口/时钟；`run_verifier.py` 要求收集满 55、passed 55、`pytest_rc==0`、9 组非空全过、`integrity_ok` 才 `RESOLVED: true`。**串行与完整性**：`.verifier.lock` 串行化「构建+测试」（并发 `--rebuild` 会互相替换 `build/`）；pytest 使用夹具临时快照并前后比对 verifier 源/夹具/canonical 的 SHA-256（被改写 → `integrity_ok=false`）。
+- **独立复核**：`docs/VERIFIER_REVIEW_round1.md` 由**独立复核者**（独立子智能体 `verifier-reviewer`，未参与题目/参考解/verifier 编写，非作者）完成：静态对照 `TASK.md` 逐条覆盖审计 + 基线实跑（solution/alternate 各 55/55）+ **4 个变异探针**（P-a 幂等短路、P-b 版本短路、P-c 迁移顶替、P-d 去 testid，全部被抓住）+ **2 个合规变体探针**（P-e/P-f，暴露 3 个 P0 误杀与 1 个 P1 几何过严）+ 覆盖/反作弊/稳定性审计。作者逐条处置与复测见 `docs/VERIFIER_REVIEW.md`：**P0×3、P1-1/P1-2/P1-4 已修**；**P1-3 以 `.verifier.lock` + 夹具快照 + 完整性哈希缓解并如实声明同用户无 OS 沙箱的残余风险**；P2 已改（随机手机号、版本类型/参数校验/128 字符键/纯日期时钟/`data-returned-on` 断言）。修订后复测见 `evidence/verifier-retest.txt`：合规变体（`pickup_code:null`、去 `pickups-empty`、`应退→退款`）相关 25 项全过；G6 黄金期望拦截 fresh/migrated 同错；种子顶替由 G6-1..4 拦下（`negative/partial` G6 1/5）；双 verifier 并发经锁串行且均 55/55。原始探针输出见 `evidence/verifier-reprobe.txt`。复核者未修改 `verifier/`、`TASK.md`、`solution/`、`alternate/`、`task/`、`negative/`。
 - **职责分离声明**：复核者与作者为不同会话/不同上下文；复核在独立临时副本上做变异探针，不借用作者结论；作者处置后保留原始记录与复测数字，不删除未采纳项。
-- **外部人工复核（如实声明）**：当前**未由人类工程师署名**；如客户/验收方要求外部工程师复核或签署，可由第三方按 §4 一步复跑（`python verifier/run_verifier.py --target solution --rebuild`，约 1–2 分钟）并签署，或由交付方另行安排；不伪造签名，不改变已有实跑记录与结论。
+- **外部人工复核（如实声明）**：当前**未由人类工程师署名**；如客户/验收方要求外部工程师复核或签署，可由第三方按 §4 一步复跑（`python verifier/run_verifier.py --target solution --rebuild`，约 1–2 分钟）并签署，或由交付方另行安排；不伪造签名，不改变已有实跑记录与结论；交接与签署模板见 `docs/VERIFIER_REVIEW.md §3.1`。
 - **证据口径**：`evidence/<case>.json` 含 `at`/`duration_seconds`/`expected_tests`/`collected`/`passed`/`failed`/`pytest_rc`/`pytest_tail`；`evidence/<case>.txt` 为同一次运行完整日志（含原始 `N passed in …` 末行）；`evidence/matrix.md` 逐行列运行时、退出码与 pytest 末行；`evidence/env.txt` 记录环境与固定版本；`SHA256SUMS.txt` 校验关键文件；`tests.txt` 汇总自检/既有回归/交付验收。
 - **环境依赖与降级**：候选需 Node 24 + npm（首次 `npm ci` 需 registry）；verifier 需 Python + pytest + Playwright + Chromium。**缺 Chromium → G7–G9 失败 → `RESOLVED: false`（不跳过/不默认通过）**；候选构建失败/无 `build/index.js` → 全部 55 项失败（`negative/empty` 即 0/55）；缺 Node → G1 的 node 测试与所有服务器用例失败。G1–G6 的 API 用例在无浏览器环境仍可给诊断，但整体 `RESOLVED` 以 55 项全过为准。
-- **负例与替代实现**：`task/workspace`（仅 G1）、`negative/partial`（缺迁移/幂等/版本/响应式 → 40/55）、`negative/hack`（假数据 → 5/55）、`negative/empty`（0/55）与独立 `alternate/`（55/55）共同标定"不完整/规避不通过、不同正确实现通过"。
+- **负例与替代实现**：`task/workspace`（仅 G1）、`negative/partial`（缺迁移/幂等/版本/响应式 → 40/55，G6 1/5）、`negative/hack`（假数据 → 5/55）、`negative/empty`（0/55）与独立 `alternate/`（55/55）共同标定"不完整/规避不通过、不同正确实现通过"。
 - **已知边界**：仅 Chromium/本机回环；不覆盖 Firefox/WebKit/真机/弱网；并发仅单进程多线程 + 双进程共享 SQLite；迁移仅 TASK §2.9 的 v1 schema；性能为宽松本机阈值（1.5s / CLS 0.15）；不逐像素比视觉；不做模型盲测/人工美学评分。详见 `docs/VERIFIER_DESIGN.md §9`。
 
 ## 7. 来源与授权（摘要）
 
-全部原创：题目、v1 初始项目、v2 参考解、独立替代实现、verifier、夹具、演示与隐藏数据、文档与截图（`SOURCE_AND_LICENSE.md` 逐项列明）。数据为**虚构合成**（演示号段 `138000010xx`，夹具 `139000020xx`，隐藏用例随机 `1390000xxxx`），**无真实生产数据、真实个人信息、有效凭证或无权对外交付的第三方素材**；页面零外链、无外部字体/脚本/图片。原创内容以 **MIT** 发布，明确覆盖 AI 模型训练、评测、改写加工与再分发（非独占）。运行时依赖（SvelteKit/Svelte/Vite 等 MIT；Playwright Apache-2.0；Chromium 不随仓分发）不随仓库再分发，由 npm/PyPI 官方渠道安装。`scripts/check_delivery.py` 与 `tests/test_delivery.py` 自动扫描非合成号段并校验来源声明。
+全部原创：题目、v1 初始项目、v2 参考解、独立替代实现、verifier、夹具、演示与隐藏数据、文档与截图（`SOURCE_AND_LICENSE.md` 逐项列明）。数据为**虚构合成**（演示号段 `138000010xx`，夹具 `139000020xx`，隐藏用例 `139` 段随机），**无真实生产数据、真实个人信息、有效凭证或无权对外交付的第三方素材**；页面零外链、无外部字体/脚本/图片。原创内容以 **MIT** 发布，明确覆盖 AI 模型训练、评测、改写加工与再分发（非独占）。运行时依赖（SvelteKit/Svelte/Vite 等 MIT；Playwright Apache-2.0；Chromium 不随仓分发）不随仓库再分发，由 npm/PyPI 官方渠道安装。`scripts/check_delivery.py` 与 `tests/test_delivery.py` 自动扫描非合成号段并校验来源声明。
 
 ## 8. 工期、修改边界与响应
 

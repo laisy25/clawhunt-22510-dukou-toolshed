@@ -50,7 +50,7 @@ def test_create_validation_matrix(make_server):
         {**base, "borrower_phone": "12345"},
         {**base, "borrower_phone": "12800000000"},
         {**base, "borrower_phone": "1380000000a"},
-        {**base, "borrower_phone": 13800000000},
+        {**base, "borrower_phone": 13800001001},
         {**base, "start_date": "2026-02-30"},
         {**base, "start_date": "2026-13-01"},
         {**base, "start_date": "26-06-10"},
@@ -136,6 +136,14 @@ def test_idempotency_replay_conflict_and_scope(make_server):
     no_key = srv.post("/api/reservations", {**body, "start_date": "2026-06-25", "end_date": "2026-06-27"})
     assert no_key.status == 201 and detail(no_key)["id"] not in (rid, detail(new_key)["id"]), "无键应创建新预订"
     assert len(srv.get(f"/api/reservations?phone={phone}").json["reservations"]) == 3
+
+    # 128 字符边界：合法，可重放
+    long_key = "k" * 128
+    boundary_body = make_body(7, "2026-06-29", "2026-06-30", phone=next_phone())
+    boundary = srv.post("/api/reservations", boundary_body, headers={"Idempotency-Key": long_key})
+    assert boundary.status == 201, f"128 字符 Idempotency-Key 应合法：{boundary.status} {boundary.text[:200]}"
+    boundary_replay = srv.post("/api/reservations", boundary_body, headers={"Idempotency-Key": long_key})
+    assert boundary_replay.status == 200 and detail(boundary_replay)["id"] == detail(boundary)["id"], "128 字符键重放应返回同一预订"
 
     # 幂等键格式校验
     for bad_key in ("", "bad key", "x" * 129):
@@ -233,4 +241,4 @@ def test_v1_compat_rental_bridges_v2_reservation(make_server):
     rid2 = detail(reserved)["id"]
     assert all(x["id"] != rid2 for x in srv.get("/api/rentals").json["rentals"]), "v1 列表不应包含 reserved 预订"
     assert_error(srv.post(f"/api/rentals/{rid2}/return"), 409, "INVALID_STATE", "v1 归还 reserved 预订")
-    assert "pickup_code" not in srv.get("/api/rentals").json["rentals"][0], "v1 租借视图不应泄露取件码"
+    assert all(not row.get("pickup_code") for row in srv.get("/api/rentals").json["rentals"]), "v1 租借视图不得泄露取件码（省略或 null）"

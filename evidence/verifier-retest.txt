@@ -1,0 +1,32 @@
+渡口工具站 v2 · 复核修订重测（evidence/verifier-retest.txt）
+==================================================================
+at: 2026-12-22T15:13:47+0800
+purpose: 独立复核 round1 的 P0/P1/P2 处置复测（合规变体、G6 黄金期望、并发锁）
+
+## A. 合规变体（基于 alternate 临时副本；TASK 明文允许的等价实现）
+- npm ci rc: 0
+- 改动：queue pickups/returns 显式 pickup_code:null；去掉 pickups-empty testid；/mine 文案 应退→退款
+- build rc: 0 | 58:   <Pyramid_0 bind:this={components[0]} data={data_0} {form} params={page.params} /> "node:sqlite" is imported by ".svelte-kit/output/server/chunks/store.js", but could not be resolved – treating it as an external dependency.
+- pytest rc: 0 （期望 0；覆盖 P0-1 队列 null、P0-2 空态可选、P0-3 文案不锁、P1-1 几何）
+.........................                                                [100%]
+25 passed in 38.62s
+
+## B. G6-5 独立黄金期望负例：negative/partial（种子顶替迁移）
+- pytest rc: 1 （期望 1：G6 1/5——G6-1..4 失败；G6-5 通过属 TASK 契约使然，见 docs/VERIFIER_REVIEW.md P1-2）
+E   AssertionError: 重启后新预订 id 应大于 17：{"reservation":{"id":6,"tool_id":7,"tool_name":"榨汁机","tool_category":"home","unit_id":7,"unit_code":"T7-1","borrower_name":"许清和","borrower_phone":"13961678664","start_date":"2026-06-10","end_date":"20
+    assert (201 == 201 and 6 > 17)
+     +  where 201 = Res(201, '{"reservation":{"id":6,"tool_id":7,"tool_name":"榨汁机","tool_category":"home","unit_id":7,"unit_code":"T7-1","borrower_name":"许清和","borrower_phone":"13961678664",').status
+C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-22510\verifier\tests\test_06_migration.py:115: AssertionError: 重启后新预订 id 应大于 17：{"reservation":{"id":6,"tool_id":7,"tool_name":"榨汁机","tool_category":"home","unit_id":7,"unit_code":"T7-1","borrower_name":"许清和","borrower_phone":"13961678664","start_date":"2026-06-10","end_date":"20
+=========================== short test summary info ===========================
+FAILED verifier/tests/test_06_migration.py::test_operations_on_migrated_rows_and_new_ids
+FAILED verifier/tests/test_06_migration.py::test_legacy_fixture_migration_preserves_tools_rentals_and_fields
+FAILED verifier/tests/test_06_migration.py::test_legacy_fixture_availability_queue_and_stats
+FAILED verifier/tests/test_06_migration.py::test_migration_is_idempotent_across_restarts
+4 failed, 1 passed in 5.59s
+
+## C. 并发锁：同时启动两个 verifier（--no-build，同一 solution）
+- lockA: exit=0 passed=55/55 lock_wait=0.0s integrity_ok=True
+- lockB: exit=0 passed=55/55 lock_wait=69.1s integrity_ok=True
+- 说明：两次运行串行完成（第二次 lock_wait 应 >0；两者均 55/55、integrity_ok=true）
+
+RESULT: PASS

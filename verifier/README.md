@@ -20,13 +20,14 @@ python verifier/run_verifier.py --target negative/empty --rebuild --out evidence
 参数：`--target <候选目录>`（含 `package.json`；可构建或已含 `build/index.js`）、`--out <日志>`、`--json <结构化结果>`、`--screenshots <截图目录>`、`--label <标签>`、`--timeout <秒>`、`--rebuild`（强制 `npm run build`）、`--no-build`。
 退出码：`0` = `RESOLVED: true`，`1` = 未通过。
 
+**串行与完整性**：同一仓库内 `run_verifier.py` 用 `.verifier.lock` 串行化「构建+测试」（并发 `--rebuild` 会互相替换 `build/`；等待最多 15 分钟）；pytest 使用夹具临时快照（`VERIFIER_FIXTURES`）并在测试前后核对 verifier 源/夹具/canonical 的 SHA-256——测试期间被改写则 `integrity_ok=false`、`RESOLVED:false`。**请勿并行运行两个 verifier/证据脚本**（`scripts/run_evidence.py` 本身顺序执行）。
 **本机实跑环境（记录于 `evidence/env.txt`）**：Windows 11 / Node.js 24.14.0 / npm 11.9.0 / Python 3.14.0 / pytest 9.2.0 / Playwright 1.66.1 / Chromium **151.0.7922.34**。候选依赖：SvelteKit 2.70.4、Svelte 5.63.0、Vite 7.3.8、`@sveltejs/adapter-node` 5.5.8（`package-lock.json` 锁定；`npm ci` 一次，仅需 npm registry）。Chromium 可用 `python -m playwright install chromium` 安装；**无浏览器时 G7–G9 失败 → `RESOLVED: false`，不跳过、不默认通过**；缺 Node/构建失败同理（全部用例失败）。
 **一步判定**：`python verifier/run_verifier.py --target solution` → 期望 `passed 55/55`、`RESOLVED: true`、退出码 `0`（完整日志落盘 `evidence/reference.txt`；`--json` 含 `at`/`pytest_rc`/`pytest_tail`）。
 
 ## 判定
 
-- `EXPECTED_TESTS = 55`；**实际收集 == 55、passed == 55、`pytest_rc == 0`、9 组非空且全过** 才 `RESOLVED: true`；不设分数阈值（`score` 仅信息）。
-- 分组即 Blocking B1–B9（见 `docs/VERIFIER_DESIGN.md §2`）；`--json` 含 `groups`、`blocking`、`tests`、`expected_tests`、`collected`、`passed`、`failed`、`skipped`、`duration_seconds`、`pytest_tail`、`build`。
+- `EXPECTED_TESTS = 55`；**实际收集 == 55、passed == 55、`pytest_rc == 0`、9 组非空且全过、`integrity_ok == true`** 才 `RESOLVED: true`；不设分数阈值（`score` 仅信息）。
+- 分组即 Blocking B1–B9（见 `docs/VERIFIER_DESIGN.md §2`）；`--json` 含 `groups`、`blocking`、`expected_tests`、`total`、`collected`、`passed`、`failed`、`skipped`、`duration_seconds`、`pytest_rc`、`pytest_tail`、`build`、`integrity_ok`、`integrity_tampered`、`lock_wait_seconds`。
 
 ## 组成
 

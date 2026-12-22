@@ -8,7 +8,7 @@
 - **黑盒**：只通过公开契约观察候选——`npm ci`（如缺依赖）→ `npm run build` → `node build/index.js`（注入 `PORT/HOST/ORIGIN/TOOLSHED_DB/TOOLSHED_NOW`）→ HTTP + 无头 Chromium。不 import 候选模块、不读候选源码、不检查候选数据库内部表名/列名（迁移只从 HTTP 观察）。
 - **判定**（`run_verifier.py`）：`EXPECTED_TESTS = 55`；`collected == 55 && passed == 55 && pytest_rc == 0 && 9 组均非空且全过` → `RESOLVED: true`。`score = passed / 55 × 100` 仅信息；不设分数阈值。
 - **失败不跳过**：构建失败/缺 `build/index.js` → `VERIFIER_BUILD_OK=0` → 所有用例在 `target_ready` 夹具失败；缺 Playwright/Chromium → `browser` 夹具 `pytest.fail`（G7–G9 失败）；均 `RESOLVED: false`。
-- **隐藏数据**：手机号每次运行随机生成（`1390000xxxx`，不与演示/夹具重叠）；姓名随机；日期固定窗口（避免随机导致时序/冲突不确定）；独立 v1 夹具与演示种子不同，防硬编码；`TOOLSHED_NOW` 注入固定时刻/跨日时刻。
+- **隐藏数据**：手机号每次运行用 `secrets` 随机生成（`139` 段 8 位，避开演示 `138000010xx`、夹具 `139000020xx` 与固定用例号，进程内去重）；姓名随机；日期固定窗口（避免随机导致时序/冲突不确定）；独立 v1 夹具与演示种子不同，防硬编码；`TOOLSHED_NOW` 注入固定时刻/跨日时刻/纯日期（`YYYY-MM-DD`）。
 
 ## 2. 分组与用例清单（9 组 55 项）
 
@@ -27,16 +27,17 @@
 ## 3. 关键断言与阈值
 
 - **可借/迁移**：精确可借数表（如 `[05-02,05-04)` = `{1:3,2:2,3:2,4:2,5:2,6:2,7:2,8:1}`）；半开区间边界（R4 从 05-04 开始不阻塞 `[05-02,05-04)`，阻塞 `[05-02,05-05)`）；夹具迁移单元 `T1-1/T2-1/T2-2/T3-1`、可借 `{1:1,2:1,3:0,7:2}`。
+- **G6 黄金期望**：`test_fresh_seed_matches_migrated_demo_snapshot` 除 fresh==migrated 外，另按 TASK §1.3 独立核对全新种子的 8 工具目录与演示预订 1–6 的 `unit_code/status/rent_fee/deposit/refund/picked_up_on/returned_on/created_at`（防止「fresh 与 migrated 同错」的自指比较）。说明：因 TASK 令「fresh 种子」与「demo 库迁移」结果相同，若候选把迁移分支直接换成演示种子，该项仍会通过；但独立夹具 G6-1..4 会将其拦下（`negative/partial` G6 1/5，G6-1..4 失败）。
 - **金额**：`rent = daily × days`；逾期 `late = late_days × daily × 2`；`refund = max(0, deposit − late − damage)`；`balance = max(0, late + damage − deposit)`；断言到分。示例：1800 日租/12000 押金、逾期 3 天 → 10800/退 1200；1500/8000、逾期 4 天 → 12000/退 0/补 4000；损坏 9000 + 押金 8000 → 退 0/补 1000。
 - **并发**：`support.parallel_requests`/`parallel_requests_split`（每线程独立 `httpx.Client`，`ThreadPoolExecutor`）；并发用例断言状态计数与落库行数；双进程用同一 `db_path` 顺序起 A/B 后分摊 8 请求。
-- **几何**：移动抽屉 `width ≥ 0.95×vw` 且 `|bottom − vh| ≤ 3px`；平板/桌面弹层 `top > 20 && bottom < vh − 20 && x > 20 && width ≤ 600`（只断言"贴底通栏 vs 居中弹层"的契约，不锁具体像素/圆角/阴影）。
+- **几何**（严格按 TASK §4.1 措辞，不额外加严）：移动抽屉 `width ≥ 0.95×vw` 且 `|bottom − vh| ≤ 3px`；桌面弹层 `x ≥ 20 && x+width ≤ vw−20 && y ≥ 20 && y+height ≤ vh−20 && width ≤ 600`（TASK：宽 ≤600、距四边 ≥20px）；平板弹层 `x > 0 && x+width < vw`（不通栏）、水平中心 ±40px（居中）、`y > 20 && y+height < vh−20`（不贴底/贴顶）、`width ≤ 600`（对话框）——不锁最小宽度/圆角/阴影/精确像素。
 - **触控**：390px 下所有可见 `button/input/select` 与 `bottom-nav a` 渲染尺寸 `≥ 43.5px`（给 CSS 小数留 0.5px 余量）。
 - **列数**：`distinct(round(x))`：手机 = 1；平板 ≥ 2；桌面 ≥ 3（与 TASK §4.1 一致；不锁死具体列宽/间距）。
-- **时延**：`time.perf_counter()` 包裹 click→可见/导航→可见，阈值 **1.5s**（本机实测约 0.03–0.25s，余量 ≈6×）。
+- **时延**：`time.perf_counter()` 包裹 click→可见/导航→可见，阈值 **1.5s**。为抗瞬时 CPU 负载：打开抽屉与筛选各测两次取较小值；fill 前等待水合并校验输入值未被水合回填覆盖（避免把测试自身竞态当成候选慢）；等待选择器放宽到 15–20s，预算断言仍为 1.5s（本机实测约 0.03–0.30s，余量 ≥5×）。
 - **CLS**：`PerformanceObserver({type:'layout-shift', buffered:true})` 在 init script 中累加 `!hadRecentInput` 的 `value`，等待 900ms 后读取；阈值 **0.15**（本机实测 0–0.01）。
 - **减少动效**：`reduced_motion='reduce'` 上下文下读 `getComputedStyle` 的 `animation-duration`/`transition-duration`，全部 ≤ 0.05s。
 - **SSR**：不执行 JS 的纯 HTTP GET 与 `javaScriptEnabled=False` 两路都验证；断言关键 `data-testid`、名称、`data-available`、取件码（仅 `/mine`）在 HTML 中。
-- **取件码**：`data-testid="pickup-code"` 仅在 `/mine`；柜台 `/` HTML 不含取件码与 `pickup_code` 字段名；`/api/desk/queue` 项省略 `pickup_code`；`/api/rentals` 不含 `pickup_code`。
+- **取件码**：`data-testid="pickup-code"` 仅在 `/mine`；柜台 `/` HTML 不含取件码**值**（字段允许省略或 null）；`/api/desk/queue` 项与 `/api/rentals` 不得含非空 `pickup_code`（省略或 null 均可）；`/api/reservations` 详情/列表含真值。
 
 ## 4. 夹具与数据
 
@@ -50,12 +51,14 @@
 - **不读候选源码/DB 内部**：全部断言经 HTTP/渲染 DOM/页面性能 API；迁移不检查表名，只看外部可观察结果；`alternate/` 用完全不同的表名/列名/单路由/原生 `<dialog>` 仍 55/55，证明断言不绑定参考解内部结构。
 - **防掏空 v1 测试**：G1 既跑候选自己的 `tests/v1.test.mjs`，也把 verifier 自带的权威副本复制到临时目录对候选复跑；候选删/改 `tests/` 会失败。
 - **防硬编码**：迁移夹具与演示种子不同；随机手机号/姓名；`TOOLSHED_NOW` 注入多个日期并重启；跨端/刷新/重启/双进程交叉验证。
-- **防假 UI/假 API**：`negative/hack`（硬编码假数据 + 静态 HTML）仅通过极少数表面用例；`negative/partial`（缺幂等/版本/迁移/响应式）被 G3/G4/G5/G6/G8 抓住；`negative/empty` 0/55。
+- **防假 UI/假 API**：`negative/hack`（硬编码假数据 + 静态 HTML）仅通过极少数表面用例；`negative/partial`（缺幂等/版本/迁移/响应式）被 G3/G4/G5/G6/G8 抓住（G6 0/5，含黄金期望拦下种子顶替）；`negative/empty` 0/55。
+- **运行器保护**：`run_verifier.py` 用 `.verifier.lock` 串行化「构建+测试」（并发 `--rebuild` 互毁 `build/` 会致假失败）；把 `fixtures/` 复制到临时快照并经 `VERIFIER_FIXTURES` 注入（pytest 不直接读仓库内可被候选改写的夹具）；测试前后对 verifier 源/夹具/canonical 做 SHA-256 指纹比对，变更 → `integrity_ok=false` 且 `RESOLVED:false`。
 - **实现无关**：弹层关闭判定兼容"卸载 DOM"与"保留 DOM 隐藏"（`support.sheet_closed` / `wait_sheet_closed`）；不要求具体 CSS 类名/颜色/组件结构；只要求 TASK §4 声明的 `data-testid`、属性、`role`/`aria-modal`、`aria-current` 与可观察行为。
 - **同源/无外链**：`page.on('request')` 校验所有请求均为候选同源或 `data:`/`blob:`；`page.on('response')` 校验无 ≥400；`console.error`/`pageerror` 为空。
 
 ## 6. 稳定性与运行环境
 
+- **串行**：同一仓库内同时只跑一个 verifier（`.verifier.lock`，等锁最多 15 分钟；`scripts/run_evidence.py` 顺序执行）；请勿并行跑两个 `--rebuild`。
 - 每用例独立 `tmp_path` 数据文件 + 随机端口；`make_server` 夹具统一清理进程（`terminate → wait → kill`）。
 - 服务就绪探测：轮询 `GET /api/tools == 200`，30s 超时；子进程日志写文件（避免管道阻塞），失败时附日志尾部。
 - 时序：CLS 等 900ms；抽屉动画最多 320ms；交互时延阈值 1.5s；建议单跑不并行重负载。
@@ -95,4 +98,6 @@
 - 并发只覆盖"最后单元/同幂等键/同版本取消/双进程共享 SQLite"；不测多机/多副本/分布式锁。
 - 性能为宽松本机阈值（1.5s / CLS 0.15），非严格性能基准；重负载并行时可能抖动。
 - 迁移只覆盖 TASK §2.9 描述的 v1 schema（`tools`/`rentals`）；不覆盖任意历史版本或损坏库。
+- 候选进程与 verifier 同用户运行、无 OS 级沙箱：已用锁 + 夹具快照 + 前后哈希完整性做缓解，但无法防御同用户恶意进程主动读取隐藏用例/内存或等待测试结束后恢复原状；生产化评测建议容器/只读挂载/降权运行。
+- `TOOL_INACTIVE`（`active=0`）无公开上下架接口可构造，未由隐藏用例覆盖（TASK 中标注为防御性契约）；`pickups-empty` 按 TASK 为可选空态、`/mine` 结算金额只要求含数字（文案不锁）；`pickup_code` 在队列/列表中允许省略或 null（只要求不泄露真值）。
 - 不做模型盲测/人工美学评分。

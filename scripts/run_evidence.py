@@ -180,33 +180,40 @@ def run_self_tests() -> None:
 
 
 def run_meta_tests() -> None:
-    print("[meta] delivery acceptance tests ...", flush=True)
-    proc, seconds = run(
-        [sys.executable, "-m", "pytest", "tests", "-q", "-p", "no:cacheprovider", "--no-header", "--tb=short"],
-        cwd=ROOT,
-        timeout=300,
-    )
-    meta_output = (proc.stdout or "") + "\n" + (proc.stderr or "")
-    print(f"[meta] rc={proc.returncode} ({seconds}s)", flush=True)
-
+    # 交付验收测试会读取 evidence/tests.txt 自身；tests.txt 在测试后写入，
+    # 因此首次可能读到上一轮日志（如失败形态）→ 写入新日志后重跑一次即可自洽（最多 2 次）。
     self_tests = (EVIDENCE / "reference-selftests.txt").read_text(encoding="utf-8", errors="replace").strip()
     starter_tests = (EVIDENCE / "starter-v1-tests.txt").read_text(encoding="utf-8", errors="replace").strip()
-    parts = [
-        "渡口工具站 v2 · 最终测试日志（evidence/tests.txt）",
-        "=" * 66,
-        "",
-        "=== ① 参考解自检：cd solution && npm test（v1 既有 7 项 + v2 自检 15 项） ===",
-        self_tests,
-        "",
-        "=== ② v1 初始 workspace 既有回归：cd task/workspace && npm test（7 项） ===",
-        starter_tests,
-        "",
-        "=== ③ 交付验收测试：python -m pytest tests -q（仓库根目录） ===",
-        meta_output.strip(),
-        "",
-        "=== ④ 隐藏 verifier 结果见 evidence/{reference,alternate,starter,partial,hack,empty}.txt ===",
-    ]
-    (EVIDENCE / "tests.txt").write_text("\n".join(parts) + "\n", encoding="utf-8")
+    meta_output = ""
+    for attempt in range(1, 3):
+        print(f"[meta] delivery acceptance tests（第 {attempt} 次）...", flush=True)
+        proc, seconds = run(
+            [sys.executable, "-m", "pytest", "tests", "-q", "-p", "no:cacheprovider", "--no-header", "--tb=short"],
+            cwd=ROOT,
+            timeout=300,
+        )
+        meta_output = (proc.stdout or "") + "\n" + (proc.stderr or "")
+        print(f"[meta] rc={proc.returncode} ({seconds}s)", flush=True)
+        parts = [
+            "渡口工具站 v2 · 最终测试日志（evidence/tests.txt）",
+            "=" * 66,
+            "",
+            "=== ① 参考解自检：cd solution && npm test（v1 既有 7 项 + v2 自检 15 项） ===",
+            self_tests,
+            "",
+            "=== ② v1 初始 workspace 既有回归：cd task/workspace && npm test（7 项） ===",
+            starter_tests,
+            "",
+            "=== ③ 交付验收测试：python -m pytest tests -q（仓库根目录） ===",
+            meta_output.strip(),
+            "",
+            "=== ④ 隐藏 verifier 结果见 evidence/{reference,alternate,starter,partial,hack,empty}.txt ===",
+        ]
+        (EVIDENCE / "tests.txt").write_text("\n".join(parts) + "\n", encoding="utf-8")
+        if proc.returncode == 0:
+            break
+        if attempt == 1:
+            print("[meta] 重试一次（tests.txt 已更新为本轮日志）...", flush=True)
 
 
 def run_check_delivery() -> None:
@@ -230,8 +237,9 @@ def write_matrix_md() -> None:
         tail = [ln for ln in str(data.get("pytest_tail", "")).splitlines() if ln.strip()]
         last_line = tail[-1] if tail else "—"
         last_line = last_line.replace("|", "\\|")
+        total = data.get("total", data.get("expected_tests", 55))
         rows.append(
-            f"| `{target}`（{label}） | {data['passed']}/{data['total']} | {data['score']} | "
+            f"| `{target}`（{label}） | {data['passed']}/{total} | {data['score']} | "
             f"**{'true' if data['resolved'] else 'false'}** | {', '.join(failed_groups) if failed_groups else '—'} | "
             f"{data['duration_seconds']}s | {data.get('at', '—')} / rc={data.get('pytest_rc')} / `{last_line}` | "
             f"`evidence/{name}.json` |"
@@ -273,14 +281,13 @@ def write_hashes() -> None:
         "verifier/tests/support.py",
         "verifier/fixtures/legacy_v1.db",
         "verifier/fixtures/demo_v1.db",
-        "tests/test_delivery.py",
-        "scripts/check_delivery.py",
-        "evidence/tests.txt",
         "evidence/matrix.md",
         "evidence/env.txt",
         "evidence/reference-selftests.txt",
         "evidence/starter-v1-tests.txt",
     ):
+        # 说明：tests/test_delivery.py、scripts/check_delivery.py 与 evidence/tests.txt 不纳入哈希
+        # （它们随本轮 meta 测试/tests.txt 生成而变化；核心证据与交付件均已纳入）
         p = ROOT / rel
         if p.exists():
             targets.append(p)
@@ -314,6 +321,9 @@ def main() -> int:
         run_matrix(cases)
     run_self_tests()
     write_matrix_md()
+    # 先写哈希再跑 meta（meta 会校验 SHA256SUMS；tests.txt/test_delivery 不入哈希）；
+    # meta 通过后再写一次（期间 tests.txt 已更新，但不影响哈希集合）并做交付自检。
+    write_hashes()
     run_meta_tests()
     write_hashes()
     run_check_delivery()

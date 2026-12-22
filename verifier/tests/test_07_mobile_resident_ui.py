@@ -167,7 +167,7 @@ def test_mobile_mine_empty_conflict_error_and_load_more(make_server, make_page):
     page = make_page(390, 844)
 
     # 空态 / 手机号提示
-    open_page(page, f"{srv.base}/mine?phone=13900008888")
+    open_page(page, f"{srv.base}/mine?phone={next_phone()}")
     page.wait_for_selector('[data-testid="empty-state"]')
     assert page.locator('[data-testid="empty-state"]').is_visible(), "无记录手机号应显示空态"
     open_page(page, f"{srv.base}/mine")

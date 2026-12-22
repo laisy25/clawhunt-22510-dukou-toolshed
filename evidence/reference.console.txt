@@ -1,0 +1,17 @@
+[build] target=C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-22510\solution rebuild=True lock_wait=0.0s
+[build] build_ran=True build_ok=True
+[pytest] -m pytest C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-22510\verifier\tests -q -p no:cacheprovider --no-header --tb=short --junitxml C:\Users\36315\AppData\Local\Temp\verifier-22510-wxnk8zvo\junit.xml
+
+=== reference · 参考解（v2 全量） ===
+passed 55/55 (collected 55) | pytest_rc=0 | score=100.0 | 72.0s
+  PASS G1 6/6  v1 回归与既有测试保留
+  PASS G2 6/6  目录、筛选与可借查询
+  PASS G3 7/7  预订规则、幂等与分页
+  PASS G4 7/7  取件、续期、取消、归还与结算
+  PASS G5 5/5  并发、多进程与重启幂等
+  PASS G6 5/5  v1 存量库原地迁移
+  PASS G7 6/6  居民端移动 UI：借用、抽屉、我的租借
+  PASS G8 7/7  柜台与跨端联动、触控、URL、库存
+  PASS G9 6/6  SSR、无障碍、性能预算与取件码防泄露
+RESOLVED: true
+

@@ -73,7 +73,7 @@ key_files = [
     "evidence/SHA256SUMS.txt",
 ]
 missing = [f for f in key_files if not (ROOT / f).exists()]
-check("交付文件齐全（45 个关键文件）", not missing, f"缺：{missing}" if missing else f"{len(key_files)} 个齐备")
+check("交付文件齐全（47 个关键文件）", not missing, f"缺：{missing}" if missing else f"{len(key_files)} 个齐备")
 
 # 2) TASK 七节 + 关键契约
 task = read("TASK.md")
@@ -92,6 +92,7 @@ testids = [
     "borrower-phone", "confirm-reserve", "reserve-success", "success-pickup-code", "go-mine", "phone-input", "load-mine", "reservation-card",
     "pickup-code", "extend-", "cancel-", "extend-sheet", "cancel-sheet", "new-end-date", "confirm-extend", "confirm-cancel", "load-more",
     "search-input", "category-filter", "date-start", "date-end", "apply-filters", "top-nav", "bottom-nav", "top-nav-borrow", "nav-borrow",
+    "top-nav-mine", "top-nav-desk", "nav-mine", "nav-desk",
 ]
 miss_tid = [t for t in testids if t not in task]
 check("TASK 声明全部 data-testid 契约", not miss_tid, f"缺：{miss_tid}" if miss_tid else f"{len(testids)} 个")

@@ -24,8 +24,8 @@
 
 - **演示种子**：8 件工具（充电式电钻…高压清洗机）、6 条租借、姓名（王立/李禾/周岚/陈默/苏禾/顾青）、手机号 `13800001001`–`13800001006`、日期 2026-04-19 至 2026-05-07 —— 全部为**虚构合成**。
 - **隐藏夹具**：`legacy_v1.db` 的 4 工具/7 租借与 `139000020xx` 手机号、`demo_v1.db` —— 全部为**虚构合成**。
-- **隐藏用例**：手机号由 `verifier/tests/support.py` 的 `next_phone()` 生成（`1390000xxxx` 段）；姓名取 10 个虚构名；**每次运行随机**，不指向任何真实个人。
-- **号段声明**：仓库内出现的一切 11 位手机号均落在 `138000010xx`、`139000020xx`、`1390000xxxx` 三个**保留合成段**内（`scripts/check_delivery.py` 与 `tests/test_delivery.py` 自动扫描校验，无越界）；它们不是真实用户号码，也不可用于联系任何人。
+- **隐藏用例**：手机号由 `verifier/tests/support.py` 的 `next_phone()` 生成（`139` 段、`secrets` 随机 8 位，避开演示/夹具/固定用例号）；姓名取 10 个虚构名；**每次运行随机**，不指向任何真实个人。
+- **号段声明**：源码/文档中的 11 位手机号均落在 `138000010xx`、`139000020xx` 与 `139` 段随机（隐藏用例运行时生成，源码中不出现固定值）；`scripts/check_delivery.py` 与 `tests/test_delivery.py` 自动扫描固定号段，无越界；它们不是真实用户号码，也不可用于联系任何人。
 - **不包含**：真实生产数据、真实姓名/手机号/地址/身份证、有效凭证/密钥/Token、真实订单/交易/支付信息、真实品牌/商标/图片/字体/音频/视频、任何无权对外交付的第三方内容。演示金额（分）与规则均为为本题虚构设计，不构成任何真实商业承诺。
 - **无外链**：页面与源码不发起任何外部请求（无外部字体/脚本/图片/CDN；`verifier` 校验"零外部请求"；`tests/test_delivery.py` 扫描源码无 `http(s)://`）。
 - **凭证**：仓库不含任何 API key/密码/私钥/证书；运行不需要任何账号（无登录/短信/支付/云服务）。
@@ -59,12 +59,12 @@
 ## 5. 溯源与复核
 
 - **任务原文**：`evidence/problem-22510.json`（`GET /api/v1/problems/22510` 留档：标题含客户侧子项号 `#13497`、预算、5 条验收原文）。
-- **实跑证据**：`evidence/{reference,alternate,starter,partial,hack,empty}.{txt,json}` + `evidence/matrix.md` + `evidence/env.txt`；每条 JSON 含 `at`（运行时刻）、`duration_seconds`、`expected_tests`、`collected`、`passed`、`failed`、`pytest_rc`、`pytest_tail`、`build`；`evidence/tests.txt` 汇总参考解自检 22 passed、v1 既有 7 passed 与交付验收 8 passed。
+- **实跑证据**：`evidence/{reference,alternate,starter,partial,hack,empty}.{txt,json}` + `evidence/matrix.md` + `evidence/env.txt`；每条 JSON 含 `at`（运行时刻）、`duration_seconds`、`expected_tests`、`collected`、`passed`、`failed`、`pytest_rc`、`pytest_tail`、`build`、`integrity_ok`、`lock_wait_seconds`；`evidence/tests.txt` 汇总参考解自检 22 passed、v1 既有 7 passed 与交付验收 8 passed。
 - **哈希**：`evidence/SHA256SUMS.txt` 固定关键交付件（文本按 LF 归一化后 SHA-256）。
-- **复核**：`docs/VERIFIER_REVIEW_round1.md` 为独立复核者（独立子智能体，非作者）的原始结论与探针记录；`docs/VERIFIER_REVIEW.md` 为作者逐条处置与复测。复核者与题目/参考解/verifier 作者为不同会话、不同上下文，且复核过程未修改 `verifier/`、`TASK.md`、`solution/`、`alternate/`、`task/`、`negative/`。
+- **复核**：`docs/VERIFIER_REVIEW_round1.md` 为独立复核者（独立子智能体，非作者）的原始结论与探针记录；`docs/VERIFIER_REVIEW.md` 为作者逐条处置与复测；`evidence/verifier-retest.txt` 为修订后的重测记录（含合规变体复测、G6 黄金期望负例、并发锁与完整性检查实跑）。复核者与题目/参考解/verifier 作者为不同会话、不同上下文，且复核过程未修改 `verifier/`、`TASK.md`、`solution/`、`alternate/`、`task/`、`negative/`。
 - **外部人工复核**：当前未由人类工程师署名；如客户/验收方要求外部工程师签署，可由第三方按 `TASK.md §6` 一步复跑（`python verifier/run_verifier.py --target solution --rebuild`）并签署，或由交付方另行安排；不改变已有实跑记录与结论。
 - **修复/返工**：按 `README.md §7` 的修改边界与响应时限执行；证据可一键重跑。
 
 ## 6. 声明
 
-交付方确认：本交付物不含真实生产数据、有效凭证、个人隐私或无权对外交付的第三方内容；素材/代码来源可追溯；授权覆盖 AI 模型训练与评测并允许改写加工；开源/第三方依赖均附来源与许可证（或由官方渠道安装、不随仓分发）。如验收方发现任何疑点，可按 `evidence/SHA256SUMS.txt` 与 `verifier/data/make_fixtures.py` 逐项复核。
+交付方确认：本交付物**无真实生产数据、有效凭证、个人隐私或无权对外交付的第三方内容**；素材/代码来源可追溯；授权覆盖 AI 模型训练与评测并允许改写加工；开源/第三方依赖均附来源与许可证（或由官方渠道安装、不随仓分发）。如验收方发现任何疑点，可按 `evidence/SHA256SUMS.txt` 与 `verifier/data/make_fixtures.py` 逐项复核。

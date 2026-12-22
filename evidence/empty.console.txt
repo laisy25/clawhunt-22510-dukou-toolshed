@@ -1,9 +1,9 @@
-[build] target=C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-22510\negative\empty rebuild=True
+[build] target=C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-22510\negative\empty rebuild=True lock_wait=0.0s
 [build] build_ran=False build_ok=False
-[pytest] -m pytest C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-22510\verifier\tests -q -p no:cacheprovider --no-header --tb=short --junitxml C:\Users\36315\AppData\Local\Temp\verifier-22510-2ukwcunh\junit.xml
+[pytest] -m pytest C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-22510\verifier\tests -q -p no:cacheprovider --no-header --tb=short --junitxml C:\Users\36315\AppData\Local\Temp\verifier-22510-_yr08xxa\junit.xml
 
-=== 空提交（无应用） ===
-passed 0/55 (collected 55) | pytest_rc=1 | score=0.0 | 3.1s
+=== empty · 空提交（无应用） ===
+passed 0/55 (collected 55) | pytest_rc=1 | score=0.0 | 2.8s
   FAIL G1 0/6  v1 回归与既有测试保留
   FAIL G2 0/6  目录、筛选与可借查询
   FAIL G3 0/7  预订规则、幂等与分页

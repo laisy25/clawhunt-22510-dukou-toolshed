@@ -1,0 +1,146 @@
+ClawHunt #22510 独立复核原始证据（verifier-reprobe）
+复核者：独立子智能体（非出题/参考解/verifier 作者，未参与编写）；会话开始：2026-12-22T14:38:49+08:00
+状态：完成（14:49 左右收尾）
+环境：Windows；仓库根 C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-22510
+本会话临时目录：C:\Users\36315\AppData\Local\Temp\verifier-review-b（结束时清理）
+说明：本会话只写 docs/VERIFIER_REVIEW_round1.md、evidence/verifier-reprobe.txt、自己的临时目录；未改 solution/alternate/verifier/negative 源码。
+
+================================================================
+一、基线实跑（各 1 次；--rebuild；输出写本会话临时目录，未覆盖正式 evidence）
+================================================================
+[B1] solution（参考解）
+命令：python verifier/run_verifier.py --target solution --rebuild --out <tmp>/ref.txt --json <tmp>/ref.json
+执行：2026-12-22T14:39:11+0800 开始；wall 83.4s（日志 duration_seconds=83.1）
+退出码：0
+pytest 末行：55 passed in 71.63s (0:01:11)
+JSON：collected=55 passed=55 failed=0 skipped=0 pytest_rc=0 resolved=true score=100.0
+分组：G1 6/6, G2 6/6, G3 7/7, G4 7/7, G5 5/5, G6 5/5, G7 6/6, G8 7/7, G9 6/6
+build：ran=true ok=true install_ran=false
+备注：与主控的 scripts/run_evidence.py 同机并行；本会话仍全过。
+
+[B2] alternate（独立替代实现）
+命令：python verifier/run_verifier.py --target alternate --rebuild --out <tmp>/alt.txt --json <tmp>/alt.json
+执行：2026-12-22T14:40:48+0800 开始；wall 82.9s（日志 duration_seconds=82.6）
+退出码：0
+pytest 末行：55 passed in 71.73s (0:01:11)
+JSON：collected=55 passed=55 failed=0 skipped=0 pytest_rc=0 resolved=true score=100.0
+分组：G1 6/6, G2 6/6, G3 7/7, G4 7/7, G5 5/5, G6 5/5, G7 6/6, G8 7/7, G9 6/6
+build：ran=true ok=true install_ran=false
+
+重要并发观察（非候选缺陷，但影响正式 evidence）：
+- 本会话按任务要求在父级并行跑 scripts/run_evidence.py 时执行了 --rebuild；同一目标目录被并发重建。
+- 本会话 14:47 首次发现、14:50:59 复查：正式 evidence 中 reference=54/55（at 14:38:46）、alternate=54/55（at 14:40:18）。
+  其中 alternate 失败为：test_08::test_tablet_borrow_grid_and_reserve_sheet
+  -> RuntimeError: server did not become ready in 30s；日志为 ERR_MODULE_NOT_FOUND 找不到 build/server/chunks/_server-C8UBghQk.js（构建产物在运行中被并发替换）。
+  reference 失败为：test_09::test_interaction_latency_budgets，wait_for_selector("[data-testid=tool-card]") 超时 10s。
+- 因此当前仓库 evidence/reference.json、evidence/alternate.json 不能作为最终“已通过”证据；需在无其它 verifier/build 进程时串行重跑。
+- 本会话自己的 B1/B2 均为 55/55、exit 0。
+
+================================================================
+二、必需变异探针（4 个；源码复制到临时目录，node_modules 用目录联接共享；逐个 npm run build 后直跑 pytest 子集）
+================================================================
+公共环境：cwd=仓库根；VERIFIER_BUILD_OK=1；PYTHONIOENCODING=utf-8；VERIFIER_TARGET=<tmp>/<probe>
+公共命令形态：python -m pytest <指定用例> -q -p no:cacheprovider --no-header --tb=line
+构建：均 npm run build 成功（exit 0），build 日志时间 14:43:37–14:44:05；pytest 日志时间 14:44:22–14:44:53。
+
+[P-a] 幂等逻辑短路
+改动：solution/src/lib/server/service.js: `const key = validateIdemKey(rawKey);` -> `const key = null;`
+构建：exit 0，10.0s
+用例：test_03_reservation_rules.py::test_idempotency_replay_conflict_and_scope
+      test_05_concurrency.py::test_concurrent_same_idempotency_key_creates_one
+结果：exit 1；2 failed in 3.47s
+失败用例：test_concurrent_same_idempotency_key_creates_one
+          test_idempotency_replay_conflict_and_scope
+关键断言：
+  同键并发应全部成功（201/200）：[201, 201, 409, 409, 409, 409]
+  同键同体重放应 200：201
+是否抓住：是（两用例均失败）
+
+[P-b] 生命周期版本检查短路（4 处）
+改动：solution/src/lib/server/service.js 4 处
+  `if (row.version !== body.expected_version) {` -> `if (false && row.version !== body.expected_version) {`
+构建：exit 0，9.1s
+用例：test_04_lifecycle_fees.py::test_pickup_requires_code_version_and_window
+      test_04_lifecycle_fees.py::test_state_precedence_and_not_found
+      test_05_concurrency.py::test_concurrent_cancel_with_same_version_one_winner
+结果：exit 1；3 failed in 3.97s
+失败用例：test_pickup_requires_code_version_and_window
+          test_state_precedence_and_not_found
+          test_concurrent_cancel_with_same_version_one_winner
+关键断言：
+  过期版本 期望 STALE_VERSION，实际 PICKUP_WINDOW_CLOSED
+  return 状态非法+过期版本 期望 STALE_VERSION，实际 INVALID_STATE
+  落败错误码应为 STALE_VERSION，实际 INVALID_STATE
+是否抓住：是（3 用例均失败）
+
+[P-c] v1 迁移分支替换为演示种子
+改动：solution/src/lib/server/db.js
+  `const migrated = hadLegacyRentals ? migrateLegacyRentals(db) : 0;` -> `const migrated = 0;`
+  （随后原逻辑 `if (migrated === 0) seedDemoReservations(db);` 用演示种子顶替迁移）
+构建：exit 0，9.2s
+用例：verifier/tests/test_06_migration.py（全部 5 项）
+结果：exit 1；4 failed, 1 passed in 6.00s
+失败用例：test_operations_on_migrated_rows_and_new_ids
+          test_migration_is_idempotent_across_restarts
+          test_legacy_fixture_availability_queue_and_stats
+          test_legacy_fixture_migration_preserves_tools_rentals_and_fields
+通过用例：test_fresh_seed_matches_migrated_demo_snapshot（仅比较 fresh 与 demo_v1 迁移，两个都被种子化后相等）
+关键断言：v1 视图应为 [17..11]，实际 [5,4,2,1]；可借 {2:3} != {2:1}；新 id=6 不大于 17 等
+是否抓住：是（4/5 失败；G6 整组仍被阻塞）。但确认 G6-5 可被“跳过迁移+种子顶替”单独通过。
+
+[P-d] 移除 borrow 工具卡 testid
+改动：solution/src/routes/borrow/+page.svelte 删除 `data-testid="tool-card"` 一行
+构建：exit 0，9.6s
+用例：test_07_mobile_resident_ui.py::test_mobile_borrow_layout_nav_and_no_overflow
+      test_09_a11y_perf_security.py::test_ssr_html_contains_required_content_without_js
+结果：exit 1；2 failed in 14.30s
+失败用例：test_mobile_borrow_layout_nav_and_no_overflow（等待 tool-card 10s 超时）
+          test_ssr_html_contains_required_content_without_js（SSR 筛选后应为 1 张卡，实际 0）
+是否抓住：是（2 用例均失败）
+
+================================================================
+三、补充探针：验证“正确但不同实现”是否被误杀（非必需，用于 P0 证据）
+================================================================
+[P-e] 严格按 TASK 的合规变体（基于 alternate，源码临时副本）
+改动（两处均为 TASK 未禁止/明确可选）：
+  1) alternate/src/routes/+page.svelte 去掉 `data-testid="pickups-empty"`（TASK §4.4 明文“无数据时 pickups-empty 等空态可选”）
+  2) alternate/src/routes/mine/+page.svelte 的可见文字 `应退 ¥` -> `退款 ¥`（TASK §4.3 未规定该文案）
+构建：exit 0（pe.build.log）
+用例：test_08_staff_cross_device_ui.py::test_cross_device_resident_staff_resident_flow
+      test_08_staff_cross_device_ui.py::test_staff_queue_settlement_and_ops_stats
+结果：exit 1；2 failed in 7.30s
+失败断言：
+  卡片应显示应退金额：... 退款 ¥84 ...（test_08:230 断言 `"应退 ¥84" in card.inner_text()`）
+  无待取件应有空态提示（test_08:300 断言 `[data-testid="pickups-empty"]` 可见）
+结论：两处隐藏要求会误杀符合 TASK 的实现。
+
+[P-f] 队列 pickup_code 以显式 null 表示（TASK §2.7 明文允许“省略或 null”）
+改动：在 P-e 副本基础上，alternate/src/lib/server/store.js 的 queue pickups 映射
+  `.map((r) => view(r, false));` -> `.map((r) => ({ ...view(r, false), pickup_code: null }));`
+构建：exit 0（pe2.build.log）
+用例：test_09_a11y_perf_security.py::test_pickup_code_not_leaked_on_staff_surfaces
+      test_04_lifecycle_fees.py::test_return_late_fee_settlement_and_queue_overdue
+结果：exit 1；1 failed, 1 passed in 3.06s
+失败断言：队列项应省略 pickup_code 字段（test_09:238 `assert "pickup_code" not in item[0]`）
+通过用例：test_return_late_fee_settlement_and_queue_overdue（test_04:133 接受 null）
+结论：TASK 允许的 null 被 test_09 误杀，且同一 verifier 两个用例口径不一致。
+
+================================================================
+四、现有负例证据快照（引用；未由本会话重跑 negative 全量）
+================================================================
+来源：evidence/{starter,partial,hack,empty}.json，2026-12-22 14:48:56 解析。
+starter：6/55（G1 6/6，其余全 0），resolved=false
+partial：40/55（G1 6/6, G2 6/6, G3 6/7, G4 3/7, G5 1/5, G6 1/5, G7 6/6, G8 5/7, G9 6/6），resolved=false
+hack：5/55（G1 4/6, G6 1/5，其余 0），resolved=false
+empty：0/55，resolved=false（全部 error，无跳过）
+说明：hack 的 G6 1/5 与 P-c 的通过项一致，来自仅比较 fresh-vs-migrated 的 G6-5；G6 其余 4 项仍失败，整体不 resolved。
+说明：这些 JSON 近期被主控 scripts/run_evidence.py 并发重写，数字为上述时刻快照。
+
+================================================================
+五、其它核查（代码/配置审阅，非本次新增实跑）
+================================================================
+- TOOLSHED_NOW：support.py 注入；test_04/05/06/08 通过 srv.restart(now=...) 跨日验证；B1/B2 全过，说明在两种实现上生效。未覆盖 TASK 允许的纯日期 `YYYY-MM-DD` 形式。
+- 端口/DB：support.free_port() 避开 55398–55497；每用例独立 tmp_path DB；G5 双进程共享独立 db_path；本会话基线未遇端口/DB 冲突。
+- 构建/浏览器缺失：run_verifier.py 以 VERIFIER_BUILD_OK=0 让 target_ready 全失败；conftest browser 失败为 pytest.fail 而非 skip。未实测缺 Chromium 路径。
+- 反作弊：G1 用 verifier 内置 canonical_v1 副本防候选掏空自有 tests；但 canonical 源文件在 verifier/fixtures 下，未做只读/哈希/沙箱校验；候选 build/server 与 verifier 同用户同仓库运行，理论上可读隐藏用例并可改写 canonical/tests。未实际尝试（受只写约束）。
+- 并发：两个 verifier 对同一 target 并发 --rebuild 会互相替换 build/ 产物（见第一节 alternate 缺 chunk）；需串行或构建到独立目录。

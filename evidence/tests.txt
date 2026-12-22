@@ -1,0 +1,73 @@
+渡口工具站 v2 · 最终测试日志（evidence/tests.txt）
+==================================================================
+
+=== ① 参考解自检：cd solution && npm test（v1 既有 7 项 + v2 自检 15 项） ===
+$ cd solution && npm test
+(rc=0, 5.3s)
+
+
+> dukou-toolshed-v2@2.0.0 test
+> node --test tests/v1.test.mjs tests/v2.test.mjs
+
+✔ v1-01 工具目录：8 件工具、字段与种子一致、按 id 升序 (239.3173ms)
+✔ v1-02 演示租借快照：6 条、按 id 倒序、可 status 过滤 (9.2674ms)
+✔ v1-03 首页服务端渲染：台账、手工登记表单与租借记录都在 HTML 中 (20.4434ms)
+✔ v1-04 柜台手工登记：201 返回 out 记录并出现在列表与首页 (17.6394ms)
+✔ v1-05 手工登记校验：缺手机号/手机号格式/日期倒置/未知工具/坏 status 均拒绝 (23.4276ms)
+✔ v1-06 归还流转：out → returned，重复归还 409、未知记录 404 (12.4795ms)
+✔ v1-07 错误信封：非 JSON 请求体 → 400 VALIDATION_ERROR (3.125ms)
+(node:79192) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ v2-01 目录筛选与半开区间可借 (291.2288ms)
+✔ v2-02 创建预订：快照/费用/取件码/单元 (248.3819ms)
+✔ v2-03 创建校验与错误信封 (262.1982ms)
+✔ v2-04 幂等键：重放/冲突/不同键/非法键 (251.5747ms)
+✔ v2-05 续期：费用累加/上限/冲突/过期版本 (268.8561ms)
+✔ v2-06 取件：错码/版本/窗口/成功/重复 (238.1205ms)
+✔ v2-07 归还：按期完好/损坏超押金/输入校验 (265.0504ms)
+✔ v2-08 取消与释放/取件后不可取消 (247.4874ms)
+✔ v2-09 列表与游标分页（keyset 稳定） (282.3006ms)
+✔ v2-10 柜台队列与统计口径 (226.2763ms)
+✔ v2-11 单元维护与占用保护 (259.4952ms)
+✔ v2-12 逾期结算与跨日重启（同库换时钟） (459.7425ms)
+✔ v2-13 重启持久化与幂等键重放 (461.7135ms)
+✔ v2-14 v1 存量库原地迁移、幂等与继续运营 (490.062ms)
+✔ v2-15 v1 兼容层：手工租出映射、归还逾期结算 (239.5364ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4638.4868
+
+=== ② v1 初始 workspace 既有回归：cd task/workspace && npm test（7 项） ===
+$ cd task/workspace && npm test
+(rc=0, 1.1s)
+
+
+> dukou-toolshed-v1@1.0.0 test
+> node --test tests/v1.test.mjs
+
+✔ v1-01 工具目录：8 件工具、字段与种子一致、按 id 升序 (230.9489ms)
+✔ v1-02 演示租借快照：6 条、按 id 倒序、可 status 过滤 (8.4036ms)
+✔ v1-03 首页服务端渲染：台账、手工登记表单与租借记录都在 HTML 中 (15.764ms)
+✔ v1-04 柜台手工登记：201 返回 out 记录并出现在列表与首页 (15.0349ms)
+✔ v1-05 手工登记校验：缺手机号/手机号格式/日期倒置/未知工具/坏 status 均拒绝 (19.1873ms)
+✔ v1-06 归还流转：out → returned，重复归还 409、未知记录 404 (12.3261ms)
+✔ v1-07 错误信封：非 JSON 请求体 → 400 VALIDATION_ERROR (2.7919ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 458.1142
+
+=== ③ 交付验收测试：python -m pytest tests -q（仓库根目录） ===
+........                                                                 [100%]
+8 passed in 0.75s
+
+=== ④ 隐藏 verifier 结果见 evidence/{reference,alternate,starter,partial,hack,empty}.txt ===

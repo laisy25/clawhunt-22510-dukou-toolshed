@@ -17,6 +17,8 @@
 from __future__ import annotations
 
 import argparse
+import atexit
+import hashlib
 import json
 import os
 import re
@@ -31,6 +33,7 @@ from pathlib import Path
 VERIFIER_DIR = Path(__file__).resolve().parent
 REPO_ROOT = VERIFIER_DIR.parent
 TESTS_DIR = VERIFIER_DIR / "tests"
+LOCK_FILE = REPO_ROOT / ".verifier.lock"
 CREATE_FLAGS = (0x00000200 | 0x08000000) if os.name == "nt" else 0
 
 GROUPS = [
@@ -62,6 +65,46 @@ EXPECTED_TESTS = 55  # 与 verifier/tests/ 下的用例数保持一致；少收�
 
 def npm_exe() -> str:
     return shutil.which("npm") or "npm"
+
+
+def acquire_lock(timeout: int = 900) -> bool:
+    """同一仓库内串行化 build+test：并发 `--rebuild` 会互相替换 build/，导致假失败/证据污染。
+
+    锁文件 `.verifier.lock`（O_EXCL 创建）；等锁最多 timeout 秒；超过 30 分钟的陈旧锁自动清理。
+    """
+    started = time.time()
+    while True:
+        try:
+            fd = os.open(str(LOCK_FILE), os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+            os.write(fd, f"pid={os.getpid()} at={time.strftime('%Y-%m-%dT%H:%M:%S%z')}\n".encode())
+            os.close(fd)
+            return True
+        except FileExistsError:
+            try:
+                if time.time() - LOCK_FILE.stat().st_mtime > 1800:
+                    LOCK_FILE.unlink(missing_ok=True)
+                    continue
+            except FileNotFoundError:
+                continue
+            if time.time() - started > timeout:
+                return False
+            time.sleep(1.0)
+
+
+def release_lock() -> None:
+    try:
+        LOCK_FILE.unlink(missing_ok=True)
+    except Exception:
+        pass
+
+
+def verifier_fingerprint() -> dict:
+    """verifier 源/夹具/canonical 的 SHA-256 指纹：测试前后比对，发现被候选改写 → integrity_ok=false。"""
+    out = {}
+    for p in sorted((VERIFIER_DIR / "tests").glob("*.py")) + sorted((VERIFIER_DIR / "fixtures").rglob("*")) + [VERIFIER_DIR / "run_verifier.py"]:
+        if p.is_file() and "__pycache__" not in p.parts:
+            out[p.relative_to(REPO_ROOT).as_posix()] = hashlib.sha256(p.read_bytes()).hexdigest()
+    return out
 
 
 def run(cmd, cwd: Path, timeout: int = 600, env: dict | None = None):
@@ -157,19 +200,33 @@ def main() -> int:
     stamp = time.strftime("%Y-%m-%dT%H:%M:%S%z")
     label = args.label or target.name
 
+    # 串行化：同一仓库内同时只允许一个 verifier（build+test）运行；等待最多 15 分钟
+    lock_started = time.time()
+    if not acquire_lock(900):
+        print("[lock] 等待 .verifier.lock 超时（可能有另一个 verifier 正在运行）；退出 2", flush=True)
+        return 2
+    atexit.register(release_lock)
+    wait_for_lock = round(time.time() - lock_started, 1)
+
+    baseline_fp = verifier_fingerprint()
+    tmp = Path(tempfile.mkdtemp(prefix="verifier-22510-"))
+    # 夹具快照：pytest 期间使用 tmp 副本（VERIFIER_FIXTURES），不直接读仓库内可被候选改写的文件
+    fixtures_snapshot = tmp / "fixtures"
+    shutil.copytree(VERIFIER_DIR / "fixtures", fixtures_snapshot)
+
     build_info = {"build_ran": False, "build_ok": True, "build_tail": "", "install_ran": False}
     if not args.no_build:
-        print(f"[build] target={target} rebuild={args.rebuild}", flush=True)
+        print(f"[build] target={target} rebuild={args.rebuild} lock_wait={wait_for_lock}s", flush=True)
         build_info = prepare_target(target, args.rebuild)
         print(f"[build] build_ran={build_info['build_ran']} build_ok={build_info['build_ok']}", flush=True)
 
-    tmp = Path(tempfile.mkdtemp(prefix="verifier-22510-"))
     junit = tmp / "junit.xml"
     env = {
         "VERIFIER_TARGET": str(target),
         "VERIFIER_BUILD_OK": "1" if build_info["build_ok"] else "0",
         "VERIFIER_BUILD_NOTE": build_info["build_tail"][-1800:],
         "VERIFIER_SCREENSHOTS": str((REPO_ROOT / args.screenshots).resolve()) if args.screenshots else "",
+        "VERIFIER_FIXTURES": str(fixtures_snapshot),
     }
     cmd = [
         sys.executable,
@@ -200,6 +257,11 @@ def main() -> int:
     failed = collected - passed
     skipped = sum(1 for case in cases if case["skipped"])
 
+    # 完整性：测试期间 verifier 源/夹具/canonical 若被改写 → 记录并判未通过
+    after_fp = verifier_fingerprint()
+    tampered = sorted(k for k in baseline_fp if baseline_fp[k] != after_fp.get(k))
+    integrity_ok = not tampered
+
     groups = []
     for num, gid, gname in GROUPS:
         group_cases = [case for case in cases if group_of(case["classname"]) == gid]
@@ -215,7 +277,7 @@ def main() -> int:
             }
         )
     score = round((passed / EXPECTED_TESTS) * 100, 1) if EXPECTED_TESTS else 0.0
-    resolved = bool(collected == EXPECTED_TESTS and passed == EXPECTED_TESTS and pytest_rc == 0 and all(g["ok"] for g in groups))
+    resolved = bool(collected == EXPECTED_TESTS and passed == EXPECTED_TESTS and pytest_rc == 0 and all(g["ok"] for g in groups) and integrity_ok)
     duration = round(time.time() - started, 1)
     tail_lines = [line for line in stdout.splitlines() if line.strip()][-8:]
 
@@ -226,6 +288,7 @@ def main() -> int:
         "at": stamp,
         "duration_seconds": duration,
         "expected_tests": EXPECTED_TESTS,
+        "total": EXPECTED_TESTS,
         "collected": collected,
         "passed": passed,
         "failed": failed,
@@ -236,6 +299,9 @@ def main() -> int:
         "groups": groups,
         "blocking": [BLOCKING[g["group"]] for g in groups if not g["ok"]],
         "build": build_info,
+        "integrity_ok": integrity_ok,
+        "integrity_tampered": tampered,
+        "lock_wait_seconds": wait_for_lock,
         "pytest_tail": "\n".join(tail_lines),
     }
 
@@ -245,6 +311,7 @@ def main() -> int:
         f"at: {stamp}",
         f"target: {target}",
         f"build: ran={build_info['build_ran']} ok={build_info['build_ok']} install_ran={build_info['install_ran']}",
+        f"integrity: {'ok' if integrity_ok else 'TAMPERED ' + str(tampered)} | lock_wait={wait_for_lock}s",
         f"expected_tests: {EXPECTED_TESTS} | collected: {collected} | passed: {passed} | failed: {failed} | pytest_rc: {pytest_rc}",
         f"RESOLVED: {'true' if resolved else 'false'} | score: {score} | duration: {duration}s",
         "",

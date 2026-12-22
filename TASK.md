@@ -123,7 +123,7 @@ rentals (
   1. **字段格式** → 400 `VALIDATION_ERROR`（`details.field` 指明字段）：`tool_id` 必须为正整数（字符串/浮点/≤0 均非法）；`borrower_name` trim 后 1–20 字符；`borrower_phone` 匹配 `^1[3-9]\d{9}$`；日期为真实存在的 `YYYY-MM-DD`；`end_date > start_date`（≤0 天 → 400）。
   2. **幂等**（在写事务内）：同 key 已存在 → 请求摘要相同则 `200 {reservation}`（返回该预订**当前**状态，不重复创建）；摘要不同 → 409 `IDEMPOTENCY_CONFLICT`。
   3. **日期窗口** → 400 `VALIDATION_ERROR`：`days > 14`；`start_date < today`；`start_date > today + 60 天`。
-  4. 工具不存在 → 404 `NOT_FOUND`；工具 `active=0` → 409 `TOOL_INACTIVE`。
+  4. 工具不存在 → 404 `NOT_FOUND`；工具 `active=0` → 409 `TOOL_INACTIVE`（无公开上下架接口；该错误码为防御性契约）。
   5. 无可用单元 → 409 `NO_UNIT_AVAILABLE`。
 - 成功：`201 {reservation}`（重放为 200 同一预订）；`status='reserved'`、`version=1`、`pickup_code` 6 位数字、`rent_fee_cents = daily_fee_cents × days`、`deposit_cents = 工具押金`、其余费用字段 0。
 - 8 个并发请求抢最后 1 个单元：恰好 1 个 201，其余 409 `NO_UNIT_AVAILABLE`，只落库 1 条；两个服务进程共享同一 SQLite 文件并发同样成立（用 `BEGIN IMMEDIATE`/`busy_timeout` 串行化，禁止先查后插无事务）。
@@ -173,7 +173,7 @@ rentals (
 ### 2.8 v1 兼容层（必须保留）
 
 - `GET /api/tools`：即 §2.7 的目录（无日期时不带 `available_units`，额外字段 `categories` 可接受）。
-- `GET /api/rentals?status=out|returned`：只暴露**已取出/已归还**的预订（`reserved`/`cancelled` 不出现），映射 `picked_up → out`、`returned → returned`，字段 `{id,tool_id,borrower_name,borrower_phone,start_date,end_date,status,created_at}`，按 `id` 倒序；**不得含 `pickup_code`**。未知 `status` → 400。
+- `GET /api/rentals?status=out|returned`：只暴露**已取出/已归还**的预订（`reserved`/`cancelled` 不出现），映射 `picked_up → out`、`returned → returned`，字段 `{id,tool_id,borrower_name,borrower_phone,start_date,end_date,status,created_at}`，按 `id` 倒序；**不得泄露取件码（`pickup_code` 省略或为 `null`）**。未知 `status` → 400。
 - `POST /api/rentals`：柜台**即时交付**：等价于创建一条 `picked_up` 预订（`picked_up_on=today`），保留 v1 校验（不强制 `start_date >= today`、不限 14 天/60 天，但日期合法且 `end > start`），仍受可借约束（无单元 → 409 `NO_UNIT_AVAILABLE`），返回 `201 {rental}`（v1 视图）。v2 的 `GET /api/reservations` 可见该记录。
 - `POST /api/rentals/:id/return`：仅 `picked_up` 的预订可归还（`reserved`/`returned`/`cancelled` → 409 `INVALID_STATE`）；按 §2.5 结算（`condition=good`、损坏费 0），返回 `200 {rental}`（v1 视图）；对应预订的 `late_fee_cents`/`refund_cents`/`balance_due_cents`/`version` 正常落库。
 
@@ -255,7 +255,7 @@ rentals (
 
 - 可见 `<h1>我的租借</h1>`；手机号表单：`phone-input`、`load-mine`（GET `/mine?phone=`）。
 - 未填/非法手机号 → `phone-hint`；合法但无记录 → `empty-state`。
-- 列表（`id` 倒序，每页 10）：`reservation-card`（`data-reservation-id`、`data-status`、`data-start-date`、`data-end-date`）；`pickup-code` **仅在** `reserved`/`picked_up` 时出现；`status-badge` 可选。
+- 列表（`id` 倒序，每页 10）：`reservation-card`（`data-reservation-id`、`data-status`、`data-start-date`、`data-end-date`）；`pickup-code` **仅在** `reserved`/`picked_up` 时出现；`status-badge` 可选；**已归还卡片须展示应退金额（含数字即可，文案/格式自定，如 `应退 ¥84` 或 `退款 ¥84`）**。
 - 操作：`extend-<id>`（`reserved` 与 `picked_up` 均有）、`cancel-<id>`（仅 `reserved`）。
   - 续期弹层 `extend-sheet`：`new-end-date`（默认当前 `end_date` 次日）、`confirm-extend`、错误 `extend-error`（`role="alert"`、`data-code`）；成功后关闭并刷新卡片（`data-end-date` 更新）。
   - 取消弹层 `cancel-sheet`：`confirm-cancel`、错误 `cancel-error`（`role="alert"`、`data-code`）；成功后卡片 `data-status="cancelled"`。
@@ -273,7 +273,7 @@ rentals (
 - **手工登记**（v1 保留）：`manual-rental-form` 内 `manual-tool`（`<select>`）、`manual-borrower-name`、`manual-borrower-phone`、`manual-start`、`manual-end`、`manual-submit`；结果 `manual-result`（`data-code="OK"` 或错误码；`role="alert"`/`status`）；默认工具 7、默认起止为今天 +7 / +9 天。
 - **租借记录**（v1 兼容视图）：`rental-row`（`data-rental-id`、`data-status=out|returned`）与 `rental-return-<id>` 按钮（仅 `out`）；成功后行变 `returned`。
 - **运营概览**：`stats-panel` 内 10 个统计项，均带 `data-value`（整数）：`stat-returns-count`、`stat-rent-fee`、`stat-late-fee`、`stat-damage-fee`、`stat-refund`、`stat-balance-due`、`stat-reserved`、`stat-picked-up`、`stat-overdue`、`stat-deposits-held`；数据源为 `GET /api/stats?from=<today>&to=<today>`。
-- SSR：`/` HTML 必须包含 `tool-ledger`、`ledger-tool-1..8`、`manual-rental-form`、`rental-row`×6、`pickup-row`（有预订时）与对应手机号；**不得包含任何取件码或 `pickup_code` 字段名**。
+- SSR：`/` HTML 必须包含 `tool-ledger`、`ledger-tool-1..8`、`manual-rental-form`、`rental-row`×6、`pickup-row`（有预订时）与对应手机号；**不得包含任何取件码值**（`pickup_code` 字段只能省略或为 `null`）。
 
 ### 4.5 无障碍、性能与 SSR 硬指标（实测）
 
@@ -301,10 +301,11 @@ rentals (
 仓库自带黑盒 verifier：`verifier/run_verifier.py --target <候选目录>`（仅经 `npm run build` + `node build/index.js` 启动，HTTP + Playwright/Chromium 访问；不 import/不读候选源码）。
 
 - **9 组 55 项**：G1 v1 回归与既有测试保留（6）、G2 目录/筛选/可借（6）、G3 预订规则/幂等/分页（7）、G4 取件/续期/取消/归还/结算（7）、G5 并发/多进程/重启（5）、G6 v1 存量库迁移（5）、G7 居民端移动 UI（6）、G8 柜台与跨端/触控/URL/库存（7）、G9 SSR/无障碍/性能/取件码防泄露（6）。
+  逐项落点：`verifier/tests/test_01_v1_regression.py`（G1）、`test_02_catalog_availability.py`（G2）、`test_03_reservation_rules.py`（G3）、`test_04_lifecycle_fees.py`（G4）、`test_05_concurrency.py`（G5）、`test_06_migration.py`（G6）、`test_07_mobile_resident_ui.py`（G7）、`test_08_staff_cross_device_ui.py`（G8）、`test_09_a11y_perf_security.py`（G9）；每个 `def test_*` 为一个用例；分组/断言/阈值与字段对照见 `docs/VERIFIER_DESIGN.md §2–§3/§7`。
 - **判定**：实际收集 = 55、passed = 55、`pytest_rc = 0`、9 组均非空且全过 → `RESOLVED: true`；不设分数阈值。缺 Chromium 时 G7–G9 失败（不跳过）；候选构建失败/无法启动时全组失败。
-- **隐藏数据**：随机手机号（`1390000xxxx`）、独立 v1 存量夹具（4 工具/7 租借，与演示种子不同，防硬编码）、独立 `demo_v1.db`、`TOOLSHED_NOW` 注入多个日期、双进程共享库并发。
+- **隐藏数据**：随机手机号（`139` 段 `secrets` 随机 8 位，避开演示/夹具/固定用例号）、独立 v1 存量夹具（4 工具/7 租借，与演示种子不同，防硬编码）、独立 `demo_v1.db`、`TOOLSHED_NOW` 注入多个日期、双进程共享库并发。
 - **负例标定**：`task/workspace` 仅过 G1；`negative/partial`（缺迁移/幂等/版本/响应式）部分通过；`negative/hack`（假数据）与 `negative/empty` 不通过；`alternate/`（不同 schema/单路由 API/原生 `<dialog>`）应 55/55。
-- 复跑：`python verifier/run_verifier.py --target solution --rebuild --out evidence/reference.txt --json evidence/reference.json --screenshots evidence/screenshots`。
+- 复跑：`python verifier/run_verifier.py --target solution --rebuild --out evidence/reference.txt --json evidence/reference.json --screenshots evidence/screenshots`（同一仓库内 verifier 用 `.verifier.lock` 串行化 build+test；勿并行跑两个 `--rebuild`）。
 
 ---
 

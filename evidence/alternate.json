@@ -1,25 +1,26 @@
 {
  "task": "ClawHunt #22510 · 渡口工具站 v2（SvelteKit 全栈 · 跨端适配）",
- "label": "独立替代实现",
+ "label": "alternate · 独立替代实现（不同 schema / 单路由 / 原生 dialog）",
  "target": "C:\\Users\\36315\\Documents\\deepseek-harness\\default-workspace\\deliveries\\clawhunt-22510\\alternate",
- "at": "2026-12-22T14:19:40+0800",
- "duration_seconds": 71.5,
+ "at": "2026-12-22T15:32:18+0800",
+ "duration_seconds": 69.9,
  "expected_tests": 55,
+ "total": 55,
  "collected": 55,
- "passed": 53,
- "failed": 2,
+ "passed": 55,
+ "failed": 0,
  "skipped": 0,
- "score": 96.4,
- "pytest_rc": 1,
- "resolved": false,
+ "score": 100.0,
+ "pytest_rc": 0,
+ "resolved": true,
  "groups": [
   {
    "group": "G1",
    "name": "v1 回归与既有测试保留",
    "blocking": "B1 v1 回归与既有测试保留",
    "total": 6,
-   "passed": 5,
-   "ok": false
+   "passed": 6,
+   "ok": true
   },
   {
    "group": "G2",
@@ -82,20 +83,20 @@
    "name": "SSR、无障碍、性能预算与取件码防泄露",
    "blocking": "B9 SSR、无障碍、性能预算与取件码防泄露",
    "total": 6,
-   "passed": 5,
-   "ok": false
+   "passed": 6,
+   "ok": true
   }
  ],
- "blocking": [
-  "B1 v1 回归与既有测试保留",
-  "B9 SSR、无障碍、性能预算与取件码防泄露"
- ],
+ "blocking": [],
  "build": {
   "target": "C:\\Users\\36315\\Documents\\deepseek-harness\\default-workspace\\deliveries\\clawhunt-22510\\alternate",
   "build_ran": true,
   "build_ok": true,
-  "build_tail": "         ^\n260:         <article class=\"ledger-item\" data-testid={`ledger-tool-${tool.id}`} data-tool-id={tool.id}>\n261:           <div class=\"ledger-top\">\n14:19:46 [vite-plugin-svelte] src/routes/mine/+page.svelte:9:26 This reference only captures the initial value of `data`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally\n 7: \n 8:   let extra = $state([]);\n 9:   let nextCursor = $state(data.nextCursor);\n                                  ^\n10:   let hasMore = $state(data.hasMore);\n11:   let loadingMore = $state(false);\n14:19:46 [vite-plugin-svelte] src/routes/mine/+page.svelte:10:23 This reference only captures the initial value of `data`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally\n 8:   let extra = $state([]);\n 9:   let nextCursor = $state(data.nextCursor);\n10:   let hasMore = $state(data.hasMore);\n                               ^\n11:   let loadingMore = $state(false);\n12:   let loadError = $state(null);\n14:19:46 [vite-plugin-svelte] src/lib/components/Dialog.svelte:32:2 Redundant role 'dialog'\nhttps://svelte.dev/e/a11y_no_redundant_roles\n30:   bind:this={dlg}\n31:   class=\"alt-dialog\"\n32:   role=\"dialog\"\n                   ^\n33:   aria-modal=\"true\"\n34:   aria-label={title}\n14:19:46 [vite-plugin-svelte] .svelte-kit/generated/root.svelte:48:1 `{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated\n46: \n47: {#if constructors[1]}\n48:   {@const Pyramid_0 = constructors[0]}\n                                          ^\n49:               <!-- svelte-ignore binding_property_non_reactive -->\n50:               <Pyramid_0 bind:this={components[0]} data={data_0} {form} params={page.params}>\n14:19:46 [vite-plugin-svelte] .svelte-kit/generated/root.svelte:56:1 `{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated\n54: \n55: {:else}\n56:   {@const Pyramid_0 = constructors[0]}\n                                          ^\n57:   <!-- svelte-ignore binding_property_non_reactive -->\n58:   <Pyramid_0 bind:this={components[0]} data={data_0} {form} params={page.params} />\n\"node:sqlite\" is imported by \".svelte-kit/output/server/chunks/store.js\", but could not be resolved – treating it as an external dependency.\n",
+  "build_tail": "                            ^\n142:           {tool.available_units === 0 ? '该时段已借满' : `可借 ${tool.available_units} / ${tool.total_units}`}\n143:         </p>\n15:32:23 [vite-plugin-svelte] src/routes/mine/+page.svelte:9:26 This reference only captures the initial value of `data`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally\n 7: \n 8:   let extra = $state([]);\n 9:   let nextCursor = $state(data.nextCursor);\n                                  ^\n10:   let hasMore = $state(data.hasMore);\n11:   let loadingMore = $state(false);\n15:32:23 [vite-plugin-svelte] src/routes/mine/+page.svelte:10:23 This reference only captures the initial value of `data`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally\n 8:   let extra = $state([]);\n 9:   let nextCursor = $state(data.nextCursor);\n10:   let hasMore = $state(data.hasMore);\n                               ^\n11:   let loadingMore = $state(false);\n12:   let loadError = $state(null);\n15:32:23 [vite-plugin-svelte] src/lib/components/Dialog.svelte:53:2 Redundant role 'dialog'\nhttps://svelte.dev/e/a11y_no_redundant_roles\n51:   bind:this={dlg}\n52:   class=\"alt-dialog\"\n53:   role=\"dialog\"\n                   ^\n54:   aria-modal=\"true\"\n55:   aria-label={title}\n15:32:23 [vite-plugin-svelte] .svelte-kit/generated/root.svelte:48:1 `{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated\n46: \n47: {#if constructors[1]}\n48:   {@const Pyramid_0 = constructors[0]}\n                                          ^\n49:               <!-- svelte-ignore binding_property_non_reactive -->\n50:               <Pyramid_0 bind:this={components[0]} data={data_0} {form} params={page.params}>\n15:32:23 [vite-plugin-svelte] .svelte-kit/generated/root.svelte:56:1 `{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated\n54: \n55: {:else}\n56:   {@const Pyramid_0 = constructors[0]}\n                                          ^\n57:   <!-- svelte-ignore binding_property_non_reactive -->\n58:   <Pyramid_0 bind:this={components[0]} data={data_0} {form} params={page.params} />\n\"node:sqlite\" is imported by \".svelte-kit/output/server/chunks/store.js\", but could not be resolved – treating it as an external dependency.\n",
   "install_ran": false
  },
- "pytest_tail": "E    +    where evaluate = <Page url='http://127.0.0.1:61080/borrow?start=2026-06-10&end=2026-06-12&reserve=7'>.evaluate\n=========================== short test summary info ===========================\nFAILED verifier/tests/test_01_v1_regression.py::test_v1_existing_tests_are_kept_and_green\nFAILED verifier/tests/test_09_a11y_perf_security.py::test_dialog_focus_trap_escape_and_reduced_motion\n2 failed, 53 passed in 60.10s (0:01:00)\nC:\\Users\\36315\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\pytest_asyncio\\plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))"
+ "integrity_ok": true,
+ "integrity_tampered": [],
+ "lock_wait_seconds": 0.0,
+ "pytest_tail": ".......................................................                  [100%]\n55 passed in 60.14s (0:01:00)"
 }

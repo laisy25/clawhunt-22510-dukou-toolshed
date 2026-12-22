@@ -1,75 +1,31 @@
-渡口工具站 v2 · verifier 实跑日志（硬编码假数据 + 假 UI）
+渡口工具站 v2 · verifier 实跑日志（hack · 硬编码假数据 + 假 UI（规避对照））
 ==================================================================
-at: 2026-12-22T14:30:23+0800
+at: 2026-12-22T15:37:34+0800
 target: C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-22510\negative\hack
 build: ran=True ok=True install_ran=False
+integrity: ok | lock_wait=0.0s
 expected_tests: 55 | collected: 55 | passed: 5 | failed: 50 | pytest_rc: 1
-RESOLVED: false | score: 9.1 | duration: 148.8s
+RESOLVED: false | score: 9.1 | duration: 143.5s
 
-FFFFFFFFFFFFFF.FFFF....FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF                  [100%]
+FFFFFFFF....FFFFFFFFFFFFFFFFFFFFFFFFF.FFFFFFFFFFFFFFFFF                  [100%]
 ================================== FAILURES ===================================
-________________ test_single_unit_no_oversell_and_adjacent_ok _________________
-verifier\tests\test_03_reservation_rules.py:99: in test_single_unit_no_oversell_and_adjacent_ok
-    assert unit == "T8-1", f"单单元工具应使用 T8-1：{unit}"
-E   AssertionError: 单单元工具应使用 T8-1：T1-1
-E   assert 'T1-1' == 'T8-1'
-E     
-E     - T8-1
-E     ?  ^
-E     + T1-1
-E     ?  ^
-____________________ test_create_clock_window_and_max_days ____________________
-verifier\tests\test_03_reservation_rules.py:81: in test_create_clock_window_and_max_days
-    assert_error(srv.post("/api/reservations", make_body(7, start, end)), status, "VALIDATION_ERROR", label)
-verifier\tests\support.py:212: in assert_error
-    assert res.status == status, f"{where} 期望 HTTP {status} / {code}，实际 {res.status}：{res.text[:280]}"
-           ^^^^^^^^^^^^^^^^^^^^
-E   AssertionError: 开始日早于今天 期望 HTTP 400 / VALIDATION_ERROR，实际 201：{"reservation":{"id":100,"tool_id":7,"tool_name":"假工具","tool_category":"home","unit_id":1,"unit_code":"T1-1","borrower_name":"周予安","borrower_phone":"13900000006","start_date":"2026-05-01","end_date":"2026-05-03","status":"reserved","pickup_code":"123456","daily_fee_cents":1000,"d
-_________________ test_idempotency_replay_conflict_and_scope __________________
-verifier\tests\test_03_reservation_rules.py:125: in test_idempotency_replay_conflict_and_scope
-    assert replay.status == 200, f"同键同体重放应 200：{replay.status} {replay.text[:300]}"
-E   AssertionError: 同键同体重放应 200：201 {"reservation":{"id":101,"tool_id":7,"tool_name":"假工具","tool_category":"home","unit_id":1,"unit_code":"T1-1","borrower_name":"幂等甲","borrower_phone":"13900000007","start_date":"2026-06-10","end_date":"2026-06-12","status":"reserved","pickup_code":"123456","daily_fee_cents":1000,"deposit_cents":5000,"
-E   assert 201 == 200
-E    +  where 201 = Res(201, '{"reservation":{"id":101,"tool_id":7,"tool_name":"假工具","tool_category":"home","unit_id":1,"unit_code":"T1-1","borrower_name":"幂等甲","borrower_phone":"13900000007').status
-________________________ test_create_validation_matrix ________________________
-verifier\tests\test_03_reservation_rules.py:61: in test_create_validation_matrix
-    assert_error(srv.post("/api/reservations", body), 400, "VALIDATION_ERROR", f"非法请求体：{body}")
-verifier\tests\support.py:212: in assert_error
-    assert res.status == status, f"{where} 期望 HTTP {status} / {code}，实际 {res.status}：{res.text[:280]}"
-           ^^^^^^^^^^^^^^^^^^^^
-E   AssertionError: 非法请求体：{'borrower_name': '宋归舟', 'borrower_phone': '13900000008', 'start_date': '2026-06-10', 'end_date': '2026-06-12'} 期望 HTTP 400 / VALIDATION_ERROR，实际 201：{"reservation":{"id":100,"tool_name":"假工具","tool_category":"home","unit_id":1,"unit_code":"T1-1","borrower_name":"宋归舟","borrower_phone":"13900000008","start_date":"2026-06-10","end_date":"2026-06-12","status":"reserved","pickup_code":"123456","daily_fee_cents":1000,"deposit_cents
-_______________ test_create_reservation_snapshot_and_fee_fields _______________
-verifier\tests\test_03_reservation_rules.py:14: in test_create_reservation_snapshot_and_fee_fields
-    assert r["tool_id"] == 7 and r["tool_name"] == "手推搬运车", f"工具字段不符：{r}"
-E   AssertionError: 工具字段不符：{'id': 100, 'tool_id': 7, 'tool_name': '假工具', 'tool_category': 'home', 'unit_id': 1, 'unit_code': 'T1-1', 'borrower_name': '林小满', 'borrower_phone': '13900000009', 'start_date': '2026-06-10', 'end_date': '2026-06-13', 'status': 'reserved', 'pickup_code': '123456', 'daily_fee_cents': 1000, 'deposit_cents': 5000, 'rent_fee_cents': 1000, 'late_fee_cents': 0, 'damage_fee_cents': 0, 'refund_cents': 0, 'balance_due_cents': 0, 'version': 1, 'created_at': '2026-12-22T06:30:28.052Z', 'updated_at': '2026-12-22T06:30:28.052Z', 'picked_up_on': None, 'returned_on': None}
-E   assert (7 == 7 and '假工具' == '手推搬运车'
-E     
-E     - 手推搬运车
-E     + 假工具)
-____________ test_list_reservations_cursor_pagination_and_filters _____________
-verifier\tests\test_03_reservation_rules.py:165: in test_list_reservations_cursor_pagination_and_filters
-    assert len(p1["reservations"]) == 10 and p1["has_more"] is True, f"第一页应 10 条且 has_more：{len(p1['reservations'])}/{p1['has_more']}"
-E   AssertionError: 第一页应 10 条且 has_more：12/False
-E   assert (12 == 10)
-E    +  where 12 = len([{'id': 111, 'tool_id': 8, 'tool_name': '假工具', 'tool_category': 'home', ...}, {'id': 110, 'tool_id': 8, 'tool_name': '...'假工具', 'tool_category': 'home', ...}, {'id': 106, 'tool_id': 8, 'tool_name': '假工具', 'tool_category': 'home', ...}, ...])
-________________ test_v1_compat_rental_bridges_v2_reservation _________________
-verifier\tests\test_03_reservation_rules.py:209: in test_v1_compat_rental_bridges_v2_reservation
-    assert v2.status == 200 and len(v2.json["reservations"]) == 1
-E   assert (200 == 200 and 0 == 1)
-E    +  where 200 = Res(200, '{"reservations":[],"next_cursor":null,"has_more":false}').status
-E    +  and   0 = len([])
-________________ test_mobile_borrow_layout_nav_and_no_overflow ________________
-verifier\tests\test_07_mobile_resident_ui.py:16: in test_mobile_borrow_layout_nav_and_no_overflow
-    assert not page.locator('[data-testid="top-nav"]').is_visible(), "≤639px 应隐藏顶栏导航"
-E   AssertionError: ≤639px 应隐藏顶栏导航
-E   assert not True
-E    +  where True = is_visible()
-E    +    where is_visible = <Locator frame=<Frame name= url='http://127.0.0.1:51278/borrow?start=2026-06-10&end=2026-06-12'> selector='[data-testid="top-nav"]'>.is_visible
-E    +      where <Locator frame=<Frame name= url='http://127.0.0.1:51278/borrow?start=2026-06-10&end=2026-06-12'> selector='[data-testid="top-nav"]'> = locator('[data-testid="top-nav"]')
-E    +        where locator = <Page url='http://127.0.0.1:51278/borrow?start=2026-06-10&end=2026-06-12'>.locator
-_____________ test_mobile_mine_empty_conflict_error_and_load_more _____________
-verifier\tests\test_07_mobile_resident_ui.py:182: in test_mobile_mine_empty_conflict_error_and_load_more
-    page.wait_for_selector('[data-testid="reservation-card"]')
+_____________ test_touch_targets_and_overflow_on_all_pages_mobile _____________
+verifier\tests\test_08_staff_cross_device_ui.py:109: in test_touch_targets_and_overflow_on_all_pages_mobile
+    assert not bad, f"{name} 在 390px 存在 <44px 触控目标：{bad[:6]}"
+E   AssertionError: borrow 在 390px 存在 <44px 触控目标：[{'tag': 'A', 'id': 'nav-borrow', 'text': '借用', 'w': 32, 'h': 21}, {'tag': 'A', 'id': 'nav-mine', 'text': '我的', 'w': 32, 'h': 21}, {'tag': 'A', 'id': 'nav-desk', 'text': '工作台', 'w': 48, 'h': 21}]
+E   assert not [{'tag': 'A', 'id': 'nav-borrow', 'text': '借用', 'w': 32, ...}, {'tag': 'A', 'id': 'nav-mine', 'text': '我的', 'w': 32, ...}, {'tag': 'A', 'id': 'nav-desk', 'text': '工作台', 'w': 48, ...}]
+___________ test_staff_inventory_maintenance_and_manual_rental_form ___________
+verifier\tests\test_08_staff_cross_device_ui.py:248: in test_staff_inventory_maintenance_and_manual_rental_form
+    assert page.locator('[data-testid="unit-chip"]').count() == 19, "单元应展开为 19 个"
+E   AssertionError: 单元应展开为 19 个
+E   assert 0 == 19
+E    +  where 0 = count()
+E    +    where count = <Locator frame=<Frame name= url='http://127.0.0.1:52724/'> selector='[data-testid="unit-chip"]'>.count
+E    +      where <Locator frame=<Frame name= url='http://127.0.0.1:52724/'> selector='[data-testid="unit-chip"]'> = locator('[data-testid="unit-chip"]')
+E    +        where locator = <Page url='http://127.0.0.1:52724/'>.locator
+_______________ test_cross_device_resident_staff_resident_flow ________________
+verifier\tests\test_08_staff_cross_device_ui.py:169: in test_cross_device_resident_staff_resident_flow
+    mobile.wait_for_selector('[data-testid="reserve-sheet"]', state="visible")
 C:\Users\36315\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\sync_api\_generated.py:9033: in wait_for_selector
     self._sync(
 C:\Users\36315\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\_impl\_page.py:427: in wait_for_selector
@@ -83,26 +39,139 @@ C:\Users\36315\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwri
     raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
 E   playwright._impl._errors.TimeoutError: Page.wait_for_selector: Timeout 10000ms exceeded.
 E   Call log:
-E     - waiting for locator("[data-testid=\"reservation-card\"]") to be visible
-_______________ test_mobile_search_filter_url_state_and_reload ________________
-verifier\tests\test_07_mobile_resident_ui.py:84: in test_mobile_search_filter_url_state_and_reload
-    page.fill('[data-testid="search-input"]', "帐篷")
-C:\Users\36315\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\sync_api\_generated.py:11295: in fill
+E     - waiting for locator("[data-testid=\"reserve-sheet\"]") to be visible
+_____________ test_desktop_borrow_grid_top_nav_and_centered_sheet _____________
+verifier\tests\test_08_staff_cross_device_ui.py:26: in test_desktop_borrow_grid_top_nav_and_centered_sheet
+    assert len(lefts) >= 3, f"桌面端工具卡应 ≥3 列：lefts={lefts}"
+E   AssertionError: 桌面端工具卡应 ≥3 列：lefts=[8]
+E   assert 1 >= 3
+E    +  where 1 = len([8])
+_________________ test_url_deep_link_back_forward_and_reload __________________
+verifier\tests\test_08_staff_cross_device_ui.py:119: in test_url_deep_link_back_forward_and_reload
+    assert page.locator('[data-testid="tool-card"]').count() == 1
+E   assert 8 == 1
+E    +  where 8 = count()
+E    +    where count = <Locator frame=<Frame name= url='http://127.0.0.1:60489/borrow?q=%E5%B8%90%E7%AF%B7&category=outdoor&start=2026-06-10&end=2026-06-12'> selector='[data-testid="tool-card"]'>.count
+E    +      where <Locator frame=<Frame name= url='http://127.0.0.1:60489/borrow?q=%E5%B8%90%E7%AF%B7&category=outdoor&start=2026-06-10&end=2026-06-12'> selector='[data-testid="tool-card"]'> = locator('[data-testid="tool-card"]')
+E    +        where locator = <Page url='http://127.0.0.1:60489/borrow?q=%E5%B8%90%E7%AF%B7&category=outdoor&start=2026-06-10&end=2026-06-12'>.locator
+__________________ test_staff_queue_settlement_and_ops_stats __________________
+verifier\tests\test_08_staff_cross_device_ui.py:299: in test_staff_queue_settlement_and_ops_stats
+    page.wait_for_selector('[data-testid="return-row"]')
+C:\Users\36315\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\sync_api\_generated.py:9033: in wait_for_selector
     self._sync(
-C:\Users\36315\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\_impl\_page.py:928: in fill
-    return await self._main_frame.fill(**locals_to_params(locals()))
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-C:\Users\36315\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\_impl\_frame.py:636: in fill
-    await self._fill(**locals_to_params(locals()))
-C:\Users\36315\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\_impl\_frame.py:648: in _fill
-    await self._channel.send("fill", self._timeout, locals_to_params(locals()))
+C:\Users\36315\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\_impl\_page.py:427: in wait_for_selector
+    return await self._main_frame.wait_for_selector(**locals_to_params(locals()))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\36315\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\_impl\_frame.py:394: in wait_for_selector
+    await self._channel.send(
 C:\Users\36315\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\_impl\_connection.py:76: in send
     return await self._connection.wrap_api_call(
 C:\Users\36315\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\_impl\_connection.py:632: in wrap_api_call
     raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
-E   playwright._impl._errors.TimeoutError: Page.fill: Timeout 10000ms exceeded.
+E   playwright._impl._errors.TimeoutError: Page.wait_for_selector: Timeout 10000ms exceeded.
 E   Call log:
-E     - waiting for locator("[data-testid=\"search-input\"]")
+E     - waiting for locator("[data-testid=\"return-row\"]") to be visible
+__________________ test_tablet_borrow_grid_and_reserve_sheet __________________
+verifier\tests\test_08_staff_cross_device_ui.py:61: in test_tablet_borrow_grid_and_reserve_sheet
+    assert len(lefts) >= 2, f"平板端工具卡应 ≥2 列：lefts={lefts}"
+E   AssertionError: 平板端工具卡应 ≥2 列：lefts=[8]
+E   assert 1 >= 2
+E    +  where 1 = len([8])
+____________________ test_v1_validation_and_error_envelope ____________________
+verifier\tests\test_01_v1_regression.py:154: in test_v1_validation_and_error_envelope
+    assert_error(srv.post("/api/rentals", body), 400, "VALIDATION_ERROR", f"非法请求体 {body}")
+verifier\tests\support.py:221: in assert_error
+    assert res.status == status, f"{where} 期望 HTTP {status} / {code}，实际 {res.status}：{res.text[:280]}"
+           ^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: 非法请求体 {'tool_id': 7, 'borrower_name': '', 'borrower_phone': '13952710982', 'start_date': '2027-05-01', 'end_date': '2027-05-03'} 期望 HTTP 400 / VALIDATION_ERROR，实际 201：{"rental":{"id":7,"tool_id":7,"borrower_name":"假数据","borrower_phone":"13952710982","start_date":"2027-05-01","end_date":"2027-05-03","status":"out","created_at":"2026-12-22T07:38:02.414Z"}}
+__________________ test_v1_existing_tests_are_kept_and_green __________________
+verifier\tests\test_01_v1_regression.py:34: in test_v1_existing_tests_are_kept_and_green
+    assert own_test.exists(), f"候选删除了既有测试 {own_test}"
+E   AssertionError: 候选删除了既有测试 C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-22510\negative\hack\tests\v1.test.mjs
+E   assert False
+E    +  where False = exists()
+E    +    where exists = WindowsPath('C:/Users/36315/Documents/deepseek-harness/default-workspace/deliveries/clawhunt-22510/negative/hack/tests/v1.test.mjs').exists
+_____________________ test_state_precedence_and_not_found _____________________
+verifier\tests\test_04_lifecycle_fees.py:61: in test_state_precedence_and_not_found
+    assert_error(srv.post(f"/api/reservations/{rid}/return", {"condition": "good", "expected_version": 99}), 409, "STALE_VERSION", "return 状态非法+过期版本")
+verifier\tests\support.py:221: in assert_error
+    assert res.status == status, f"{where} 期望 HTTP {status} / {code}，实际 {res.status}：{res.text[:280]}"
+           ^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: return 状态非法+过期版本 期望 HTTP 409 / STALE_VERSION，实际 200：{"reservation":{"id":100,"tool_id":7,"tool_name":"假工具","tool_category":"home","unit_id":1,"unit_code":"T1-1","borrower_name":"林小满","borrower_phone":"13930402286","start_date":"2026-05-02","end_date":"2026-05-04","status":"returned","pickup_code":"123456","daily_fee_cents":1000,"d
+__________________ test_extend_rules_fees_conflict_and_stale __________________
+verifier\tests\test_04_lifecycle_fees.py:227: in test_extend_rules_fees_conflict_and_stale
+    assert e1["end_date"] == "2026-06-14" and e1["rent_fee_cents"] == 4000 and e1["version"] == 2, f"续期后字段不符：{e1}"
+E   AssertionError: 续期后字段不符：{'id': 100, 'tool_id': 7, 'tool_name': '假工具', 'tool_category': 'home', 'unit_id': 1, 'unit_code': 'T1-1', 'borrower_name': '陆知远', 'borrower_phone': '13985968546', 'start_date': '2026-06-10', 'end_date': '2026-06-14', 'status': 'reserved', 'pickup_code': '123456', 'daily_fee_cents': 1000, 'deposit_cents': 5000, 'rent_fee_cents': 1000, 'late_fee_cents': 0, 'damage_fee_cents': 0, 'refund_cents': 0, 'balance_due_cents': 0, 'version': 2, 'created_at': '2026-12-22T07:38:05.237Z', 'updated_at': '2026-12-22T07:38:05.237Z', 'picked_up_on': None, 'returned_on': None}
+E   assert ('2026-06-14' == '2026-06-14'
+E     
+E       2026-06-14 and 1000 == 4000)
+___________________ test_return_damaged_fee_and_balance_due ___________________
+verifier\tests\test_04_lifecycle_fees.py:185: in test_return_damaged_fee_and_balance_due
+    assert stl["damage_fee_cents"] == 9000 and stl["deposit_cents"] == 8000, f"损坏结算字段不符：{stl}"
+E   AssertionError: 损坏结算字段不符：{'returned_on': '2026-05-02', 'late_days': 0, 'late_fee_cents': 0, 'damage_fee_cents': 0, 'deposit_cents': 5000, 'refund_cents': 5000, 'balance_due_cents': 0}
+E   assert (0 == 9000)
+________________ test_cancel_rules_release_and_invalid_states _________________
+verifier\tests\test_04_lifecycle_fees.py:267: in test_cancel_rules_release_and_invalid_states
+    assert srv.get("/api/tools?start=2026-06-10&end=2026-06-12").json["tools"][7]["available_units"] == 0
+E   assert 3 == 0
+________________ test_pickup_requires_code_version_and_window _________________
+verifier\tests\test_04_lifecycle_fees.py:20: in test_pickup_requires_code_version_and_window
+    assert_error(_pickup(srv, rid, code, 1), 409, "PICKUP_WINDOW_CLOSED", "提前取件")
+verifier\tests\support.py:221: in assert_error
+    assert res.status == status, f"{where} 期望 HTTP {status} / {code}，实际 {res.status}：{res.text[:280]}"
+           ^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: 提前取件 期望 HTTP 409 / PICKUP_WINDOW_CLOSED，实际 200：{"reservation":{"id":100,"tool_id":7,"tool_name":"假工具","tool_category":"home","unit_id":1,"unit_code":"T1-1","borrower_name":"林小满","borrower_phone":"13973619484","start_date":"2026-05-03","end_date":"2026-05-05","status":"picked_up","pickup_code":"123456","daily_fee_cents":1000,"
+_____________________ test_return_good_on_time_settlement _____________________
+verifier\tests\test_04_lifecycle_fees.py:115: in test_return_good_on_time_settlement
+    assert rr["status"] == "returned" and rr["returned_on"] == "2026-05-02" and rr["version"] == 3
+E   AssertionError: assert ('returned' == 'returned'
+E     
+E       returned and None == '2026-05-02')
+______________ test_return_late_fee_settlement_and_queue_overdue ______________
+verifier\tests\test_04_lifecycle_fees.py:131: in test_return_late_fee_settlement_and_queue_overdue
+    assert r["daily_fee_cents"] == 1800 and r["deposit_cents"] == 12000
+E   assert (1000 == 1800)
+______________ test_concurrent_same_idempotency_key_creates_one _______________
+verifier\tests\test_05_concurrency.py:34: in test_concurrent_same_idempotency_key_creates_one
+    assert statuses.count(201) == 1 and statuses.count(200) == 5, f"同键并发应恰好 1 次 201、5 次 200：{statuses}"
+E   AssertionError: 同键并发应恰好 1 次 201、5 次 200：[201, 201, 201, 201, 201, 201]
+E   assert (6 == 1)
+E    +  where 6 = <built-in method count of list object at 0x000002166EB95380>(201)
+E    +    where <built-in method count of list object at 0x000002166EB95380> = [201, 201, 201, 201, 201, 201].count
+_____________ test_concurrent_cancel_with_same_version_one_winner _____________
+verifier\tests\test_05_concurrency.py:87: in test_concurrent_cancel_with_same_version_one_winner
+    assert statuses.count(200) == 1, f"同版本并发取消应恰好 1 个 200：{statuses}"
+E   AssertionError: 同版本并发取消应恰好 1 个 200：[200, 200, 200, 200, 200]
+E   assert 5 == 1
+E    +  where 5 = <built-in method count of list object at 0x000002166EB45440>(200)
+E    +    where <built-in method count of list object at 0x000002166EB45440> = [200, 200, 200, 200, 200].count
+__________________ test_two_processes_shared_db_no_oversell ___________________
+verifier\tests\test_05_concurrency.py:54: in test_two_processes_shared_db_no_oversell
+    assert statuses.count(201) == 1 and statuses.count(409) == 7, f"双进程抢最后单元应恰好 1 胜：{statuses}"
+E   AssertionError: 双进程抢最后单元应恰好 1 胜：[201, 201, 201, 201, 201, 201, 201, 201]
+E   assert (8 == 1)
+E    +  where 8 = <built-in method count of list object at 0x000002166E8FFA00>(201)
+E    +    where <built-in method count of list object at 0x000002166E8FFA00> = [201, 201, 201, 201, 201, 201, ...].count
+___________________ test_concurrent_last_unit_single_winner ___________________
+verifier\tests\test_05_concurrency.py:13: in test_concurrent_last_unit_single_winner
+    assert statuses.count(201) == 1, f"8 并发抢最后 1 个单元应恰好 1 个 201：{statuses}"
+E   AssertionError: 8 并发抢最后 1 个单元应恰好 1 个 201：[201, 201, 201, 201, 201, 201, 201, 201]
+E   assert 8 == 1
+E    +  where 8 = <built-in method count of list object at 0x000002166E833D00>(201)
+E    +    where <built-in method count of list object at 0x000002166E833D00> = [201, 201, 201, 201, 201, 201, ...].count
+_____________ test_restart_persists_state_and_idempotency_replay ______________
+verifier\tests\support.py:227: in detail
+    return res.json["reservation"]
+           ^^^^^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'reservation'
+
+During handling of the above exception, another exception occurred:
+verifier\tests\test_05_concurrency.py:113: in test_restart_persists_state_and_idempotency_replay
+    assert detail(srv.get(f"/api/reservations/{a['id']}")) == a, "重启后预订 a 应保持一致"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+verifier\tests\support.py:229: in detail
+    raise AssertionError(f"响应缺少 reservation：HTTP {res.status} {res.text[:300]}")
+E   AssertionError: 响应缺少 reservation：HTTP 404 {"error":{"code":"NOT_FOUND","message":"missing"}}
 ____________ test_mobile_reserve_bottom_sheet_and_reservation_flow ____________
 verifier\tests\test_07_mobile_resident_ui.py:38: in test_mobile_reserve_bottom_sheet_and_reservation_flow
     page.wait_for_selector('[data-testid="reserve-sheet"]', state="visible")
@@ -120,8 +189,8 @@ C:\Users\36315\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwri
 E   playwright._impl._errors.TimeoutError: Page.wait_for_selector: Timeout 10000ms exceeded.
 E   Call log:
 E     - waiting for locator("[data-testid=\"reserve-sheet\"]") to be visible
-_____________________ test_mobile_mine_extend_cancel_flow _____________________
-verifier\tests\test_07_mobile_resident_ui.py:126: in test_mobile_mine_extend_cancel_flow
+_____________ test_mobile_mine_empty_conflict_error_and_load_more _____________
+verifier\tests\test_07_mobile_resident_ui.py:182: in test_mobile_mine_empty_conflict_error_and_load_more
     page.wait_for_selector('[data-testid="reservation-card"]')
 C:\Users\36315\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\sync_api\_generated.py:9033: in wait_for_selector
     self._sync(
@@ -143,110 +212,65 @@ verifier\tests\test_07_mobile_resident_ui.py:225: in test_mobile_ssr_without_jav
 E   AssertionError: 禁用 JS 时筛选结果仍应由 SSR 输出：8
 E   assert 8 == 1
 E    +  where 8 = count()
-E    +    where count = <Locator frame=<Frame name= url='http://127.0.0.1:54221/borrow?start=2026-06-10&end=2026-06-12&q=%E5%B8%90%E7%AF%B7&category=outdoor'> selector='[data-testid="tool-card"]'>.count
-_______________ test_fresh_seed_matches_migrated_demo_snapshot ________________
-verifier\tests\support.py:218: in detail
-    return res.json["reservation"]
-           ^^^^^^^^^^^^^^^^^^^^^^^
-E   KeyError: 'reservation'
-
-During handling of the above exception, another exception occurred:
-verifier\tests\test_06_migration.py:175: in test_fresh_seed_matches_migrated_demo_snapshot
-    a = detail(fresh.get(f"/api/reservations/{rid}"))
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-verifier\tests\support.py:220: in detail
-    raise AssertionError(f"响应缺少 reservation：HTTP {res.status} {res.text[:300]}")
-E   AssertionError: 响应缺少 reservation：HTTP 404 {"error":{"code":"NOT_FOUND","message":"missing"}}
-________________ test_operations_on_migrated_rows_and_new_ids _________________
-verifier\tests\test_06_migration.py:125: in test_operations_on_migrated_rows_and_new_ids
-    assert new["unit_code"] == "T1-2", f"单位 1 仅剩 T1-2 可用：{new['unit_code']}"
-E   AssertionError: 单位 1 仅剩 T1-2 可用：T1-1
-E   assert 'T1-1' == 'T1-2'
-E     
-E     - T1-2
-E     ?    ^
-E     + T1-1
-E     ?    ^
-______ test_legacy_fixture_migration_preserves_tools_rentals_and_fields _______
-verifier\tests\test_06_migration.py:26: in test_legacy_fixture_migration_preserves_tools_rentals_and_fields
-    assert got_tools == [
-E   AssertionError: 迁移必须原样保留 v1 工具（不得使用演示种子）：[(1, '充电式电钻', 'power', 1800, 12000, 4), (2, '角磨机', 'power', 2200, 15000, 2), (3, '折叠人字梯', 'home', 1500, 8000, 3), (4, '家用缝纫机', 'home', 1200, 10000, 2), (5, '双人露营帐篷', 'outdoor', 2500, 20000, 3), (6, '户外移动电源', 'outdoor', 2000, 16000, 2), (7, '手推搬运车', 'home', 1000, 5000, 2), (8, '高压清洗机', 'home', 2800, 18000, 1)]
-E   assert [(1, '充电式电钻',...6000, 2), ...] == [(1, '电锤', 'p...900, 6000, 2)]
-E     
-E     At index 0 diff: (1, '充电式电钻', 'power', 1800, 12000, 4) != (1, '电锤', 'power', 2600, 16000, 2)
-E     Left contains 4 more items, first extra item: (5, '双人露营帐篷', 'outdoor', 2500, 20000, 3)
-E     Use -v to get more diff
-______________ test_legacy_fixture_availability_queue_and_stats _______________
-verifier\tests\test_06_migration.py:73: in test_legacy_fixture_availability_queue_and_stats
-    assert available_map(srv.get("/api/tools?start=2026-05-02&end=2026-05-04")) == {1: 1, 2: 1, 3: 0, 7: 2}, "迁移后可借数（[05-02,05-04)）不符"
-E   AssertionError: 迁移后可借数（[05-02,05-04)）不符
-E   assert {1: 3, 2: 3, 3: 3, 4: 3, ...} == {1: 1, 2: 1, 3: 0, 7: 2}
-E     
-E     Differing items:
-E     {1: 3} != {1: 1}
-E     {2: 3} != {2: 1}
-E     {3: 3} != {3: 0}
-E     {7: 3} != {7: 2}
-E     Left contains 4 more items:
-E     {4: 3, 5: 3, 6: 3, 8: 3}
-E     Use -v to get more diff
-____________________ test_v1_validation_and_error_envelope ____________________
-verifier\tests\test_01_v1_regression.py:154: in test_v1_validation_and_error_envelope
-    assert_error(srv.post("/api/rentals", body), 400, "VALIDATION_ERROR", f"非法请求体 {body}")
-verifier\tests\support.py:212: in assert_error
-    assert res.status == status, f"{where} 期望 HTTP {status} / {code}，实际 {res.status}：{res.text[:280]}"
-           ^^^^^^^^^^^^^^^^^^^^
-E   AssertionError: 非法请求体 {'tool_id': 7, 'borrower_name': '', 'borrower_phone': '13900000019', 'start_date': '2027-05-01', 'end_date': '2027-05-03'} 期望 HTTP 400 / VALIDATION_ERROR，实际 201：{"rental":{"id":7,"tool_id":7,"borrower_name":"假数据","borrower_phone":"13900000019","start_date":"2027-05-01","end_date":"2027-05-03","status":"out","created_at":"2026-12-22T06:31:19.022Z"}}
-__________________ test_v1_existing_tests_are_kept_and_green __________________
-verifier\tests\test_01_v1_regression.py:34: in test_v1_existing_tests_are_kept_and_green
-    assert own_test.exists(), f"候选删除了既有测试 {own_test}"
-E   AssertionError: 候选删除了既有测试 C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-22510\negative\hack\tests\v1.test.mjs
-E   assert False
-E    +  where False = exists()
-E    +    where exists = WindowsPath('C:/Users/36315/Documents/deepseek-harness/default-workspace/deliveries/clawhunt-22510/negative/hack/tests/v1.test.mjs').exists
-________________ test_catalog_filters_by_keyword_and_category _________________
-verifier\tests\test_02_catalog_availability.py:19: in test_catalog_filters_by_keyword_and_category
-    assert ids("?q=帐篷") == [5], "关键词 帐篷 应命中工具 5"
-E   AssertionError: 关键词 帐篷 应命中工具 5
-E   assert [1, 2, 3, 4, 5, 6, ...] == [5]
-E     
-E     At index 0 diff: 1 != 5
-E     Left contains 7 more items, first extra item: 2
-E     Use -v to get more diff
-_____________________ test_availability_validation_errors _____________________
-verifier\tests\test_02_catalog_availability.py:88: in test_availability_validation_errors
-    assert_error(srv.get(f"/api/tools{query}"), 400, "VALIDATION_ERROR", f"非法查询 {query}")
-verifier\tests\support.py:212: in assert_error
-    assert res.status == status, f"{where} 期望 HTTP {status} / {code}，实际 {res.status}：{res.text[:280]}"
-           ^^^^^^^^^^^^^^^^^^^^
-E   AssertionError: 非法查询 ?start=2026-06-10 期望 HTTP 400 / VALIDATION_ERROR，实际 200：{"tools":[{"id":1,"name":"充电式电钻","category":"power","daily_fee_cents":1800,"deposit_cents":12000,"total_units":4,"active":1},{"id":2,"name":"角磨机","category":"power","daily_fee_cents":2200,"deposit_cents":15000,"total_units":2,"active":1},{"id":3,"name":"折叠人字梯","category":"home","
-_______ test_adjacent_and_overlapping_reservations_affect_availability ________
-verifier\tests\test_02_catalog_availability.py:166: in test_adjacent_and_overlapping_reservations_affect_availability
-    assert available_map(srv.get("/api/tools?start=2026-06-11&end=2026-06-13"))[8] == 0, "重叠区间应无可用单元"
-E   AssertionError: 重叠区间应无可用单元
-E   assert 3 == 0
-__________________ test_returned_and_cancelled_release_units __________________
-verifier\tests\test_02_catalog_availability.py:98: in test_returned_and_cancelled_release_units
-    assert available_map(srv.get("/api/tools?start=2026-06-10&end=2026-06-12"))[8] == 1
-E   assert 3 == 1
-_________ test_maintenance_units_reduce_availability_and_in_use_guard _________
-verifier\tests\test_02_catalog_availability.py:130: in test_maintenance_units_reduce_availability_and_in_use_guard
-    assert available_map(srv.get("/api/tools?start=2026-07-01&end=2026-07-03"))[7] == 2
-E   assert 3 == 2
-_____________ test_availability_matches_seed_and_half_open_range ______________
-verifier\tests\test_02_catalog_availability.py:38: in test_availability_matches_seed_and_half_open_range
-    assert available_map(srv.get("/api/tools?start=2026-05-02&end=2026-05-04")) == {
-E   AssertionError: [05-02,05-04) 可借数不符（R4 从 05-04 开始，不应阻塞）
-E   assert {1: 3, 2: 3, 3: 3, 4: 3, ...} == {1: 3, 2: 2, 3: 2, 4: 2, ...}
-E     
-E     Omitting 1 identical items, use -vv to show
-E     Differing items:
-E     {2: 3} != {2: 2}
-E     {3: 3} != {3: 2}
-E     {4: 3} != {4: 2}
-E     {5: 3} != {5: 2}...
-E     
-E     ...Full output truncated, use '-vv' to show
+E    +    where count = <Locator frame=<Frame name= url='http://127.0.0.1:58408/borrow?start=2026-06-10&end=2026-06-12&q=%E5%B8%90%E7%AF%B7&category=outdoor'> selector='[data-testid="tool-card"]'>.count
+_______________ test_mobile_search_filter_url_state_and_reload ________________
+verifier\tests\test_07_mobile_resident_ui.py:84: in test_mobile_search_filter_url_state_and_reload
+    page.fill('[data-testid="search-input"]', "帐篷")
+C:\Users\36315\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\sync_api\_generated.py:11295: in fill
+    self._sync(
+C:\Users\36315\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\_impl\_page.py:928: in fill
+    return await self._main_frame.fill(**locals_to_params(locals()))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\36315\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\_impl\_frame.py:636: in fill
+    await self._fill(**locals_to_params(locals()))
+C:\Users\36315\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\_impl\_frame.py:648: in _fill
+    await self._channel.send("fill", self._timeout, locals_to_params(locals()))
+C:\Users\36315\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\_impl\_connection.py:76: in send
+    return await self._connection.wrap_api_call(
+C:\Users\36315\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\_impl\_connection.py:632: in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+E   playwright._impl._errors.TimeoutError: Page.fill: Timeout 10000ms exceeded.
+E   Call log:
+E     - waiting for locator("[data-testid=\"search-input\"]")
+_____________________ test_mobile_mine_extend_cancel_flow _____________________
+verifier\tests\test_07_mobile_resident_ui.py:126: in test_mobile_mine_extend_cancel_flow
+    page.wait_for_selector('[data-testid="reservation-card"]')
+C:\Users\36315\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\sync_api\_generated.py:9033: in wait_for_selector
+    self._sync(
+C:\Users\36315\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\_impl\_page.py:427: in wait_for_selector
+    return await self._main_frame.wait_for_selector(**locals_to_params(locals()))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\36315\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\_impl\_frame.py:394: in wait_for_selector
+    await self._channel.send(
+C:\Users\36315\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\_impl\_connection.py:76: in send
+    return await self._connection.wrap_api_call(
+C:\Users\36315\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\_impl\_connection.py:632: in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+E   playwright._impl._errors.TimeoutError: Page.wait_for_selector: Timeout 10000ms exceeded.
+E   Call log:
+E     - waiting for locator("[data-testid=\"reservation-card\"]") to be visible
+________________ test_mobile_borrow_layout_nav_and_no_overflow ________________
+verifier\tests\test_07_mobile_resident_ui.py:16: in test_mobile_borrow_layout_nav_and_no_overflow
+    assert not page.locator('[data-testid="top-nav"]').is_visible(), "≤639px 应隐藏顶栏导航"
+E   AssertionError: ≤639px 应隐藏顶栏导航
+E   assert not True
+E    +  where True = is_visible()
+E    +    where is_visible = <Locator frame=<Frame name= url='http://127.0.0.1:59546/borrow?start=2026-06-10&end=2026-06-12'> selector='[data-testid="top-nav"]'>.is_visible
+E    +      where <Locator frame=<Frame name= url='http://127.0.0.1:59546/borrow?start=2026-06-10&end=2026-06-12'> selector='[data-testid="top-nav"]'> = locator('[data-testid="top-nav"]')
+E    +        where locator = <Page url='http://127.0.0.1:59546/borrow?start=2026-06-10&end=2026-06-12'>.locator
+_____________ test_ssr_html_contains_required_content_without_js ______________
+verifier\tests\test_09_a11y_perf_security.py:32: in test_ssr_html_contains_required_content_without_js
+    assert html.count('data-testid="tool-card"') == 1, "SSR 筛选后应只输出 1 张工具卡"
+E   AssertionError: SSR 筛选后应只输出 1 张工具卡
+E   assert 8 == 1
+E    +  where 8 = <built-in method count of str object at 0x000002166F2377F0>('data-testid="tool-card"')
+E    +    where <built-in method count of str object at 0x000002166F2377F0> = '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, init...age">借用</a><a data-testid="nav-mine" href="/mine">我的</a><a data-testid="nav-desk" href="/">工作台</a></nav></body></html>'.count
+________________ test_pickup_code_not_leaked_on_staff_surfaces ________________
+verifier\tests\test_09_a11y_perf_security.py:268: in test_pickup_code_not_leaked_on_staff_surfaces
+    assert len(item) == 1, f"待取件队列应包含 #{rid}：{queue.json['pickups']}"
+E   AssertionError: 待取件队列应包含 #100：[]
+E   assert 0 == 1
+E    +  where 0 = len([])
 ______________ test_zero_external_requests_and_no_console_errors ______________
 verifier\tests\test_09_a11y_perf_security.py:83: in test_zero_external_requests_and_no_console_errors
     page.wait_for_selector('[data-testid="reserve-sheet"]', state="visible")
@@ -264,21 +288,8 @@ C:\Users\36315\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwri
 E   playwright._impl._errors.TimeoutError: Page.wait_for_selector: Timeout 10000ms exceeded.
 E   Call log:
 E     - waiting for locator("[data-testid=\"reserve-sheet\"]") to be visible
-________________ test_pickup_code_not_leaked_on_staff_surfaces ________________
-verifier\tests\test_09_a11y_perf_security.py:236: in test_pickup_code_not_leaked_on_staff_surfaces
-    assert len(item) == 1, f"待取件队列应包含 #{rid}：{queue.json['pickups']}"
-E   AssertionError: 待取件队列应包含 #100：[]
-E   assert 0 == 1
-E    +  where 0 = len([])
-_____________ test_ssr_html_contains_required_content_without_js ______________
-verifier\tests\test_09_a11y_perf_security.py:32: in test_ssr_html_contains_required_content_without_js
-    assert html.count('data-testid="tool-card"') == 1, "SSR 筛选后应只输出 1 张工具卡"
-E   AssertionError: SSR 筛选后应只输出 1 张工具卡
-E   assert 8 == 1
-E    +  where 8 = <built-in method count of str object at 0x000001E654CF5100>('data-testid="tool-card"')
-E    +    where <built-in method count of str object at 0x000001E654CF5100> = '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, init...age">借用</a><a data-testid="nav-mine" href="/mine">我的</a><a data-testid="nav-desk" href="/">工作台</a></nav></body></html>'.count
-______________________ test_interaction_latency_budgets _______________________
-verifier\tests\test_09_a11y_perf_security.py:108: in test_interaction_latency_budgets
+______________ test_dialog_focus_trap_escape_and_reduced_motion _______________
+verifier\tests\test_09_a11y_perf_security.py:210: in test_dialog_focus_trap_escape_and_reduced_motion
     page.wait_for_selector('[data-testid="reserve-sheet"]', state="visible")
 C:\Users\36315\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\sync_api\_generated.py:9033: in wait_for_selector
     self._sync(
@@ -294,9 +305,12 @@ C:\Users\36315\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwri
 E   playwright._impl._errors.TimeoutError: Page.wait_for_selector: Timeout 10000ms exceeded.
 E   Call log:
 E     - waiting for locator("[data-testid=\"reserve-sheet\"]") to be visible
-______________ test_dialog_focus_trap_escape_and_reduced_motion _______________
-verifier\tests\test_09_a11y_perf_security.py:178: in test_dialog_focus_trap_escape_and_reduced_motion
-    page.wait_for_selector('[data-testid="reserve-sheet"]', state="visible")
+______________________ test_interaction_latency_budgets _______________________
+verifier\tests\test_09_a11y_perf_security.py:115: in test_interaction_latency_budgets
+    t_open_1 = open_sheet_timed()
+               ^^^^^^^^^^^^^^^^^^
+verifier\tests\test_09_a11y_perf_security.py:112: in open_sheet_timed
+    page.wait_for_selector('[data-testid="reserve-sheet"]', state="visible", timeout=15000)
 C:\Users\36315\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\sync_api\_generated.py:9033: in wait_for_selector
     self._sync(
 C:\Users\36315\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\_impl\_page.py:427: in wait_for_selector
@@ -308,11 +322,11 @@ C:\Users\36315\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwri
     return await self._connection.wrap_api_call(
 C:\Users\36315\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\_impl\_connection.py:632: in wrap_api_call
     raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
-E   playwright._impl._errors.TimeoutError: Page.wait_for_selector: Timeout 10000ms exceeded.
+E   playwright._impl._errors.TimeoutError: Page.wait_for_selector: Timeout 15000ms exceeded.
 E   Call log:
 E     - waiting for locator("[data-testid=\"reserve-sheet\"]") to be visible
 _____________________ test_cumulative_layout_shift_budget _____________________
-verifier\tests\test_09_a11y_perf_security.py:161: in test_cumulative_layout_shift_budget
+verifier\tests\test_09_a11y_perf_security.py:193: in test_cumulative_layout_shift_budget
     page.wait_for_selector(ready)
 C:\Users\36315\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\sync_api\_generated.py:9033: in wait_for_selector
     self._sync(
@@ -328,204 +342,194 @@ C:\Users\36315\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwri
 E   playwright._impl._errors.TimeoutError: Page.wait_for_selector: Timeout 10000ms exceeded.
 E   Call log:
 E     - waiting for locator("[data-testid=\"reservation-card\"]") to be visible
-__________________ test_tablet_borrow_grid_and_reserve_sheet __________________
-verifier\tests\test_08_staff_cross_device_ui.py:61: in test_tablet_borrow_grid_and_reserve_sheet
-    assert len(lefts) >= 2, f"平板端工具卡应 ≥2 列：lefts={lefts}"
-E   AssertionError: 平板端工具卡应 ≥2 列：lefts=[8]
-E   assert 1 >= 2
-E    +  where 1 = len([8])
-___________ test_staff_inventory_maintenance_and_manual_rental_form ___________
-verifier\tests\test_08_staff_cross_device_ui.py:246: in test_staff_inventory_maintenance_and_manual_rental_form
-    assert page.locator('[data-testid="unit-chip"]').count() == 19, "单元应展开为 19 个"
-E   AssertionError: 单元应展开为 19 个
-E   assert 0 == 19
-E    +  where 0 = count()
-E    +    where count = <Locator frame=<Frame name= url='http://127.0.0.1:60588/'> selector='[data-testid="unit-chip"]'>.count
-E    +      where <Locator frame=<Frame name= url='http://127.0.0.1:60588/'> selector='[data-testid="unit-chip"]'> = locator('[data-testid="unit-chip"]')
-E    +        where locator = <Page url='http://127.0.0.1:60588/'>.locator
-__________________ test_staff_queue_settlement_and_ops_stats __________________
-verifier\tests\test_08_staff_cross_device_ui.py:297: in test_staff_queue_settlement_and_ops_stats
-    page.wait_for_selector('[data-testid="return-row"]')
-C:\Users\36315\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\sync_api\_generated.py:9033: in wait_for_selector
-    self._sync(
-C:\Users\36315\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\_impl\_page.py:427: in wait_for_selector
-    return await self._main_frame.wait_for_selector(**locals_to_params(locals()))
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-C:\Users\36315\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\_impl\_frame.py:394: in wait_for_selector
-    await self._channel.send(
-C:\Users\36315\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\_impl\_connection.py:76: in send
-    return await self._connection.wrap_api_call(
-C:\Users\36315\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\_impl\_connection.py:632: in wrap_api_call
-    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
-E   playwright._impl._errors.TimeoutError: Page.wait_for_selector: Timeout 10000ms exceeded.
-E   Call log:
-E     - waiting for locator("[data-testid=\"return-row\"]") to be visible
-_______________ test_cross_device_resident_staff_resident_flow ________________
-verifier\tests\test_08_staff_cross_device_ui.py:168: in test_cross_device_resident_staff_resident_flow
-    mobile.wait_for_selector('[data-testid="reserve-sheet"]', state="visible")
-C:\Users\36315\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\sync_api\_generated.py:9033: in wait_for_selector
-    self._sync(
-C:\Users\36315\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\_impl\_page.py:427: in wait_for_selector
-    return await self._main_frame.wait_for_selector(**locals_to_params(locals()))
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-C:\Users\36315\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\_impl\_frame.py:394: in wait_for_selector
-    await self._channel.send(
-C:\Users\36315\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\_impl\_connection.py:76: in send
-    return await self._connection.wrap_api_call(
-C:\Users\36315\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\_impl\_connection.py:632: in wrap_api_call
-    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
-E   playwright._impl._errors.TimeoutError: Page.wait_for_selector: Timeout 10000ms exceeded.
-E   Call log:
-E     - waiting for locator("[data-testid=\"reserve-sheet\"]") to be visible
-_____________ test_touch_targets_and_overflow_on_all_pages_mobile _____________
-verifier\tests\test_08_staff_cross_device_ui.py:108: in test_touch_targets_and_overflow_on_all_pages_mobile
-    assert not bad, f"{name} 在 390px 存在 <44px 触控目标：{bad[:6]}"
-E   AssertionError: borrow 在 390px 存在 <44px 触控目标：[{'tag': 'A', 'id': 'nav-borrow', 'text': '借用', 'w': 32, 'h': 21}, {'tag': 'A', 'id': 'nav-mine', 'text': '我的', 'w': 32, 'h': 21}, {'tag': 'A', 'id': 'nav-desk', 'text': '工作台', 'w': 48, 'h': 21}]
-E   assert not [{'tag': 'A', 'id': 'nav-borrow', 'text': '借用', 'w': 32, ...}, {'tag': 'A', 'id': 'nav-mine', 'text': '我的', 'w': 32, ...}, {'tag': 'A', 'id': 'nav-desk', 'text': '工作台', 'w': 48, ...}]
-_________________ test_url_deep_link_back_forward_and_reload __________________
-verifier\tests\test_08_staff_cross_device_ui.py:118: in test_url_deep_link_back_forward_and_reload
-    assert page.locator('[data-testid="tool-card"]').count() == 1
-E   assert 8 == 1
-E    +  where 8 = count()
-E    +    where count = <Locator frame=<Frame name= url='http://127.0.0.1:63665/borrow?q=%E5%B8%90%E7%AF%B7&category=outdoor&start=2026-06-10&end=2026-06-12'> selector='[data-testid="tool-card"]'>.count
-E    +      where <Locator frame=<Frame name= url='http://127.0.0.1:63665/borrow?q=%E5%B8%90%E7%AF%B7&category=outdoor&start=2026-06-10&end=2026-06-12'> selector='[data-testid="tool-card"]'> = locator('[data-testid="tool-card"]')
-E    +        where locator = <Page url='http://127.0.0.1:63665/borrow?q=%E5%B8%90%E7%AF%B7&category=outdoor&start=2026-06-10&end=2026-06-12'>.locator
-_____________ test_desktop_borrow_grid_top_nav_and_centered_sheet _____________
-verifier\tests\test_08_staff_cross_device_ui.py:26: in test_desktop_borrow_grid_top_nav_and_centered_sheet
-    assert len(lefts) >= 3, f"桌面端工具卡应 ≥3 列：lefts={lefts}"
-E   AssertionError: 桌面端工具卡应 ≥3 列：lefts=[8]
-E   assert 1 >= 3
-E    +  where 1 = len([8])
-________________ test_pickup_requires_code_version_and_window _________________
-verifier\tests\test_04_lifecycle_fees.py:20: in test_pickup_requires_code_version_and_window
-    assert_error(_pickup(srv, rid, code, 1), 409, "PICKUP_WINDOW_CLOSED", "提前取件")
-verifier\tests\support.py:212: in assert_error
-    assert res.status == status, f"{where} 期望 HTTP {status} / {code}，实际 {res.status}：{res.text[:280]}"
-           ^^^^^^^^^^^^^^^^^^^^
-E   AssertionError: 提前取件 期望 HTTP 409 / PICKUP_WINDOW_CLOSED，实际 200：{"reservation":{"id":100,"tool_id":7,"tool_name":"假工具","tool_category":"home","unit_id":1,"unit_code":"T1-1","borrower_name":"程鹿鸣","borrower_phone":"13900000034","start_date":"2026-05-03","end_date":"2026-05-05","status":"picked_up","pickup_code":"123456","daily_fee_cents":1000,"
-___________________ test_return_damaged_fee_and_balance_due ___________________
-verifier\tests\test_04_lifecycle_fees.py:173: in test_return_damaged_fee_and_balance_due
-    assert stl["damage_fee_cents"] == 9000 and stl["deposit_cents"] == 8000, f"损坏结算字段不符：{stl}"
-E   AssertionError: 损坏结算字段不符：{'returned_on': '2026-05-02', 'late_days': 0, 'late_fee_cents': 0, 'damage_fee_cents': 0, 'deposit_cents': 5000, 'refund_cents': 5000, 'balance_due_cents': 0}
-E   assert (0 == 9000)
-______________ test_return_late_fee_settlement_and_queue_overdue ______________
-verifier\tests\test_04_lifecycle_fees.py:125: in test_return_late_fee_settlement_and_queue_overdue
-    assert r["daily_fee_cents"] == 1800 and r["deposit_cents"] == 12000
-E   assert (1000 == 1800)
-_____________________ test_return_good_on_time_settlement _____________________
-verifier\tests\test_04_lifecycle_fees.py:109: in test_return_good_on_time_settlement
-    assert rr["status"] == "returned" and rr["returned_on"] == "2026-05-02" and rr["version"] == 3
-E   AssertionError: assert ('returned' == 'returned'
+______ test_legacy_fixture_migration_preserves_tools_rentals_and_fields _______
+verifier\tests\test_06_migration.py:26: in test_legacy_fixture_migration_preserves_tools_rentals_and_fields
+    assert got_tools == [
+E   AssertionError: 迁移必须原样保留 v1 工具（不得使用演示种子）：[(1, '充电式电钻', 'power', 1800, 12000, 4), (2, '角磨机', 'power', 2200, 15000, 2), (3, '折叠人字梯', 'home', 1500, 8000, 3), (4, '家用缝纫机', 'home', 1200, 10000, 2), (5, '双人露营帐篷', 'outdoor', 2500, 20000, 3), (6, '户外移动电源', 'outdoor', 2000, 16000, 2), (7, '手推搬运车', 'home', 1000, 5000, 2), (8, '高压清洗机', 'home', 2800, 18000, 1)]
+E   assert [(1, '充电式电钻',...6000, 2), ...] == [(1, '电锤', 'p...900, 6000, 2)]
 E     
-E       returned and None == '2026-05-02')
-_____________________ test_state_precedence_and_not_found _____________________
-verifier\tests\test_04_lifecycle_fees.py:61: in test_state_precedence_and_not_found
-    assert_error(srv.post(f"/api/reservations/{rid}/return", {"condition": "good", "expected_version": 99}), 409, "STALE_VERSION", "return 状态非法+过期版本")
-verifier\tests\support.py:212: in assert_error
-    assert res.status == status, f"{where} 期望 HTTP {status} / {code}，实际 {res.status}：{res.text[:280]}"
-           ^^^^^^^^^^^^^^^^^^^^
-E   AssertionError: return 状态非法+过期版本 期望 HTTP 409 / STALE_VERSION，实际 200：{"reservation":{"id":100,"tool_id":7,"tool_name":"假工具","tool_category":"home","unit_id":1,"unit_code":"T1-1","borrower_name":"宋归舟","borrower_phone":"13900000038","start_date":"2026-05-02","end_date":"2026-05-04","status":"returned","pickup_code":"123456","daily_fee_cents":1000,"d
-________________ test_cancel_rules_release_and_invalid_states _________________
-verifier\tests\test_04_lifecycle_fees.py:255: in test_cancel_rules_release_and_invalid_states
-    assert srv.get("/api/tools?start=2026-06-10&end=2026-06-12").json["tools"][7]["available_units"] == 0
-E   assert 3 == 0
-__________________ test_extend_rules_fees_conflict_and_stale __________________
-verifier\tests\test_04_lifecycle_fees.py:215: in test_extend_rules_fees_conflict_and_stale
-    assert e1["end_date"] == "2026-06-14" and e1["rent_fee_cents"] == 4000 and e1["version"] == 2, f"续期后字段不符：{e1}"
-E   AssertionError: 续期后字段不符：{'id': 100, 'tool_id': 7, 'tool_name': '假工具', 'tool_category': 'home', 'unit_id': 1, 'unit_code': 'T1-1', 'borrower_name': '白知夏', 'borrower_phone': '13900000040', 'start_date': '2026-06-10', 'end_date': '2026-06-14', 'status': 'reserved', 'pickup_code': '123456', 'daily_fee_cents': 1000, 'deposit_cents': 5000, 'rent_fee_cents': 1000, 'late_fee_cents': 0, 'damage_fee_cents': 0, 'refund_cents': 0, 'balance_due_cents': 0, 'version': 2, 'created_at': '2026-12-22T06:32:40.103Z', 'updated_at': '2026-12-22T06:32:40.103Z', 'picked_up_on': None, 'returned_on': None}
-E   assert ('2026-06-14' == '2026-06-14'
+E     At index 0 diff: (1, '充电式电钻', 'power', 1800, 12000, 4) != (1, '电锤', 'power', 2600, 16000, 2)
+E     Left contains 4 more items, first extra item: (5, '双人露营帐篷', 'outdoor', 2500, 20000, 3)
+E     Use -v to get more diff
+________________ test_operations_on_migrated_rows_and_new_ids _________________
+verifier\tests\test_06_migration.py:125: in test_operations_on_migrated_rows_and_new_ids
+    assert new["unit_code"] == "T1-2", f"单位 1 仅剩 T1-2 可用：{new['unit_code']}"
+E   AssertionError: 单位 1 仅剩 T1-2 可用：T1-1
+E   assert 'T1-1' == 'T1-2'
 E     
-E       2026-06-14 and 1000 == 4000)
-______________ test_concurrent_same_idempotency_key_creates_one _______________
-verifier\tests\test_05_concurrency.py:34: in test_concurrent_same_idempotency_key_creates_one
-    assert statuses.count(201) == 1 and statuses.count(200) == 5, f"同键并发应恰好 1 次 201、5 次 200：{statuses}"
-E   AssertionError: 同键并发应恰好 1 次 201、5 次 200：[201, 201, 201, 201, 201, 201]
-E   assert (6 == 1)
-E    +  where 6 = <built-in method count of list object at 0x000001E65473B8C0>(201)
-E    +    where <built-in method count of list object at 0x000001E65473B8C0> = [201, 201, 201, 201, 201, 201].count
-___________________ test_concurrent_last_unit_single_winner ___________________
-verifier\tests\test_05_concurrency.py:13: in test_concurrent_last_unit_single_winner
-    assert statuses.count(201) == 1, f"8 并发抢最后 1 个单元应恰好 1 个 201：{statuses}"
-E   AssertionError: 8 并发抢最后 1 个单元应恰好 1 个 201：[201, 201, 201, 201, 201, 201, 201, 201]
-E   assert 8 == 1
-E    +  where 8 = <built-in method count of list object at 0x000001E655C76740>(201)
-E    +    where <built-in method count of list object at 0x000001E655C76740> = [201, 201, 201, 201, 201, 201, ...].count
-__________________ test_two_processes_shared_db_no_oversell ___________________
-verifier\tests\test_05_concurrency.py:54: in test_two_processes_shared_db_no_oversell
-    assert statuses.count(201) == 1 and statuses.count(409) == 7, f"双进程抢最后单元应恰好 1 胜：{statuses}"
-E   AssertionError: 双进程抢最后单元应恰好 1 胜：[201, 201, 201, 201, 201, 201, 201, 201]
-E   assert (8 == 1)
-E    +  where 8 = <built-in method count of list object at 0x000001E655C76C80>(201)
-E    +    where <built-in method count of list object at 0x000001E655C76C80> = [201, 201, 201, 201, 201, 201, ...].count
-_____________ test_concurrent_cancel_with_same_version_one_winner _____________
-verifier\tests\test_05_concurrency.py:87: in test_concurrent_cancel_with_same_version_one_winner
-    assert statuses.count(200) == 1, f"同版本并发取消应恰好 1 个 200：{statuses}"
-E   AssertionError: 同版本并发取消应恰好 1 个 200：[200, 200, 200, 200, 200]
-E   assert 5 == 1
-E    +  where 5 = <built-in method count of list object at 0x000001E655D01D00>(200)
-E    +    where <built-in method count of list object at 0x000001E655D01D00> = [200, 200, 200, 200, 200].count
-_____________ test_restart_persists_state_and_idempotency_replay ______________
-verifier\tests\support.py:218: in detail
+E     - T1-2
+E     ?    ^
+E     + T1-1
+E     ?    ^
+______________ test_legacy_fixture_availability_queue_and_stats _______________
+verifier\tests\test_06_migration.py:73: in test_legacy_fixture_availability_queue_and_stats
+    assert available_map(srv.get("/api/tools?start=2026-05-02&end=2026-05-04")) == {1: 1, 2: 1, 3: 0, 7: 2}, "迁移后可借数（[05-02,05-04)）不符"
+E   AssertionError: 迁移后可借数（[05-02,05-04)）不符
+E   assert {1: 3, 2: 3, 3: 3, 4: 3, ...} == {1: 1, 2: 1, 3: 0, 7: 2}
+E     
+E     Differing items:
+E     {1: 3} != {1: 1}
+E     {2: 3} != {2: 1}
+E     {3: 3} != {3: 0}
+E     {7: 3} != {7: 2}
+E     Left contains 4 more items:
+E     {4: 3, 5: 3, 6: 3, 8: 3}
+E     Use -v to get more diff
+_______________ test_fresh_seed_matches_migrated_demo_snapshot ________________
+verifier\tests\support.py:227: in detail
     return res.json["reservation"]
            ^^^^^^^^^^^^^^^^^^^^^^^
 E   KeyError: 'reservation'
 
 During handling of the above exception, another exception occurred:
-verifier\tests\test_05_concurrency.py:113: in test_restart_persists_state_and_idempotency_replay
-    assert detail(srv.get(f"/api/reservations/{a['id']}")) == a, "重启后预订 a 应保持一致"
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-verifier\tests\support.py:220: in detail
+verifier\tests\test_06_migration.py:184: in test_fresh_seed_matches_migrated_demo_snapshot
+    a = detail(fresh.get(f"/api/reservations/{rid}"))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+verifier\tests\support.py:229: in detail
     raise AssertionError(f"响应缺少 reservation：HTTP {res.status} {res.text[:300]}")
 E   AssertionError: 响应缺少 reservation：HTTP 404 {"error":{"code":"NOT_FOUND","message":"missing"}}
+_____________ test_availability_matches_seed_and_half_open_range ______________
+verifier\tests\test_02_catalog_availability.py:38: in test_availability_matches_seed_and_half_open_range
+    assert available_map(srv.get("/api/tools?start=2026-05-02&end=2026-05-04")) == {
+E   AssertionError: [05-02,05-04) 可借数不符（R4 从 05-04 开始，不应阻塞）
+E   assert {1: 3, 2: 3, 3: 3, 4: 3, ...} == {1: 3, 2: 2, 3: 2, 4: 2, ...}
+E     
+E     Omitting 1 identical items, use -vv to show
+E     Differing items:
+E     {2: 3} != {2: 2}
+E     {3: 3} != {3: 2}
+E     {4: 3} != {4: 2}
+E     {5: 3} != {5: 2}...
+E     
+E     ...Full output truncated, use '-vv' to show
+_______ test_adjacent_and_overlapping_reservations_affect_availability ________
+verifier\tests\test_02_catalog_availability.py:166: in test_adjacent_and_overlapping_reservations_affect_availability
+    assert available_map(srv.get("/api/tools?start=2026-06-11&end=2026-06-13"))[8] == 0, "重叠区间应无可用单元"
+E   AssertionError: 重叠区间应无可用单元
+E   assert 3 == 0
+__________________ test_returned_and_cancelled_release_units __________________
+verifier\tests\test_02_catalog_availability.py:98: in test_returned_and_cancelled_release_units
+    assert available_map(srv.get("/api/tools?start=2026-06-10&end=2026-06-12"))[8] == 1
+E   assert 3 == 1
+_____________________ test_availability_validation_errors _____________________
+verifier\tests\test_02_catalog_availability.py:88: in test_availability_validation_errors
+    assert_error(srv.get(f"/api/tools{query}"), 400, "VALIDATION_ERROR", f"非法查询 {query}")
+verifier\tests\support.py:221: in assert_error
+    assert res.status == status, f"{where} 期望 HTTP {status} / {code}，实际 {res.status}：{res.text[:280]}"
+           ^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: 非法查询 ?start=2026-06-10 期望 HTTP 400 / VALIDATION_ERROR，实际 200：{"tools":[{"id":1,"name":"充电式电钻","category":"power","daily_fee_cents":1800,"deposit_cents":12000,"total_units":4,"active":1},{"id":2,"name":"角磨机","category":"power","daily_fee_cents":2200,"deposit_cents":15000,"total_units":2,"active":1},{"id":3,"name":"折叠人字梯","category":"home","
+_________ test_maintenance_units_reduce_availability_and_in_use_guard _________
+verifier\tests\test_02_catalog_availability.py:130: in test_maintenance_units_reduce_availability_and_in_use_guard
+    assert available_map(srv.get("/api/tools?start=2026-07-01&end=2026-07-03"))[7] == 2
+E   assert 3 == 2
+________________ test_catalog_filters_by_keyword_and_category _________________
+verifier\tests\test_02_catalog_availability.py:19: in test_catalog_filters_by_keyword_and_category
+    assert ids("?q=帐篷") == [5], "关键词 帐篷 应命中工具 5"
+E   AssertionError: 关键词 帐篷 应命中工具 5
+E   assert [1, 2, 3, 4, 5, 6, ...] == [5]
+E     
+E     At index 0 diff: 1 != 5
+E     Left contains 7 more items, first extra item: 2
+E     Use -v to get more diff
+____________________ test_create_clock_window_and_max_days ____________________
+verifier\tests\test_03_reservation_rules.py:81: in test_create_clock_window_and_max_days
+    assert_error(srv.post("/api/reservations", make_body(7, start, end)), status, "VALIDATION_ERROR", label)
+verifier\tests\support.py:221: in assert_error
+    assert res.status == status, f"{where} 期望 HTTP {status} / {code}，实际 {res.status}：{res.text[:280]}"
+           ^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: 开始日早于今天 期望 HTTP 400 / VALIDATION_ERROR，实际 201：{"reservation":{"id":100,"tool_id":7,"tool_name":"假工具","tool_category":"home","unit_id":1,"unit_code":"T1-1","borrower_name":"林小满","borrower_phone":"13951769287","start_date":"2026-05-01","end_date":"2026-05-03","status":"reserved","pickup_code":"123456","daily_fee_cents":1000,"d
+_________________ test_idempotency_replay_conflict_and_scope __________________
+verifier\tests\test_03_reservation_rules.py:125: in test_idempotency_replay_conflict_and_scope
+    assert replay.status == 200, f"同键同体重放应 200：{replay.status} {replay.text[:300]}"
+E   AssertionError: 同键同体重放应 200：201 {"reservation":{"id":101,"tool_id":7,"tool_name":"假工具","tool_category":"home","unit_id":1,"unit_code":"T1-1","borrower_name":"幂等甲","borrower_phone":"13996828415","start_date":"2026-06-10","end_date":"2026-06-12","status":"reserved","pickup_code":"123456","daily_fee_cents":1000,"deposit_cents":5000,"
+E   assert 201 == 200
+E    +  where 201 = Res(201, '{"reservation":{"id":101,"tool_id":7,"tool_name":"假工具","tool_category":"home","unit_id":1,"unit_code":"T1-1","borrower_name":"幂等甲","borrower_phone":"13996828415').status
+________________ test_single_unit_no_oversell_and_adjacent_ok _________________
+verifier\tests\test_03_reservation_rules.py:99: in test_single_unit_no_oversell_and_adjacent_ok
+    assert unit == "T8-1", f"单单元工具应使用 T8-1：{unit}"
+E   AssertionError: 单单元工具应使用 T8-1：T1-1
+E   assert 'T1-1' == 'T8-1'
+E     
+E     - T8-1
+E     ?  ^
+E     + T1-1
+E     ?  ^
+________________________ test_create_validation_matrix ________________________
+verifier\tests\test_03_reservation_rules.py:61: in test_create_validation_matrix
+    assert_error(srv.post("/api/reservations", body), 400, "VALIDATION_ERROR", f"非法请求体：{body}")
+verifier\tests\support.py:221: in assert_error
+    assert res.status == status, f"{where} 期望 HTTP {status} / {code}，实际 {res.status}：{res.text[:280]}"
+           ^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: 非法请求体：{'borrower_name': '唐未晞', 'borrower_phone': '13914531959', 'start_date': '2026-06-10', 'end_date': '2026-06-12'} 期望 HTTP 400 / VALIDATION_ERROR，实际 201：{"reservation":{"id":100,"tool_name":"假工具","tool_category":"home","unit_id":1,"unit_code":"T1-1","borrower_name":"唐未晞","borrower_phone":"13914531959","start_date":"2026-06-10","end_date":"2026-06-12","status":"reserved","pickup_code":"123456","daily_fee_cents":1000,"deposit_cents
+_______________ test_create_reservation_snapshot_and_fee_fields _______________
+verifier\tests\test_03_reservation_rules.py:14: in test_create_reservation_snapshot_and_fee_fields
+    assert r["tool_id"] == 7 and r["tool_name"] == "手推搬运车", f"工具字段不符：{r}"
+E   AssertionError: 工具字段不符：{'id': 100, 'tool_id': 7, 'tool_name': '假工具', 'tool_category': 'home', 'unit_id': 1, 'unit_code': 'T1-1', 'borrower_name': '林小满', 'borrower_phone': '13979295751', 'start_date': '2026-06-10', 'end_date': '2026-06-13', 'status': 'reserved', 'pickup_code': '123456', 'daily_fee_cents': 1000, 'deposit_cents': 5000, 'rent_fee_cents': 1000, 'late_fee_cents': 0, 'damage_fee_cents': 0, 'refund_cents': 0, 'balance_due_cents': 0, 'version': 1, 'created_at': '2026-12-22T07:39:55.802Z', 'updated_at': '2026-12-22T07:39:55.802Z', 'picked_up_on': None, 'returned_on': None}
+E   assert (7 == 7 and '假工具' == '手推搬运车'
+E     
+E     - 手推搬运车
+E     + 假工具)
+________________ test_v1_compat_rental_bridges_v2_reservation _________________
+verifier\tests\test_03_reservation_rules.py:217: in test_v1_compat_rental_bridges_v2_reservation
+    assert v2.status == 200 and len(v2.json["reservations"]) == 1
+E   assert (200 == 200 and 0 == 1)
+E    +  where 200 = Res(200, '{"reservations":[],"next_cursor":null,"has_more":false}').status
+E    +  and   0 = len([])
+____________ test_list_reservations_cursor_pagination_and_filters _____________
+verifier\tests\test_03_reservation_rules.py:173: in test_list_reservations_cursor_pagination_and_filters
+    assert len(p1["reservations"]) == 10 and p1["has_more"] is True, f"第一页应 10 条且 has_more：{len(p1['reservations'])}/{p1['has_more']}"
+E   AssertionError: 第一页应 10 条且 has_more：12/False
+E   assert (12 == 10)
+E    +  where 12 = len([{'id': 111, 'tool_id': 8, 'tool_name': '假工具', 'tool_category': 'home', ...}, {'id': 110, 'tool_id': 8, 'tool_name': '...'假工具', 'tool_category': 'home', ...}, {'id': 106, 'tool_id': 8, 'tool_name': '假工具', 'tool_category': 'home', ...}, ...])
 =========================== short test summary info ===========================
-FAILED verifier/tests/test_03_reservation_rules.py::test_single_unit_no_oversell_and_adjacent_ok
-FAILED verifier/tests/test_03_reservation_rules.py::test_create_clock_window_and_max_days
-FAILED verifier/tests/test_03_reservation_rules.py::test_idempotency_replay_conflict_and_scope
-FAILED verifier/tests/test_03_reservation_rules.py::test_create_validation_matrix
-FAILED verifier/tests/test_03_reservation_rules.py::test_create_reservation_snapshot_and_fee_fields
-FAILED verifier/tests/test_03_reservation_rules.py::test_list_reservations_cursor_pagination_and_filters
-FAILED verifier/tests/test_03_reservation_rules.py::test_v1_compat_rental_bridges_v2_reservation
-FAILED verifier/tests/test_07_mobile_resident_ui.py::test_mobile_borrow_layout_nav_and_no_overflow
-FAILED verifier/tests/test_07_mobile_resident_ui.py::test_mobile_mine_empty_conflict_error_and_load_more
-FAILED verifier/tests/test_07_mobile_resident_ui.py::test_mobile_search_filter_url_state_and_reload
-FAILED verifier/tests/test_07_mobile_resident_ui.py::test_mobile_reserve_bottom_sheet_and_reservation_flow
-FAILED verifier/tests/test_07_mobile_resident_ui.py::test_mobile_mine_extend_cancel_flow
-FAILED verifier/tests/test_07_mobile_resident_ui.py::test_mobile_ssr_without_javascript_for_resident_pages
-FAILED verifier/tests/test_06_migration.py::test_fresh_seed_matches_migrated_demo_snapshot
-FAILED verifier/tests/test_06_migration.py::test_operations_on_migrated_rows_and_new_ids
-FAILED verifier/tests/test_06_migration.py::test_legacy_fixture_migration_preserves_tools_rentals_and_fields
-FAILED verifier/tests/test_06_migration.py::test_legacy_fixture_availability_queue_and_stats
+FAILED verifier/tests/test_08_staff_cross_device_ui.py::test_touch_targets_and_overflow_on_all_pages_mobile
+FAILED verifier/tests/test_08_staff_cross_device_ui.py::test_staff_inventory_maintenance_and_manual_rental_form
+FAILED verifier/tests/test_08_staff_cross_device_ui.py::test_cross_device_resident_staff_resident_flow
+FAILED verifier/tests/test_08_staff_cross_device_ui.py::test_desktop_borrow_grid_top_nav_and_centered_sheet
+FAILED verifier/tests/test_08_staff_cross_device_ui.py::test_url_deep_link_back_forward_and_reload
+FAILED verifier/tests/test_08_staff_cross_device_ui.py::test_staff_queue_settlement_and_ops_stats
+FAILED verifier/tests/test_08_staff_cross_device_ui.py::test_tablet_borrow_grid_and_reserve_sheet
 FAILED verifier/tests/test_01_v1_regression.py::test_v1_validation_and_error_envelope
 FAILED verifier/tests/test_01_v1_regression.py::test_v1_existing_tests_are_kept_and_green
-FAILED verifier/tests/test_02_catalog_availability.py::test_catalog_filters_by_keyword_and_category
-FAILED verifier/tests/test_02_catalog_availability.py::test_availability_validation_errors
+FAILED verifier/tests/test_04_lifecycle_fees.py::test_state_precedence_and_not_found
+FAILED verifier/tests/test_04_lifecycle_fees.py::test_extend_rules_fees_conflict_and_stale
+FAILED verifier/tests/test_04_lifecycle_fees.py::test_return_damaged_fee_and_balance_due
+FAILED verifier/tests/test_04_lifecycle_fees.py::test_cancel_rules_release_and_invalid_states
+FAILED verifier/tests/test_04_lifecycle_fees.py::test_pickup_requires_code_version_and_window
+FAILED verifier/tests/test_04_lifecycle_fees.py::test_return_good_on_time_settlement
+FAILED verifier/tests/test_04_lifecycle_fees.py::test_return_late_fee_settlement_and_queue_overdue
+FAILED verifier/tests/test_05_concurrency.py::test_concurrent_same_idempotency_key_creates_one
+FAILED verifier/tests/test_05_concurrency.py::test_concurrent_cancel_with_same_version_one_winner
+FAILED verifier/tests/test_05_concurrency.py::test_two_processes_shared_db_no_oversell
+FAILED verifier/tests/test_05_concurrency.py::test_concurrent_last_unit_single_winner
+FAILED verifier/tests/test_05_concurrency.py::test_restart_persists_state_and_idempotency_replay
+FAILED verifier/tests/test_07_mobile_resident_ui.py::test_mobile_reserve_bottom_sheet_and_reservation_flow
+FAILED verifier/tests/test_07_mobile_resident_ui.py::test_mobile_mine_empty_conflict_error_and_load_more
+FAILED verifier/tests/test_07_mobile_resident_ui.py::test_mobile_ssr_without_javascript_for_resident_pages
+FAILED verifier/tests/test_07_mobile_resident_ui.py::test_mobile_search_filter_url_state_and_reload
+FAILED verifier/tests/test_07_mobile_resident_ui.py::test_mobile_mine_extend_cancel_flow
+FAILED verifier/tests/test_07_mobile_resident_ui.py::test_mobile_borrow_layout_nav_and_no_overflow
+FAILED verifier/tests/test_09_a11y_perf_security.py::test_ssr_html_contains_required_content_without_js
+FAILED verifier/tests/test_09_a11y_perf_security.py::test_pickup_code_not_leaked_on_staff_surfaces
+FAILED verifier/tests/test_09_a11y_perf_security.py::test_zero_external_requests_and_no_console_errors
+FAILED verifier/tests/test_09_a11y_perf_security.py::test_dialog_focus_trap_escape_and_reduced_motion
+FAILED verifier/tests/test_09_a11y_perf_security.py::test_interaction_latency_budgets
+FAILED verifier/tests/test_09_a11y_perf_security.py::test_cumulative_layout_shift_budget
+FAILED verifier/tests/test_06_migration.py::test_legacy_fixture_migration_preserves_tools_rentals_and_fields
+FAILED verifier/tests/test_06_migration.py::test_operations_on_migrated_rows_and_new_ids
+FAILED verifier/tests/test_06_migration.py::test_legacy_fixture_availability_queue_and_stats
+FAILED verifier/tests/test_06_migration.py::test_fresh_seed_matches_migrated_demo_snapshot
+FAILED verifier/tests/test_02_catalog_availability.py::test_availability_matches_seed_and_half_open_range
 FAILED verifier/tests/test_02_catalog_availability.py::test_adjacent_and_overlapping_reservations_affect_availability
 FAILED verifier/tests/test_02_catalog_availability.py::test_returned_and_cancelled_release_units
+FAILED verifier/tests/test_02_catalog_availability.py::test_availability_validation_errors
 FAILED verifier/tests/test_02_catalog_availability.py::test_maintenance_units_reduce_availability_and_in_use_guard
-FAILED verifier/tests/test_02_catalog_availability.py::test_availability_matches_seed_and_half_open_range
-FAILED verifier/tests/test_09_a11y_perf_security.py::test_zero_external_requests_and_no_console_errors
-FAILED verifier/tests/test_09_a11y_perf_security.py::test_pickup_code_not_leaked_on_staff_surfaces
-FAILED verifier/tests/test_09_a11y_perf_security.py::test_ssr_html_contains_required_content_without_js
-FAILED verifier/tests/test_09_a11y_perf_security.py::test_interaction_latency_budgets
-FAILED verifier/tests/test_09_a11y_perf_security.py::test_dialog_focus_trap_escape_and_reduced_motion
-FAILED verifier/tests/test_09_a11y_perf_security.py::test_cumulative_layout_shift_budget
-FAILED verifier/tests/test_08_staff_cross_device_ui.py::test_tablet_borrow_grid_and_reserve_sheet
-FAILED verifier/tests/test_08_staff_cross_device_ui.py::test_staff_inventory_maintenance_and_manual_rental_form
-FAILED verifier/tests/test_08_staff_cross_device_ui.py::test_staff_queue_settlement_and_ops_stats
-FAILED verifier/tests/test_08_staff_cross_device_ui.py::test_cross_device_resident_staff_resident_flow
-FAILED verifier/tests/test_08_staff_cross_device_ui.py::test_touch_targets_and_overflow_on_all_pages_mobile
-FAILED verifier/tests/test_08_staff_cross_device_ui.py::test_url_deep_link_back_forward_and_reload
-FAILED verifier/tests/test_08_staff_cross_device_ui.py::test_desktop_borrow_grid_top_nav_and_centered_sheet
-FAILED verifier/tests/test_04_lifecycle_fees.py::test_pickup_requires_code_version_and_window
-FAILED verifier/tests/test_04_lifecycle_fees.py::test_return_damaged_fee_and_balance_due
-FAILED verifier/tests/test_04_lifecycle_fees.py::test_return_late_fee_settlement_and_queue_overdue
-FAILED verifier/tests/test_04_lifecycle_fees.py::test_return_good_on_time_settlement
-FAILED verifier/tests/test_04_lifecycle_fees.py::test_state_precedence_and_not_found
-FAILED verifier/tests/test_04_lifecycle_fees.py::test_cancel_rules_release_and_invalid_states
-FAILED verifier/tests/test_04_lifecycle_fees.py::test_extend_rules_fees_conflict_and_stale
-FAILED verifier/tests/test_05_concurrency.py::test_concurrent_same_idempotency_key_creates_one
-FAILED verifier/tests/test_05_concurrency.py::test_concurrent_last_unit_single_winner
-FAILED verifier/tests/test_05_concurrency.py::test_two_processes_shared_db_no_oversell
-FAILED verifier/tests/test_05_concurrency.py::test_concurrent_cancel_with_same_version_one_winner
-FAILED verifier/tests/test_05_concurrency.py::test_restart_persists_state_and_idempotency_replay
-50 failed, 5 passed in 146.32s (0:02:26)
+FAILED verifier/tests/test_02_catalog_availability.py::test_catalog_filters_by_keyword_and_category
+FAILED verifier/tests/test_03_reservation_rules.py::test_create_clock_window_and_max_days
+FAILED verifier/tests/test_03_reservation_rules.py::test_idempotency_replay_conflict_and_scope
+FAILED verifier/tests/test_03_reservation_rules.py::test_single_unit_no_oversell_and_adjacent_ok
+FAILED verifier/tests/test_03_reservation_rules.py::test_create_validation_matrix
+FAILED verifier/tests/test_03_reservation_rules.py::test_create_reservation_snapshot_and_fee_fields
+FAILED verifier/tests/test_03_reservation_rules.py::test_v1_compat_rental_bridges_v2_reservation
+FAILED verifier/tests/test_03_reservation_rules.py::test_list_reservations_cursor_pagination_and_filters
+50 failed, 5 passed in 141.09s (0:02:21)

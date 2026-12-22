@@ -6,6 +6,7 @@ data/*.db
 data/*.db-*
 !verifier/fixtures/*.db
 *.log
+.verifier.lock
 __pycache__/
 .pytest_cache/
 *.pyc

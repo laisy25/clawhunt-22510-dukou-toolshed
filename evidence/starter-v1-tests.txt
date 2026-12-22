@@ -1,0 +1,23 @@
+$ cd task/workspace && npm test
+(rc=0, 1.1s)
+
+
+> dukou-toolshed-v1@1.0.0 test
+> node --test tests/v1.test.mjs
+
+✔ v1-01 工具目录：8 件工具、字段与种子一致、按 id 升序 (230.9489ms)
+✔ v1-02 演示租借快照：6 条、按 id 倒序、可 status 过滤 (8.4036ms)
+✔ v1-03 首页服务端渲染：台账、手工登记表单与租借记录都在 HTML 中 (15.764ms)
+✔ v1-04 柜台手工登记：201 返回 out 记录并出现在列表与首页 (15.0349ms)
+✔ v1-05 手工登记校验：缺手机号/手机号格式/日期倒置/未知工具/坏 status 均拒绝 (19.1873ms)
+✔ v1-06 归还流转：out → returned，重复归还 409、未知记录 404 (12.3261ms)
+✔ v1-07 错误信封：非 JSON 请求体 → 400 VALIDATION_ERROR (2.7919ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 458.1142
+

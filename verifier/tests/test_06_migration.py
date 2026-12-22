@@ -171,13 +171,31 @@ def test_fresh_seed_matches_migrated_demo_snapshot(make_server):
         assert a.status == 200 and b.status == 200, f"{label} 请求失败：{a.status}/{b.status}"
         assert a.json == b.json, f"全新种子与 v1 演示库迁移结果不一致（{label}）：\n fresh={a.text[:400]}\n migrated={b.text[:400]}"
 
+    # 独立黄金期望（防止 fresh 与 migrated 同源造假的自指比较）：来自 TASK §1.3 种子 + 分配/计费规则
+    golden = {
+        1: {"tool_id": 1, "unit_code": "T1-1", "status": "picked_up", "rent_fee_cents": 5400, "deposit_cents": 12000, "refund_cents": 0, "picked_up_on": "2026-05-01", "returned_on": None, "created_at": "2026-04-30T01:00:00.000Z"},
+        2: {"tool_id": 3, "unit_code": "T3-1", "status": "picked_up", "rent_fee_cents": 4500, "deposit_cents": 8000, "refund_cents": 0, "picked_up_on": "2026-05-02", "returned_on": None, "created_at": "2026-04-30T02:00:00.000Z"},
+        3: {"tool_id": 5, "unit_code": "T5-1", "status": "picked_up", "rent_fee_cents": 7500, "deposit_cents": 20000, "refund_cents": 0, "picked_up_on": "2026-05-03", "returned_on": None, "created_at": "2026-04-30T03:00:00.000Z"},
+        4: {"tool_id": 2, "unit_code": "T2-1", "status": "picked_up", "rent_fee_cents": 6600, "deposit_cents": 15000, "refund_cents": 0, "picked_up_on": "2026-05-04", "returned_on": None, "created_at": "2026-04-30T04:00:00.000Z"},
+        5: {"tool_id": 1, "unit_code": "T1-1", "status": "returned", "rent_fee_cents": 3600, "deposit_cents": 12000, "refund_cents": 12000, "picked_up_on": "2026-04-20", "returned_on": "2026-04-22", "created_at": "2026-04-19T02:00:00.000Z"},
+        6: {"tool_id": 4, "unit_code": "T4-1", "status": "returned", "rent_fee_cents": 3600, "deposit_cents": 10000, "refund_cents": 10000, "picked_up_on": "2026-04-25", "returned_on": "2026-04-28", "created_at": "2026-04-24T02:00:00.000Z"},
+    }
     for rid in range(1, 7):
         a = detail(fresh.get(f"/api/reservations/{rid}"))
         b = detail(migrated.get(f"/api/reservations/{rid}"))
         assert a == b, f"演示预订 #{rid} 在种子与迁移间不一致：\n fresh={a}\n migrated={b}"
+        for field, want in golden[rid].items():
+            assert a[field] == want, f"演示预订 #{rid} 的 {field} 与黄金期望不符：fresh={a[field]!r} want={want!r}"
+            assert b[field] == want, f"演示预订 #{rid} 的 {field} 与黄金期望不符：migrated={b[field]!r} want={want!r}"
+    seed_tools = [(t["id"], t["name"], t["daily_fee_cents"], t["deposit_cents"], t["total_units"]) for t in fresh.get("/api/tools").json["tools"]]
+    assert seed_tools == [
+        (1, "充电式电钻", 1800, 12000, 4), (2, "角磨机", 2200, 15000, 2), (3, "折叠人字梯", 1500, 8000, 3), (4, "家用缝纫机", 1200, 10000, 2),
+        (5, "双人露营帐篷", 2500, 20000, 3), (6, "户外移动电源", 2000, 16000, 2), (7, "手推搬运车", 1000, 5000, 2), (8, "高压清洗机", 2800, 18000, 1),
+    ], f"全新种子工具目录应与 TASK §1.3 一致：{seed_tools}"
 
     # 两边新建同 body：id/单元/费用一致（取件码随机，不比较）
-    same_body = make_body(7, "2026-06-10", "2026-06-12", phone="13900007777", name="对比甲")
+    same_phone = next_phone()
+    same_body = make_body(7, "2026-06-10", "2026-06-12", phone=same_phone, name="对比甲")
     r1 = detail(fresh.post("/api/reservations", same_body))
     r2 = detail(migrated.post("/api/reservations", same_body))
     for key in ("id", "tool_id", "unit_id", "unit_code", "status", "rent_fee_cents", "deposit_cents", "version", "start_date", "end_date"):

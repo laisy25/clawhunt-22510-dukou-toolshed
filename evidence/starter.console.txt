@@ -1,9 +1,9 @@
-[build] target=C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-22510\task\workspace rebuild=True
+[build] target=C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-22510\task\workspace rebuild=True lock_wait=0.0s
 [build] build_ran=True build_ok=True
-[pytest] -m pytest C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-22510\verifier\tests -q -p no:cacheprovider --no-header --tb=short --junitxml C:\Users\36315\AppData\Local\Temp\verifier-22510-qoxmpm_k\junit.xml
+[pytest] -m pytest C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-22510\verifier\tests -q -p no:cacheprovider --no-header --tb=short --junitxml C:\Users\36315\AppData\Local\Temp\verifier-22510-2yxmu1kk\junit.xml
 
-=== 初始 workspace（v1，仅桌面端） ===
-passed 6/55 (collected 55) | pytest_rc=1 | score=10.9 | 179.5s
+=== starter · 初始 workspace（v1，仅桌面端） ===
+passed 6/55 (collected 55) | pytest_rc=1 | score=10.9 | 177.9s
   PASS G1 6/6  v1 回归与既有测试保留
   FAIL G2 0/6  目录、筛选与可借查询
   FAIL G3 0/7  预订规则、幂等与分页

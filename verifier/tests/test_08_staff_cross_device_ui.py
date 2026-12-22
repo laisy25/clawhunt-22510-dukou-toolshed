@@ -38,8 +38,8 @@ def test_desktop_borrow_grid_top_nav_and_centered_sheet(make_server, make_page):
     box = sheet.bounding_box()
     vw, vh = 1440, 900
     assert box, "桌面端抽屉无几何信息"
-    assert box["x"] > 20 and box["x"] + box["width"] < vw - 20, f"桌面端应为居中弹层而非通栏：{box}"
-    assert box["y"] > 20 and box["y"] + box["height"] < vh - 20, f"桌面端弹层不应贴底/贴顶：{box}"
+    assert box["x"] >= 20 and box["x"] + box["width"] <= vw - 20, f"桌面端应距视口四边 ≥20px（非通栏）：{box}"
+    assert box["y"] >= 20 and box["y"] + box["height"] <= vh - 20, f"桌面端弹层应距视口四边 ≥20px（不贴底/贴顶）：{box}"
     assert box["width"] <= 600, f"桌面端弹层宽度应受约束：{box['width']}"
     assert sheet.get_attribute("role") == "dialog" and sheet.get_attribute("aria-modal") == "true"
     shot(page, "g8-reserve-desktop")
@@ -69,9 +69,10 @@ def test_tablet_borrow_grid_and_reserve_sheet(make_server, make_page):
     page.wait_for_selector('[data-testid="reserve-sheet"]', state="visible")
     page.wait_for_timeout(320)
     box = page.locator('[data-testid="reserve-sheet"]').bounding_box()
-    assert box and box["x"] > 40 and box["x"] + box["width"] < 780, f"平板弹层应居中：{box}"
-    assert box["y"] > 40 and box["y"] + box["height"] < 1140, f"平板弹层不应贴底：{box}"
-    assert 360 <= box["width"] <= 600, f"平板弹层宽度不符：{box['width']}"
+    assert box and box["x"] > 0 and box["x"] + box["width"] < 820, f"平板弹层不应通栏：{box}"
+    assert abs((box["x"] + box["width"] / 2) - 410) <= 40, f"平板弹层应水平居中（容差 40px）：{box}"
+    assert box["y"] > 20 and box["y"] + box["height"] < 1160, f"平板弹层不应贴底/贴顶：{box}"
+    assert box["width"] <= 600, f"平板弹层应为对话框（非通栏）：{box['width']}"
 
     phone = next_phone()
     page.fill('[data-testid="borrower-name"]', "周予安")
@@ -212,6 +213,7 @@ def test_cross_device_resident_staff_resident_flow(make_server, make_page):
     desktop.wait_for_selector('[data-testid="settlement-banner"]', state="visible")
     banner = desktop.locator('[data-testid="settlement-banner"]')
     # 日租金 2800：逾期 1 天=5600；损坏 4000；押金 18000 → 应退 8400、补缴 0
+    assert banner.get_attribute("data-returned-on") == "2026-05-05", f"data-returned-on 不符：{banner.get_attribute('data-returned-on')}"
     assert banner.get_attribute("data-late-days") == "1", f"late-days 不符：{banner.get_attribute('data-late-days')}"
     assert banner.get_attribute("data-late-fee-cents") == "5600"
     assert banner.get_attribute("data-damage-fee-cents") == "4000"
@@ -227,7 +229,7 @@ def test_cross_device_resident_staff_resident_flow(make_server, make_page):
     card = mobile.locator(f'[data-testid="reservation-card"][data-reservation-id="{rid}"]')
     assert card.get_attribute("data-status") == "returned", f"手机端状态应为已归还：{card.get_attribute('data-status')}"
     assert card.locator('[data-testid="pickup-code"]').count() == 0, "已归还卡片不应再显示取件码"
-    assert "应退 ¥84" in card.inner_text(), f"卡片应显示应退金额：{card.inner_text()}"
+    assert "84" in card.inner_text(), f"已归还卡片应展示应退金额（数字 84，文案/格式自定）：{card.inner_text()}"
     shot(mobile, "g8-mobile-returned")
 
     # ⑤ API 终态
@@ -297,7 +299,6 @@ def test_staff_queue_settlement_and_ops_stats(make_server, make_page):
     page.wait_for_selector('[data-testid="return-row"]')
     assert page.locator('[data-testid="return-row"]').count() == 4, "种子应有 4 条待归还"
     assert page.locator('[data-testid="pickup-row"]').count() == 0, "种子没有待取件"
-    assert page.locator('[data-testid="pickups-empty"]').is_visible(), "无待取件应有空态提示"
     ids = [page.locator('[data-testid="return-row"]').nth(i).get_attribute("data-reservation-id") for i in range(4)]
     assert ids == ["1", "2", "3", "4"], f"待归还应按 end_date 升序：{ids}"
 

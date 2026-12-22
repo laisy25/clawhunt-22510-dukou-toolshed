@@ -1,0 +1,27 @@
+渡口工具站 v2 · 交付自检（evidence/delivery-check.txt）
+==================================================================
+[PASS] 交付文件齐全（47 个关键文件） —— 47 个齐备
+[PASS] TASK.md 七节齐全 —— §1–§7 齐备
+[PASS] TASK 覆盖全部接口 —— 11 个端点
+[PASS] TASK 声明全部 data-testid 契约 —— 48 个
+[PASS] authoritative v1 tests == task/workspace/tests —— canonical_v1 与 workspace 逐字节一致
+[PASS] 夹具：legacy（独立存量）/demo（演示快照） —— legacy=4工具/7租借 ids=[11, 12, 13, 14, 15, 16, 17]；demo=8工具/6租借 ids=[1, 2, 3, 4, 5, 6]
+[PASS] verifier 55 项 == EXPECTED_TESTS —— 实际 55 项 / EXPECTED_TESTS=55
+[PASS] 6 个候选的 evidence/*.json 齐全 —— reference/alternate/starter/partial/hack/empty
+[PASS] 参考解/替代实现 55/55 通过 —— reference 55/55；alternate 55/55
+[PASS] 负例与 v1 初始均不通过（不完整/规避被拦） —— starter 6/55 resolved=False；partial 40/55 resolved=False；hack 5/55 resolved=False；empty 0/55 resolved=False
+[PASS] 空提交 0/55 —— empty passed=0
+[PASS] 9 组结构完整 —— ['G1:6', 'G2:6', 'G3:7', 'G4:7', 'G5:5', 'G6:5', 'G7:6', 'G8:7', 'G9:6']
+[PASS] 证据含运行时刻/退出码/pytest 末行 —— at/pytest_rc/pytest_tail 齐备
+[PASS] 参考解自检 22 passed（7 v1 + 15 v2）
+[PASS] v1 初始 workspace 既有 7 项通过
+[PASS] evidence/tests.txt 汇总自检/既有回归/交付验收 —— 2377 字符
+[PASS] matrix.md 与 6 份 JSON 数字一致
+[PASS] 数据合规：无真实/非合成手机号（仅合成号段） —— 扫描 94 文件，0 越界
+[PASS] 交付文档无空洞占位词 —— 无
+[PASS] 实现无关：参考解/替代实现 schema 与弹层机制不同 —— reservations/tool_units vs orders/copies；自绘 Sheet vs 原生 dialog
+[PASS] 替代实现为独立 SvelteKit 项目
+[PASS] evidence/SHA256SUMS.txt 可校验 —— 校验 66 项全部一致
+[PASS] README 载明参考解/替代实现 55/55 与矩阵 —— README 含 55/55、matrix、独立复核
+
+总计：23 项，通过 23，失败 0

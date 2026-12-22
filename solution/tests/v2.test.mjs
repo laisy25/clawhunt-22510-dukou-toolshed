@@ -73,7 +73,7 @@ test('v2-01 目录筛选与半开区间可借', async () => {
 
 test('v2-02 创建预订：快照/费用/取件码/单元', async () => {
   await fresh(async (srv) => {
-    const res = await api(srv, 'POST', '/api/reservations', makeBody(7, '2026-06-10', '2026-06-13', '13911110001', '林小满'));
+    const res = await api(srv, 'POST', '/api/reservations', makeBody(7, '2026-06-10', '2026-06-13', '13900003001', '林小满'));
     ok(res, 201, 'create');
     const r = view(res);
     assert.equal(r.status, 'reserved');
@@ -92,7 +92,7 @@ test('v2-02 创建预订：快照/费用/取件码/单元', async () => {
 
 test('v2-03 创建校验与错误信封', async () => {
   await fresh(async (srv) => {
-    const body = makeBody(7, '2026-06-10', '2026-06-12', '13911110002');
+    const body = makeBody(7, '2026-06-10', '2026-06-12', '13900003002');
     const bad = [
       { ...body, tool_id: '7' },
       { ...body, tool_id: 0 },
@@ -107,14 +107,14 @@ test('v2-03 创建校验与错误信封', async () => {
     ];
     for (const b of bad) err(await api(srv, 'POST', '/api/reservations', b), 400, 'VALIDATION_ERROR', JSON.stringify(b));
     err(await api(srv, 'POST', '/api/reservations', { ...body, tool_id: 999 }), 404, 'NOT_FOUND', '未知工具');
-    const list = await api(srv, 'GET', '/api/reservations?phone=13911110002');
+    const list = await api(srv, 'GET', '/api/reservations?phone=13900003002');
     assert.equal(list.json.reservations.length, 0, '校验失败不得落库');
   });
 });
 
 test('v2-04 幂等键：重放/冲突/不同键/非法键', async () => {
   await fresh(async (srv) => {
-    const body = makeBody(7, '2026-06-20', '2026-06-22', '13911110003', '幂等甲');
+    const body = makeBody(7, '2026-06-20', '2026-06-22', '13900003003', '幂等甲');
     const h = { 'Idempotency-Key': 'self-k-1' };
     const first = await api(srv, 'POST', '/api/reservations', body, h);
     ok(first, 201, 'first');
@@ -126,7 +126,7 @@ test('v2-04 幂等键：重放/冲突/不同键/非法键', async () => {
     const other = await api(srv, 'POST', '/api/reservations', { ...body, start_date: '2026-06-24', end_date: '2026-06-26' }, { 'Idempotency-Key': 'self-k-2' });
     ok(other, 201, '不同键');
     assert.notEqual(view(other).id, id);
-    const list = await api(srv, 'GET', '/api/reservations?phone=13911110003');
+    const list = await api(srv, 'GET', '/api/reservations?phone=13900003003');
     assert.equal(list.json.reservations.length, 2);
     err(await api(srv, 'POST', '/api/reservations', makeBody(7, '2026-06-27', '2026-06-28'), { 'Idempotency-Key': 'bad key' }), 400, 'VALIDATION_ERROR', '非法幂等键');
   });
@@ -134,7 +134,7 @@ test('v2-04 幂等键：重放/冲突/不同键/非法键', async () => {
 
 test('v2-05 续期：费用累加/上限/冲突/过期版本', async () => {
   await fresh(async (srv) => {
-    const a = view(await api(srv, 'POST', '/api/reservations', makeBody(7, '2026-06-10', '2026-06-12', '13911110004')));
+    const a = view(await api(srv, 'POST', '/api/reservations', makeBody(7, '2026-06-10', '2026-06-12', '13900003004')));
     const ext1 = await api(srv, 'POST', `/api/reservations/${a.id}/extend`, { new_end_date: '2026-06-14', expected_version: 1 });
     ok(ext1, 200, 'extend1');
     assert.equal(view(ext1).rent_fee_cents, 4000);
@@ -145,8 +145,8 @@ test('v2-05 续期：费用累加/上限/冲突/过期版本', async () => {
     err(await api(srv, 'POST', `/api/reservations/${a.id}/extend`, { new_end_date: '2026-06-25', expected_version: 3 }), 400, 'VALIDATION_ERROR', '>14 天');
     err(await api(srv, 'POST', `/api/reservations/${a.id}/extend`, { new_end_date: '2026-06-24', expected_version: 1 }), 409, 'STALE_VERSION', '过期版本');
 
-    const b = view(await api(srv, 'POST', '/api/reservations', makeBody(7, '2026-06-28', '2026-06-30', '13911110005')));
-    const c = view(await api(srv, 'POST', '/api/reservations', makeBody(7, '2026-06-30', '2026-07-01', '13911110006')));
+    const b = view(await api(srv, 'POST', '/api/reservations', makeBody(7, '2026-06-28', '2026-06-30', '13900003005')));
+    const c = view(await api(srv, 'POST', '/api/reservations', makeBody(7, '2026-06-30', '2026-07-01', '13900003006')));
     assert.equal(b.unit_code, c.unit_code, '相邻窗口复用同一单元');
     err(await api(srv, 'POST', `/api/reservations/${b.id}/extend`, { new_end_date: '2026-07-01', expected_version: 1 }), 409, 'NO_UNIT_AVAILABLE', '续期撞后续预订');
     const bAfter = view(await api(srv, 'GET', `/api/reservations/${b.id}`));
@@ -157,7 +157,7 @@ test('v2-05 续期：费用累加/上限/冲突/过期版本', async () => {
 
 test('v2-06 取件：错码/版本/窗口/成功/重复', async () => {
   await fresh(async (srv) => {
-    const r = view(await api(srv, 'POST', '/api/reservations', makeBody(7, '2026-05-02', '2026-05-04', '13911110007')));
+    const r = view(await api(srv, 'POST', '/api/reservations', makeBody(7, '2026-05-02', '2026-05-04', '13900003007')));
     err(await api(srv, 'POST', `/api/reservations/${r.id}/pickup`, { pickup_code: '000000', expected_version: 1 }), 403, 'INVALID_PICKUP_CODE', '错码');
     err(await api(srv, 'POST', `/api/reservations/${r.id}/pickup`, { pickup_code: r.pickup_code, expected_version: 9 }), 409, 'STALE_VERSION', '过期版本');
     const picked = await api(srv, 'POST', `/api/reservations/${r.id}/pickup`, { pickup_code: r.pickup_code, expected_version: 1 });
@@ -171,7 +171,7 @@ test('v2-06 取件：错码/版本/窗口/成功/重复', async () => {
 
 test('v2-07 归还：按期完好/损坏超押金/输入校验', async () => {
   await fresh(async (srv) => {
-    const a = view(await api(srv, 'POST', '/api/reservations', makeBody(3, '2026-05-02', '2026-05-04', '13911110008')));
+    const a = view(await api(srv, 'POST', '/api/reservations', makeBody(3, '2026-05-02', '2026-05-04', '13900003008')));
     ok(await api(srv, 'POST', `/api/reservations/${a.id}/pickup`, { pickup_code: a.pickup_code, expected_version: 1 }), 200, 'pickup a');
     const good = await api(srv, 'POST', `/api/reservations/${a.id}/return`, { condition: 'good', expected_version: 2 });
     ok(good, 200, 'return good');
@@ -185,7 +185,7 @@ test('v2-07 归还：按期完好/损坏超押金/输入校验', async () => {
       balance_due_cents: 0
     });
 
-    const b = view(await api(srv, 'POST', '/api/reservations', makeBody(3, '2026-05-02', '2026-05-04', '13911110009')));
+    const b = view(await api(srv, 'POST', '/api/reservations', makeBody(3, '2026-05-02', '2026-05-04', '13900003009')));
     ok(await api(srv, 'POST', `/api/reservations/${b.id}/pickup`, { pickup_code: b.pickup_code, expected_version: 1 }), 200, 'pickup b');
     err(await api(srv, 'POST', `/api/reservations/${b.id}/return`, { condition: 'damaged', expected_version: 2 }), 400, 'VALIDATION_ERROR', '损坏缺费用');
     err(await api(srv, 'POST', `/api/reservations/${b.id}/return`, { condition: 'damaged', damage_fee_cents: 50, expected_version: 2 }), 400, 'VALIDATION_ERROR', '损坏费过低');
@@ -199,7 +199,7 @@ test('v2-07 归还：按期完好/损坏超押金/输入校验', async () => {
 
 test('v2-08 取消与释放/取件后不可取消', async () => {
   await fresh(async (srv) => {
-    const r = view(await api(srv, 'POST', '/api/reservations', makeBody(8, '2026-06-10', '2026-06-12', '13911110010')));
+    const r = view(await api(srv, 'POST', '/api/reservations', makeBody(8, '2026-06-10', '2026-06-12', '13900003010')));
     err(await api(srv, 'POST', `/api/reservations/${r.id}/cancel`, { expected_version: 9 }), 409, 'STALE_VERSION', '过期版本取消');
     const c = await api(srv, 'POST', `/api/reservations/${r.id}/cancel`, { expected_version: 1 });
     ok(c, 200, 'cancel');
@@ -208,7 +208,7 @@ test('v2-08 取消与释放/取件后不可取消', async () => {
     assert.equal(av.json.tools.find((t) => t.id === 8).available_units, 1, '取消应释放单元');
     err(await api(srv, 'POST', `/api/reservations/${r.id}/cancel`, { expected_version: 2 }), 409, 'INVALID_STATE', '重复取消');
 
-    const p = view(await api(srv, 'POST', '/api/reservations', makeBody(7, '2026-05-02', '2026-05-04', '13911110011')));
+    const p = view(await api(srv, 'POST', '/api/reservations', makeBody(7, '2026-05-02', '2026-05-04', '13900003011')));
     ok(await api(srv, 'POST', `/api/reservations/${p.id}/pickup`, { pickup_code: p.pickup_code, expected_version: 1 }), 200, 'pickup');
     err(await api(srv, 'POST', `/api/reservations/${p.id}/cancel`, { expected_version: 2 }), 409, 'INVALID_STATE', '取件后取消');
   });
@@ -216,7 +216,7 @@ test('v2-08 取消与释放/取件后不可取消', async () => {
 
 test('v2-09 列表与游标分页（keyset 稳定）', async () => {
   await fresh(async (srv) => {
-    const phone = '13911110012';
+    const phone = '13900003012';
     const ids = [];
     for (let i = 0; i < 12; i += 1) {
       const r = await api(srv, 'POST', '/api/reservations', makeBody(8, `2026-06-${String(1 + i).padStart(2, '0')}`, `2026-06-${String(2 + i).padStart(2, '0')}`, phone));
@@ -271,7 +271,7 @@ test('v2-11 单元维护与占用保护', async () => {
     ok(await api(srv, 'POST', '/api/units/15/maintenance', { maintenance: true }), 200, '转维护');
     let av = await api(srv, 'GET', '/api/tools?start=2026-07-01&end=2026-07-03');
     assert.equal(av.json.tools.find((t) => t.id === 6).available_units, 1, '维护单元不计入可借');
-    const r = view(await api(srv, 'POST', '/api/reservations', makeBody(6, '2026-07-01', '2026-07-03', '13911110013')));
+    const r = view(await api(srv, 'POST', '/api/reservations', makeBody(6, '2026-07-01', '2026-07-03', '13900003013')));
     assert.equal(r.unit_code, 'T6-2', '只能分配到未维护单元');
     err(await api(srv, 'POST', '/api/units/16/maintenance', { maintenance: true }), 409, 'UNIT_IN_USE', '在办预订的单元转维护');
     ok(await api(srv, 'POST', '/api/units/15/maintenance', { maintenance: false }), 200, '恢复可借');
@@ -288,7 +288,7 @@ test('v2-12 逾期结算与跨日重启（同库换时钟）', async () => {
   let day2;
   try {
     day1 = await startServer({ dbPath: db, now: '2026-05-02T10:00:00+08:00' });
-    const created = view(await api(day1, 'POST', '/api/reservations', makeBody(1, '2026-05-02', '2026-05-04', '13911110014')));
+    const created = view(await api(day1, 'POST', '/api/reservations', makeBody(1, '2026-05-02', '2026-05-04', '13900003014')));
     assert.equal(created.daily_fee_cents, 1800);
     ok(await api(day1, 'POST', `/api/reservations/${created.id}/pickup`, { pickup_code: created.pickup_code, expected_version: 1 }), 200, 'pickup');
     day2 = await startServer({ dbPath: db, now: '2026-05-07T10:00:00+08:00' });
@@ -323,7 +323,7 @@ test('v2-13 重启持久化与幂等键重放', async () => {
   let b;
   try {
     a = await startServer({ dbPath: db, now: NOW });
-    const body = makeBody(7, '2026-06-10', '2026-06-12', '13911110015', '重启甲');
+    const body = makeBody(7, '2026-06-10', '2026-06-12', '13900003015', '重启甲');
     const first = await api(a, 'POST', '/api/reservations', body, { 'Idempotency-Key': 'self-restart-1' });
     ok(first, 201, 'first');
     const id = view(first).id;
@@ -381,7 +381,7 @@ test('v2-14 v1 存量库原地迁移、幂等与继续运营', async () => {
     srv = await startServer({ dbPath, now: NOW });
     const again = await api(srv, 'GET', '/api/rentals');
     assert.equal(again.json.rentals.length, 3, '重启不得重复迁移');
-    const fresh = view(await api(srv, 'POST', '/api/reservations', makeBody(2, '2026-06-10', '2026-06-12', '13911110016')));
+    const fresh = view(await api(srv, 'POST', '/api/reservations', makeBody(2, '2026-06-10', '2026-06-12', '13900003016')));
     assert.ok(fresh.id > 23, `新预订 id 应大于旧最大 id：${fresh.id}`);
     const newAv = await api(srv, 'GET', '/api/tools?start=2026-06-10&end=2026-06-12');
     assert.equal(newAv.json.tools.find((t) => t.id === 2).available_units, 2);
@@ -400,14 +400,14 @@ test('v2-15 v1 兼容层：手工租出映射、归还逾期结算', async () =>
     const created = await api(srv, 'POST', '/api/rentals', {
       tool_id: 3,
       borrower_name: '兼容甲',
-      borrower_phone: '13911110017',
+      borrower_phone: '13900003017',
       start_date: '2026-04-25',
       end_date: '2026-04-28'
     });
     ok(created, 201, 'v1 create');
     const rental = created.json.rental;
     assert.equal(rental.status, 'out');
-    const listed = await api(srv, 'GET', '/api/reservations?phone=13911110017');
+    const listed = await api(srv, 'GET', '/api/reservations?phone=13900003017');
     const r = listed.json.reservations[0];
     assert.equal(r.id, rental.id);
     assert.equal(r.status, 'picked_up');
@@ -426,7 +426,7 @@ test('v2-15 v1 兼容层：手工租出映射、归还逾期结算', async () =>
     assert.equal(after.version, 2);
     err(await api(srv, 'POST', `/api/rentals/${rental.id}/return`), 409, 'INVALID_STATE', '重复 v1 归还');
 
-    const reserved = view(await api(srv, 'POST', '/api/reservations', makeBody(7, '2026-06-10', '2026-06-12', '13911110018')));
+    const reserved = view(await api(srv, 'POST', '/api/reservations', makeBody(7, '2026-06-10', '2026-06-12', '13900003018')));
     err(await api(srv, 'POST', `/api/rentals/${reserved.id}/return`), 409, 'INVALID_STATE', 'v1 归还 reserved');
   });
 });

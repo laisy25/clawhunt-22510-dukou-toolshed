@@ -111,7 +111,7 @@ test('v1-04 柜台手工登记：201 返回 out 记录并出现在列表与首�
   const created = await api('POST', '/api/rentals', {
     tool_id: 7,
     borrower_name: '测试甲',
-    borrower_phone: '13800009001',
+    borrower_phone: '13800001007',
     start_date: '2027-03-01',
     end_date: '2027-03-03'
   });
@@ -120,7 +120,7 @@ test('v1-04 柜台手工登记：201 返回 out 记录并出现在列表与首�
   assert.ok(Number.isInteger(rental.id) && rental.id > 6);
   assert.equal(rental.tool_id, 7);
   assert.equal(rental.borrower_name, '测试甲');
-  assert.equal(rental.borrower_phone, '13800009001');
+  assert.equal(rental.borrower_phone, '13800001007');
   assert.equal(rental.status, 'out');
   assert.equal(rental.start_date, '2027-03-01');
   assert.equal(rental.end_date, '2027-03-03');
@@ -139,7 +139,7 @@ test('v1-05 手工登记校验：缺手机号/手机号格式/日期倒置/未�
   const baseBody = {
     tool_id: 7,
     borrower_name: '校验甲',
-    borrower_phone: '13800009002',
+    borrower_phone: '13800001008',
     start_date: '2027-05-01',
     end_date: '2027-05-03'
   };
@@ -171,7 +171,7 @@ test('v1-06 归还流转：out → returned，重复归还 409、未知记录 40
   const created = await api('POST', '/api/rentals', {
     tool_id: 7,
     borrower_name: '归还甲',
-    borrower_phone: '13800009003',
+    borrower_phone: '13800001009',
     start_date: '2027-04-01',
     end_date: '2027-04-03'
   });

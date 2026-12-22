@@ -4,6 +4,7 @@ from __future__ import annotations
 import json
 import os
 import random
+import secrets
 import shutil
 import socket
 import subprocess
@@ -14,7 +15,8 @@ import httpx
 
 VERIFIER_DIR = Path(__file__).resolve().parent.parent
 REPO_ROOT = VERIFIER_DIR.parent
-FIXTURES = VERIFIER_DIR / "fixtures"
+# 运行器会先把 fixtures 复制到临时只读快照并通过 VERIFIER_FIXTURES 注入（防候选在测试期间改写仓库内夹具）
+FIXTURES = Path(os.environ.get("VERIFIER_FIXTURES") or (VERIFIER_DIR / "fixtures"))
 CREATE_FLAGS = (0x00000200 | 0x08000000) if os.name == "nt" else 0
 
 DEFAULT_NOW = "2026-05-02T10:00:00+08:00"
@@ -40,13 +42,20 @@ def free_port() -> int:
     raise RuntimeError("no free port available")
 
 
-_PHONE_SEQ = [0]
+_USED_PHONES: set[str] = set()
+_FIXED_PHONES = {"13900008888", "13900007777"}
+_FIXTURE_PHONES = {f"13900002{i:03d}" for i in range(1, 8)}
 
 
 def next_phone() -> str:
-    """隐藏用例专用随机手机号段（1390000xxxx），不与演示种子（138000010xx）或夹具（139000020xx）重叠。"""
-    _PHONE_SEQ[0] += 1
-    return f"139{_PHONE_SEQ[0]:08d}"
+    """隐藏用例专用随机手机号（139 段，secrets 随机 8 位）：不与演示种子（138000010xx）、夹具（139000020xx）或固定用例号重叠。"""
+    for _ in range(200):
+        phone = "139" + f"{secrets.randbelow(90_000_000) + 10_000_000:08d}"
+        if phone in _USED_PHONES or phone in _FIXED_PHONES or phone in _FIXTURE_PHONES:
+            continue
+        _USED_PHONES.add(phone)
+        return phone
+    raise RuntimeError("no unique random phone available")
 
 
 NAMES = ["林小满", "周予安", "沈听澜", "顾南枝", "陆知远", "许清和", "宋归舟", "唐未晞", "程鹿鸣", "白知夏"]

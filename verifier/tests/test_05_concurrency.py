@@ -124,8 +124,8 @@ def test_restart_persists_state_and_idempotency_replay(make_server):
     new_key = srv.post("/api/reservations", body1, headers={"Idempotency-Key": "k-restart-002"})
     assert new_key.status == 201 and detail(new_key)["id"] not in (a["id"], b["id"], c["id"]), "重启后不同键应创建新预订"
 
-    # 换日时钟重启后继续归还（同一 DB）
-    srv.restart(now="2026-05-03T10:00:00+08:00")
+    # 换日时钟重启后继续归还（同一 DB；此处用纯日期形式验证 TOOLSHED_NOW=YYYY-MM-DD）
+    srv.restart(now="2026-05-03")
     returned = srv.post(f"/api/reservations/{c['id']}/return", {"condition": "good", "expected_version": 2})
     assert returned.status == 200, f"重启后归还应 200：{returned.status} {returned.text[:300]}"
     stl = returned.json["settlement"]

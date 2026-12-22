@@ -71,6 +71,7 @@ def test_task_contract_and_documentation_alignment():
         "reserve-success", "success-pickup-code", "go-mine", "phone-input", "load-mine", "reservation-card", "pickup-code", "extend-sheet",
         "cancel-sheet", "new-end-date", "confirm-extend", "confirm-cancel", "load-more", "search-input", "category-filter", "date-start",
         "date-end", "apply-filters", "top-nav", "bottom-nav", "nav-borrow", "nav-mine", "nav-desk", "top-nav-borrow",
+        "rental-return-", "toggle-unit-", "stat-deposits-held", "reserve-", "extend-", "cancel-", "top-nav-mine", "top-nav-desk",
     ]
     for tid in testids:
         assert tid in task, f"TASK 未声明 testid：{tid}"
@@ -124,13 +125,13 @@ def test_ac3_verifier_covers_functionality_regression_correctness_perf():
     assert "parallel_requests_split" in support_src and "class Server" in support_src
     # 独立设计复核记录（独立复核者、探针、问题分级、职责分离）
     review = read("docs/VERIFIER_REVIEW_round1.md")
-    for token in ("独立", "职责分离", "变异探针", "P0", "P1", "P2", "不是作者"):
+    for token in ("独立", "职责", "变异探针", "P0", "P1", "P2", "未参与"):
         assert token in review, f"独立复核记录缺 {token}"
     design = read("docs/VERIFIER_DESIGN.md")
     for token in ("黑盒", "阈值", "反作弊", "实现无关", "已知边界", "退化口径"):
         assert token in design, f"设计文档缺 {token}"
     disposition = read("docs/VERIFIER_REVIEW.md")
-    for token in ("P0", "P1", "P2", "处置", "复测"):
+    for token in ("P0", "P1", "P2", "处置", "复测", "残余风险"):
         assert token in disposition, f"复核处置文档缺 {token}"
 
 

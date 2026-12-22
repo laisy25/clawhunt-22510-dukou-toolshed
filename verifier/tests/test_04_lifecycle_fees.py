@@ -65,6 +65,12 @@ def test_state_precedence_and_not_found(make_server):
 
     # 状态非法（版本正确）
     assert_error(srv.post(f"/api/reservations/{rid}/return", {"condition": "good", "expected_version": 1}), 409, "INVALID_STATE", "归还 reserved")
+    # 版本字段类型非法（字符串/浮点/0/布尔）→ 400
+    for bad_ver in ("1", 1.5, 0, True):
+        assert_error(srv.post(f"/api/reservations/{rid}/extend", {"new_end_date": "2026-05-05", "expected_version": bad_ver}), 400, "VALIDATION_ERROR", f"extend expected_version 类型非法 {bad_ver!r}")
+    assert_error(srv.post(f"/api/reservations/{rid}/cancel", {"expected_version": "1"}), 400, "VALIDATION_ERROR", "cancel 版本字符串")
+    assert_error(srv.post(f"/api/reservations/{rid}/pickup", {"pickup_code": code, "expected_version": "1"}), 400, "VALIDATION_ERROR", "pickup 版本字符串")
+    assert_error(srv.post(f"/api/reservations/{rid}/return", {"condition": "good", "expected_version": "1"}), 400, "VALIDATION_ERROR", "return 版本字符串")
     # 缺字段 → 400
     assert_error(srv.post(f"/api/reservations/{rid}/extend", {"new_end_date": "2026-05-05"}), 400, "VALIDATION_ERROR", "extend 缺版本")
     assert_error(srv.post(f"/api/reservations/{rid}/cancel", {}), 400, "VALIDATION_ERROR", "cancel 缺版本")
@@ -159,6 +165,12 @@ def test_return_late_fee_settlement_and_queue_overdue(make_server):
     after = srv.get("/api/desk/queue?date=2026-05-07").json
     overdue = {x["id"]: x["overdue_days"] for x in after["returns"]}
     assert overdue == {1: 3, 2: 2, 3: 1, 4: 0}, f"归还后队列逾期天数不符：{overdue}"
+    # 队列/统计参数校验
+    assert_error(srv.get("/api/desk/queue?date=2026-02-30"), 400, "VALIDATION_ERROR", "queue 非法日期")
+    assert_error(srv.get("/api/desk/queue?date=2026-5-1"), 400, "VALIDATION_ERROR", "queue 非补零日期")
+    assert_error(srv.get("/api/stats?from=2026-01-01&to=2026-05-02"), 400, "VALIDATION_ERROR", "stats 区间 >90 天")
+    assert_error(srv.get("/api/stats?from=2026-02-30&to=2026-03-02"), 400, "VALIDATION_ERROR", "stats 非法日期")
+    assert_error(srv.get("/api/stats?from=2026-05-02&to=2026-05-01"), 400, "VALIDATION_ERROR", "stats from>to")
 
 
 def test_return_damaged_fee_and_balance_due(make_server):

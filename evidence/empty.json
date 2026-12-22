@@ -1,10 +1,11 @@
 {
  "task": "ClawHunt #22510 · 渡口工具站 v2（SvelteKit 全栈 · 跨端适配）",
- "label": "空提交（无应用）",
+ "label": "empty · 空提交（无应用）",
  "target": "C:\\Users\\36315\\Documents\\deepseek-harness\\default-workspace\\deliveries\\clawhunt-22510\\negative\\empty",
- "at": "2026-12-22T14:32:52+0800",
- "duration_seconds": 3.1,
+ "at": "2026-12-22T15:39:58+0800",
+ "duration_seconds": 2.8,
  "expected_tests": 55,
+ "total": 55,
  "collected": 55,
  "passed": 0,
  "failed": 55,
@@ -104,5 +105,8 @@
   "build_tail": "缺少 package.json（C:\\Users\\36315\\Documents\\deepseek-harness\\default-workspace\\deliveries\\clawhunt-22510\\negative\\empty 不是可运行候选）",
   "install_ran": false
  },
- "pytest_tail": "ERROR verifier/tests/test_04_lifecycle_fees.py::test_extend_rules_fees_conflict_and_stale\nERROR verifier/tests/test_07_mobile_resident_ui.py::test_mobile_reserve_bottom_sheet_and_reservation_flow\nERROR verifier/tests/test_07_mobile_resident_ui.py::test_mobile_borrow_layout_nav_and_no_overflow\nERROR verifier/tests/test_07_mobile_resident_ui.py::test_mobile_mine_extend_cancel_flow\nERROR verifier/tests/test_07_mobile_resident_ui.py::test_mobile_ssr_without_javascript_for_resident_pages\nERROR verifier/tests/test_07_mobile_resident_ui.py::test_mobile_mine_empty_conflict_error_and_load_more\nERROR verifier/tests/test_07_mobile_resident_ui.py::test_mobile_search_filter_url_state_and_reload\n55 errors in 1.24s"
+ "integrity_ok": true,
+ "integrity_tampered": [],
+ "lock_wait_seconds": 0.0,
+ "pytest_tail": "ERROR verifier/tests/test_03_reservation_rules.py::test_single_unit_no_oversell_and_adjacent_ok\nERROR verifier/tests/test_09_a11y_perf_security.py::test_zero_external_requests_and_no_console_errors\nERROR verifier/tests/test_09_a11y_perf_security.py::test_dialog_focus_trap_escape_and_reduced_motion\nERROR verifier/tests/test_09_a11y_perf_security.py::test_pickup_code_not_leaked_on_staff_surfaces\nERROR verifier/tests/test_09_a11y_perf_security.py::test_interaction_latency_budgets\nERROR verifier/tests/test_09_a11y_perf_security.py::test_cumulative_layout_shift_budget\nERROR verifier/tests/test_09_a11y_perf_security.py::test_ssr_html_contains_required_content_without_js\n55 errors in 1.03s"
 }
